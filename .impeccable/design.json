@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T12:28:23.033Z",
+  "generatedAt": "2026-11-28T16:52:40.000Z",
   "title": "Design System: Bloom & Rise Foundation",
   "extensions": {
     "colorMeta": {
@@ -9,29 +9,14 @@
         "displayName": "Logo Cream",
         "canonical": "#FCF1DA",
         "tonalRamp": [
-          "#5a4c47",
-          "#887b71",
-          "#bbaf9f",
+          "#47433d",
+          "#7e786d",
+          "#b5ae9d",
           "#FCF1DA",
-          "#fdf3e0",
-          "#fdf5e5",
-          "#fef8eb",
-          "#fefaf0"
-        ]
-      },
-      "mulberry": {
-        "role": "secondary",
-        "displayName": "Mulberry",
-        "canonical": "#6F2B34",
-        "tonalRamp": [
-          "#2f1015",
-          "#42181e",
-          "#562028",
-          "#6F2B34",
-          "#8c555b",
-          "#a97f82",
-          "#c5a8a8",
-          "#e2d2cf"
+          "#fdf4e1",
+          "#fdf7e9",
+          "#fef9f0",
+          "#fefcf8"
         ]
       },
       "wine": {
@@ -39,44 +24,29 @@
         "displayName": "Wine",
         "canonical": "#570F1D",
         "tonalRamp": [
-          "#28080e",
-          "#360a13",
-          "#440c17",
+          "#180408",
+          "#2c080e",
+          "#3f0b15",
           "#570F1D",
-          "#793e48",
-          "#9a6e74",
-          "#bc9d9f",
-          "#ddcdcb"
+          "#793f4a",
+          "#9a6f77",
+          "#bc9fa5",
+          "#ddcfd2"
         ]
       },
-      "petal": {
+      "mulberry": {
         "role": "secondary",
-        "displayName": "Petal",
-        "canonical": "#E3939B",
+        "displayName": "Mulberry",
+        "canonical": "#6F2B34",
         "tonalRamp": [
-          "#523034",
-          "#7c4c52",
-          "#a96b72",
-          "#E3939B",
-          "#e9a8ad",
-          "#eebdbf",
-          "#f4d2d2",
-          "#f9e7e4"
-        ]
-      },
-      "old-rose": {
-        "role": "secondary",
-        "displayName": "Old Rose",
-        "canonical": "#C65C6A",
-        "tonalRamp": [
-          "#491f25",
-          "#6d3139",
-          "#94444f",
-          "#C65C6A",
-          "#d17c86",
-          "#dd9ca2",
-          "#e8bcbe",
-          "#f4dcda"
+          "#1f0c0f",
+          "#38161a",
+          "#501f25",
+          "#6F2B34",
+          "#8c555d",
+          "#a98085",
+          "#c5aaae",
+          "#e2d5d6"
         ]
       },
       "garnet": {
@@ -84,14 +54,44 @@
         "displayName": "Garnet",
         "canonical": "#94404F",
         "tonalRamp": [
-          "#3a171d",
-          "#54232c",
-          "#702f3b",
+          "#291216",
+          "#4a2028",
+          "#6b2e39",
           "#94404F",
-          "#a96670",
-          "#bf8b92",
-          "#d4b1b3",
-          "#ead6d5"
+          "#a96672",
+          "#bf8c95",
+          "#d4b3b9",
+          "#ead9dc"
+        ]
+      },
+      "old-rose": {
+        "role": "secondary",
+        "displayName": "Old Rose",
+        "canonical": "#C65C6A",
+        "tonalRamp": [
+          "#371a1e",
+          "#632e35",
+          "#8f424c",
+          "#C65C6A",
+          "#d17d88",
+          "#dd9da6",
+          "#e8bec3",
+          "#f4dee1"
+        ]
+      },
+      "dusty-pink": {
+        "role": "secondary",
+        "displayName": "Dusty Pink",
+        "canonical": "#B45A69",
+        "tonalRamp": [
+          "#32191d",
+          "#5a2d34",
+          "#82414c",
+          "#B45A69",
+          "#c37b87",
+          "#d29ca5",
+          "#e1bdc3",
+          "#f0dee1"
         ]
       },
       "blush": {
@@ -99,66 +99,96 @@
         "displayName": "Blush",
         "canonical": "#F9DAD8",
         "tonalRamp": [
-          "#594546",
-          "#877070",
-          "#b99e9e",
+          "#463d3c",
+          "#7c6d6c",
+          "#b39d9c",
           "#F9DAD8",
-          "#fae1de",
-          "#fbe8e4",
-          "#fdeeea",
-          "#fef5f0"
+          "#fae1e0",
+          "#fbe9e8",
+          "#fdf0ef",
+          "#fef8f7"
         ]
       },
-      "frozen-blue": {
+      "ice-blue": {
         "role": "neutral",
-        "displayName": "Frozen Blue",
-        "canonical": "#D5E3EE",
+        "displayName": "Ice Blue",
+        "canonical": "#CFE3F3",
         "tonalRamp": [
-          "#4e484d",
-          "#75747b",
-          "#9fa5ae",
-          "#D5E3EE",
-          "#dde8f0",
-          "#e6edf1",
-          "#eef2f3",
-          "#f7f7f4"
+          "#3a4044",
+          "#68727a",
+          "#95a3af",
+          "#CFE3F3",
+          "#d9e9f5",
+          "#e2eef8",
+          "#ecf4fa",
+          "#f5f9fd"
         ]
       },
-      "denim": {
+      "dusty-blue": {
         "role": "primary",
-        "displayName": "Denim",
-        "canonical": "#3A557D",
+        "displayName": "Dusty Blue",
+        "canonical": "#8DA9C4",
         "tonalRamp": [
-          "#1f1d2b",
-          "#272d43",
-          "#2f3f5c",
-          "#3A557D",
-          "#617695",
-          "#8998ad",
-          "#b0b9c6",
-          "#d8dbde"
+          "#272f37",
+          "#465462",
+          "#667a8d",
+          "#8DA9C4",
+          "#a4bad0",
+          "#bbcbdc",
+          "#d1dde7",
+          "#e8eef3"
         ]
       },
-      "glacier": {
-        "role": "tertiary",
-        "displayName": "Glacier",
-        "canonical": "#7C95B6",
+      "dusty-blue-ink": {
+        "role": "primary",
+        "displayName": "Dusty Blue Ink",
+        "canonical": "#485C70",
         "tonalRamp": [
-          "#33303c",
-          "#484d5f",
-          "#5f6d85",
-          "#7C95B6",
-          "#96aac3",
-          "#b0bed0",
-          "#cbd3dc",
-          "#e5e7e9"
+          "#141a1f",
+          "#242e38",
+          "#344251",
+          "#485C70",
+          "#6d7d8d",
+          "#919da9",
+          "#b6bec6",
+          "#dadee2"
+        ]
+      },
+      "beige-flower-shade": {
+        "role": "neutral",
+        "displayName": "Beige Flower Shade",
+        "canonical": "#B08664",
+        "tonalRamp": [
+          "#31261c",
+          "#584332",
+          "#7f6048",
+          "#B08664",
+          "#c09e83",
+          "#d0b6a2",
+          "#dfcfc1",
+          "#efe7e0"
+        ]
+      },
+      "lamp-night": {
+        "role": "neutral",
+        "displayName": "Lamp Night",
+        "canonical": "#060102",
+        "tonalRamp": [
+          "#020001",
+          "#030001",
+          "#040101",
+          "#060102",
+          "#383435",
+          "#6a6767",
+          "#9b999a",
+          "#cdcccc"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Inner-page h1; Playfair 500."
+        "purpose": "Inner-page h1; Playfair 800."
       },
       "hero": {
         "displayName": "Hero",
@@ -191,24 +221,24 @@
     },
     "shadows": [
       {
-        "name": "shelf-glow",
-        "value": "0 14px 24px -10px rgba(87,15,29,.4)",
-        "purpose": "Under the 12px home shelf plank."
+        "name": "header-glass",
+        "value": "0 8px 32px rgba(87,15,29,.12), inset 0 1px 0 rgba(255,255,255,.75)",
+        "purpose": "The floating glass header pill."
       },
       {
-        "name": "page-shelf-glow",
-        "value": "0 12px 20px -10px rgba(87,15,29,.35)",
-        "purpose": "Under the 10px page-hero plank."
-      },
-      {
-        "name": "menu-lift",
-        "value": "0 14px 30px -12px rgba(87,15,29,.3)",
-        "purpose": "Dropdown nav menu."
+        "name": "menu-panel",
+        "value": "0 16px 40px rgba(87,15,29,.2)",
+        "purpose": "Dropdown nav panel."
       },
       {
         "name": "stack-lift",
-        "value": "0 -18px 40px -14px rgba(87,15,29,.28)",
+        "value": "0 -18px 44px -14px rgba(87,15,29,.3)",
         "purpose": "Upward shadow on pinned stack cards."
+      },
+      {
+        "name": "button-hover",
+        "value": "0 12px 26px -8px rgba(87,15,29,.45)",
+        "purpose": "Fine-pointer hover on buttons."
       }
     ],
     "motion": [
@@ -264,7 +294,7 @@
       "refersTo": "button-primary",
       "description": "Square denim action with caps label and masked arrow; fills wine on hover.",
       "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Rise with us</a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.9rem;padding:1rem 1.5rem;border-radius:2px;font-family:Montserrat,system-ui,sans-serif;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s} .ds-btn::after{content:\"\";width:1.25rem;height:.7rem;background:currentColor;transition:translate .25s cubic-bezier(.23,1,.32,1);-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M0 6h20M15 1l5 5-5 5'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M0 6h20M15 1l5 5-5 5'/%3E%3C/svg%3E\") center/contain no-repeat} .ds-btn:hover::after{translate:5px 0} .ds-btn:focus-visible{outline:2px solid #3A557D;outline-offset:4px;border-radius:2px} .ds-btn-primary{background:#3A557D;color:#FCF1DA;border:1px solid #3A557D} .ds-btn-primary:hover{background:#570F1D;border-color:#570F1D}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.9rem;padding:.95rem 1.6rem;border-radius:999px;font-family:Montserrat,system-ui,sans-serif;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;line-height:1.2;border:1px solid transparent;text-decoration:none} .ds-btn-primary{background:#8DA9C4;color:#570F1D;border-color:#8DA9C4} .ds-btn-primary:hover{background:#570F1D;color:#FCF1DA;border-color:#570F1D}"
     },
     {
       "name": "Ghost Button",
@@ -272,14 +302,14 @@
       "refersTo": "button-ghost",
       "description": "Equal-weight hairline action; fills wine on hover.",
       "html": "<a class=\"ds-btn ds-btn-ghost\" href=\"#\">Partner with us</a>",
-      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.9rem;padding:1rem 1.5rem;border-radius:2px;font-family:Montserrat,system-ui,sans-serif;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s} .ds-btn::after{content:\"\";width:1.25rem;height:.7rem;background:currentColor;transition:translate .25s cubic-bezier(.23,1,.32,1);-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M0 6h20M15 1l5 5-5 5'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M0 6h20M15 1l5 5-5 5'/%3E%3C/svg%3E\") center/contain no-repeat} .ds-btn:hover::after{translate:5px 0} .ds-btn:focus-visible{outline:2px solid #3A557D;outline-offset:4px;border-radius:2px} .ds-btn-ghost{background:transparent;color:#570F1D;border:1px solid #570F1D} .ds-btn-ghost:hover{background:#570F1D;color:#FCF1DA}"
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:.9rem;padding:.95rem 1.6rem;border-radius:999px;font-family:Montserrat,system-ui,sans-serif;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;line-height:1.2;border:1px solid transparent;text-decoration:none} .ds-btn-ghost{background:transparent;color:#570F1D;border-color:#570F1D} .ds-btn-ghost:hover{background:#570F1D;color:#FCF1DA}"
     },
     {
       "name": "Quiet Link Button",
       "kind": "button",
       "description": "Underlined text action for low-emphasis routes.",
       "html": "<a class=\"ds-quiet\" href=\"#\">Read the Blueprint</a>",
-      "css": ".ds-quiet{font-family:Montserrat,system-ui,sans-serif;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#570F1D;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em;padding:0 .4rem} .ds-quiet:hover{color:#3A557D} .ds-quiet:focus-visible{outline:2px solid #3A557D;outline-offset:4px}"
+      "css": ".ds-quiet{font-family:Montserrat,system-ui,sans-serif;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#570F1D;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.5em;padding:0 .4rem} .ds-quiet:hover{color:#485C70} .ds-quiet:focus-visible{outline:2px solid #485C70;outline-offset:4px}"
     },
     {
       "name": "Header Nav",
@@ -287,7 +317,7 @@
       "refersTo": "header",
       "description": "Flat plaster band with hairline and tracked caps links; denim for the current page.",
       "html": "<header class=\"ds-header\"><span class=\"ds-logo\">Bloom <i>&amp;</i> Rise</span><nav><a class=\"on\" href=\"#\">About</a><a href=\"#\">Programmes</a><a href=\"#\">Team</a><a href=\"#\">Contact</a></nav></header>",
-      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 1.5rem;background:#FCF1DA;border-bottom:1px solid rgba(87,15,29,.24)} .ds-logo{font-family:\"Playfair Display\",Georgia,serif;font-weight:600;font-size:1.45rem;color:#570F1D} .ds-logo i{font-weight:500} .ds-header nav{display:flex;gap:2rem} .ds-header nav a{position:relative;font-family:Montserrat,system-ui,sans-serif;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#570F1D;text-decoration:none} .ds-header nav a.on{color:#3A557D} .ds-header nav a.on::after{content:\"\";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:#3A557D} .ds-header nav a:hover{color:#3A557D} .ds-header nav a:focus-visible{outline:2px solid #3A557D;outline-offset:4px}"
+      "css": ".ds-header{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 1.5rem;background:#FCF1DA;border-radius:999px;box-shadow:0 8px 32px rgba(87,15,29,.12)} .ds-logo{font-family:\"Playfair Display\",Georgia,serif;font-weight:800;font-size:1.4rem;color:#570F1D} .ds-logo i{font-weight:500} .ds-header nav{display:flex;gap:1.6rem;font-family:Montserrat,system-ui,sans-serif;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:#570F1D} .ds-header nav a{color:inherit;text-decoration:none} .ds-header nav a.on{color:#485C70}"
     },
     {
       "name": "Framed Poster Card",
@@ -295,14 +325,14 @@
       "refersTo": "card-poster",
       "description": "4px card with a 1px inset hairline frame, outlined numeral and a quiet title.",
       "html": "<article class=\"ds-poster\"><span class=\"ds-num\">01</span><h3>Listen first</h3><p>We start small and ask before we plan.</p></article>",
-      "css": ".ds-poster{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:2rem;border-radius:4px;background:#E3939B;color:#570F1D;outline:1px solid color-mix(in srgb,currentColor 32%,transparent);outline-offset:-12px} .ds-num{position:absolute;top:.9rem;left:1.6rem;font-family:\"Playfair Display\",Georgia,serif;font-size:4.2rem;line-height:1;font-weight:400;color:transparent;-webkit-text-stroke:1.5px #570F1D} .ds-poster h3{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;font-size:1.9rem;line-height:1.04;margin:0 0 .6rem} .ds-poster p{font-family:Montserrat,system-ui,sans-serif;max-width:30ch;margin:0;line-height:1.7}"
+      "css": ".ds-poster{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:2rem;border-radius:44px;background:#B45A69;color:#570F1D;outline:1px solid color-mix(in srgb,currentColor 30%,transparent);outline-offset:-12px} .ds-num{position:absolute;top:.9rem;left:1.6rem;font-family:\"Playfair Display\",Georgia,serif;font-weight:900;font-size:4.2rem;line-height:1;color:transparent;-webkit-text-stroke:2px #570F1D} .ds-poster h3{font-family:\"Playfair Display\",Georgia,serif;font-weight:800;font-size:1.9rem;line-height:1.04;margin:0 0 .5rem} .ds-poster p{margin:0;font-family:Montserrat,system-ui,sans-serif;font-size:1rem;max-width:30ch}"
     },
     {
       "name": "Framed Portrait",
       "kind": "card",
       "description": "4:5 portrait with a 1px wine outline offset outside the image; no shadow.",
       "html": "<div class=\"ds-photo\"></div>",
-      "css": ".ds-photo{width:200px;aspect-ratio:4/5;border-radius:2px;background:color-mix(in srgb,#E3939B 40%,#FCF1DA);outline:1px solid #570F1D;outline-offset:8px;margin:12px}"
+      "css": ".ds-photo{width:200px;aspect-ratio:1;border-radius:58% 42% 55% 45% / 48% 52% 48% 52%;background:color-mix(in srgb,#B45A69 45%,#FCF1DA);outline:2px solid #6F2B34;outline-offset:7px;margin:12px}"
     },
     {
       "name": "Verify Field",
@@ -310,7 +340,7 @@
       "refersTo": "input-field",
       "description": "Cream field, 1px wine border, 2px radius.",
       "html": "<input class=\"ds-input\" placeholder=\"Credential ID\">",
-      "css": ".ds-input{font-family:Montserrat,system-ui,sans-serif;letter-spacing:.04em;padding:.85rem 1.2rem;border-radius:2px;border:1px solid #570F1D;background:#FCF1DA;color:#570F1D} .ds-input:focus-visible{outline:2px solid #3A557D;outline-offset:4px}"
+      "css": ".ds-input{font-family:Montserrat,system-ui,sans-serif;letter-spacing:.04em;padding:.85rem 1.2rem;border-radius:2px;border:1px solid #570F1D;background:#FCF1DA;color:#570F1D} .ds-input:focus-visible{outline:3px solid #485C70;outline-offset:3px}"
     },
     {
       "name": "Stage Strip",
@@ -320,68 +350,62 @@
       "css": ".ds-stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(87,15,29,.24);font-family:Montserrat,system-ui,sans-serif} .ds-stage{display:grid;gap:.25rem;padding:1.1rem 1.2rem 0 0;color:color-mix(in srgb,#570F1D 78%,#FCF1DA)} .ds-stage b{font-family:\"Playfair Display\",Georgia,serif;font-weight:500;font-size:1.6rem} .ds-stage span{font-size:.95rem} .ds-stage.here{color:#570F1D;border-top:3px solid #C65C6A;margin-top:-2px} .ds-stage.here b{font-style:italic;color:#C65C6A}"
     },
     {
-      "name": "Wine Shelf",
+      "name": "Torn Edge",
       "kind": "custom",
       "description": "Solid wine plank with an ambient wine glow; the bloom and page-hero art stand on it.",
-      "html": "<div class=\"ds-room\"><div class=\"ds-shelf\"></div></div>",
-      "css": ".ds-room{position:relative;height:90px;background:color-mix(in srgb,#E3939B 16%,#FCF1DA)} .ds-shelf{position:absolute;left:0;right:0;bottom:0;height:10px;background:#570F1D;box-shadow:0 12px 20px -10px rgba(87,15,29,.35)}"
+      "html": "<div class=\"ds-room\"><div class=\"ds-edge\"></div></div>",
+      "css": ".ds-room{position:relative;height:90px;background:#FCF1DA} .ds-edge{position:absolute;left:0;right:0;bottom:0;height:32px;background:#B45A69;clip-path:polygon(0 40%,6% 10%,12% 55%,19% 20%,26% 60%,33% 15%,41% 50%,49% 8%,57% 55%,64% 22%,72% 58%,80% 12%,88% 50%,95% 18%,100% 45%,100% 100%,0 100%)}"
     }
   ],
   "narrative": {
-    "northStar": "The Alcove",
-    "overview": "The site is a tokonoma: one thing placed with patience, with charged emptiness around it. A plaster cream ground carries a fine visible grain; everything set on it is drawn in hairlines and square-ish frames; the one living thing, the particle bloom, stands on a wine lacquer shelf. Space does the speaking. Headlines are Playfair at a medium weight set off-centre in wide rooms, and the foundation's honest status is shown as a stem of stages (seed, bud, open) rather than as a wall of equal tiles.\n\nThe mood is calm, candid and unhurried, with the warmth of the brand palette kept intact. Petal and old rose are saved for blooms and accents; denim, an iris blue, carries links, primary actions and the active state; wine is both the ink and the lacquered shelf. Four set pieces from the earlier build are preserved and sit inside this new frame: the particle-bloom hero with its dark-room dawn flood, the lamp-pull scroll story, the flower-ornamented posters and stack cards, and the word-by-word lit statement.\n\nAnti-reference carried over: the corporate-charity template (stock hero, equal-weight tile grid, pill buttons, donate-first urgency). Where the Alcove and that template disagree, empty space and plain text win.",
+    "northStar": "The Alcove, in Bloom",
+    "overview": "The site began as a tokonoma: one thing placed with patience in charged emptiness. It has since been planted. The plaster-cream ground with its fine grain, the wine rooms and the wide-tracked caps for controls remain; around them the foundation's own playfulness has grown back in: round poster and stack cards, pill buttons, a floating glass header, tilted ribbons, blob portraits, torn-paper edges between rooms, and flowers that wake on hover. Space still does a lot of the speaking, but now there is a garden in it.\n\nThe mood is warm, candid and unhurried, playful in a poster-like way, never corporate. Everything lives on one palette of cream, wine, rose and two quiet blues. Dusty Pink and Ice Blue colour the rooms; Dusty Blue carries the primary actions; Wine is the ink and the dark rooms. The large beige favicon flower is the recurring bloom: it rides the numbered-list rail, sits behind cards and page openers, and turns as you scroll.\n\nAnti-reference: the corporate-charity template (stock hero, equal-weight tile wall, donate-first urgency). Where it and the Alcove disagree, plain honest text and empty space win.",
     "keyCharacteristics": [
-      "Plaster cream ground with a fixed fine-grain overlay; no drifting colour clouds.",
-      "Hairline rules and 1px inset outlines instead of heavy fills and thick borders.",
-      "Square 2px buttons with caps labels and a drawn arrow; frames at 2 to 4px.",
-      "A wine shelf plank under the home bloom and under every page hero.",
-      "Light-to-medium Playfair, small wide-tracked Montserrat caps for controls.",
-      "Shadows are ambient and wine-tinted only; no hard offset shadows."
+      "Plaster cream ground with a fixed fine grain; hairline frames inside the cards (1px inset outline).",
+      "Round, friendly forms: cards at 44 to 48px, tiles at 32px, pill buttons and a pill header; portraits as soft blobs with an outline ring.",
+      "Rooms are separated by torn, deckled, perforated and stacked-paper edges, never the same shape twice on a page.",
+      "The hero opens beige and the wine floods in; the lamp room starts in pitch dark and the light comes on as you scroll.",
+      "Petals fall slowly down every page; the flowers are the favicon flower in beige or the drawn bloom.",
+      "Heavy Playfair for voice, small wide-tracked Montserrat caps for controls.",
+      "Shadows are ambient and wine-tinted; most depth comes from colour and edges."
     ],
     "rules": [
       {
+        "name": "The Two Blues Rule",
+        "body": "The site has exactly two blues: Ice Blue for light rooms and Dusty Blue for fills and actions. Blue text uses Dusty Blue Ink, which is Dusty Blue darkened."
+      },
+      {
+        "name": "The Wine On Blue Rule",
+        "body": "Text on Dusty Blue, Dusty Pink or Ice Blue is Wine; cream text only on Wine and Mulberry."
+      },
+      {
         "name": "The Plaster Rule",
-        "body": "Tint never greys the cream. Pink and blue sections and page heroes are colour-mixes of the accent into Logo Cream (pink 24%, page hero tone 14 to 40%), so every ground stays warm.",
-        "section": "colors"
-      },
-      {
-        "name": "The One Cool Voice Rule",
-        "body": "Denim is the only cool colour that carries interaction. Links, primary buttons, active nav and the focus ring are denim; petal and rose are never used as link colour.",
-        "section": "colors"
-      },
-      {
-        "name": "The Light Playfair Rule",
-        "body": "Playfair never goes heavier than 500 in headlines (600 for the small logo only). Weight is spent on space, not boldness.",
-        "section": "typography"
-      },
-      {
-        "name": "The Caps Are Controls Rule",
-        "body": "Tracked uppercase Montserrat is reserved for things you act on or navigate by. Running text, headings and decoration are never set in tracked caps.",
-        "section": "typography"
+        "body": "The ground stays warm: nothing greys the cream."
       },
       {
         "name": "The Ambient Wine Rule",
-        "body": "Every shadow is soft, negatively spread, and tinted wine. No hard offset shadows and no black shadows; the earlier offset-shadow portrait treatment is removed.",
-        "section": "elevation"
+        "body": "Every shadow is soft, wine-tinted and negatively spread."
+      },
+      {
+        "name": "The Poster Weight Rule",
+        "body": "Playfair headlines are heavy (800) and set tight; the italic accent word is where the type softens."
       }
     ],
     "dos": [
-      "**Do** draw edges with 1px hairlines and inset outlines; use wine at 24 to 32% for rules.",
-      "**Do** keep buttons square (2px), caps (.74rem, 0.16em), and followed by the masked arrow.",
-      "**Do** tint plaster rooms by mixing accent into Logo Cream; give every page hero its wine shelf plank.",
-      "**Do** leave a room's empty side empty; set statements and headlines left with generous measure.",
-      "**Do** use denim for every link, primary action, active state and focus ring.",
-      "**Do** tint all shadows wine and keep them ambient and negatively spread.",
-      "**Do** keep reduced-motion graceful: movement drops out, colour and opacity feedback stays."
+      "Do use Wine text on Dusty Blue, Dusty Pink and Ice Blue; cream text only on Wine and Mulberry.",
+      "Do keep to the two blues (Ice Blue, Dusty Blue) and use Dusty Blue Ink for blue text.",
+      "Do keep cards round and framed with the 1px inset hairline.",
+      "Do use a different torn edge for every room boundary on a page, and the stacked-pages edge for the footer only.",
+      "Do keep everything compositor-only in motion (transform, opacity) and graceful under reduced motion.",
+      "Do keep every page working at any width, in landscape, on touch and on weak devices."
     ],
     "donts": [
-      "**Don't** use pill buttons, 32px+ rounded cards, scalloped section edges, tilted ribbons or hard offset shadows; the Alcove retired them.",
-      "**Don't** set Playfair above weight 500 in headlines, or any display face other than Playfair Display.",
-      "**Don't** use tracked caps for headings or running text.",
-      "**Don't** fill text with imagery or gradients; the closing headline is solid type.",
-      "**Don't** drift to the corporate-charity template: stock imagery, equal tile walls, donate-first urgency.",
-      "**Don't** introduce colour beyond the ten-colour brand palette, or let petal and rose become link colours.",
-      "**Don't** add any claim the status list in the site config does not support."
+      "Don't introduce colours outside this palette, or a third blue.",
+      "Don't set cream text on Dusty Blue or Ice Blue.",
+      "Don't use petal or rose as a link colour.",
+      "Don't repeat an edge shape on one page, or use the spiral-binding edge (retired).",
+      "Don't add claims the status list in the site config does not support, or publish minors' photos or bios without consent.",
+      "Don't slide into the corporate-charity template."
     ]
   }
 }
