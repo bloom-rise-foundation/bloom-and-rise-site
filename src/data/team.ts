@@ -42,7 +42,7 @@ export const heads: Member[] = [
     name: "Arabella Grace Naa Ameley Dagadu",
     role: "Co-Head of Fundraising",
     bio: "Hello everyone my name is Arabella - an as level student who you will always catch reading a different book -and co- head of fundraising at bloom and rise, i am dedicated to helping girls discover them selves  and educating them on different aspects of womanhood and I am so  excited to have you join me on the journey to that",
-    photo: "/team/head-arabella-v4.jpg",
+    photo: "/team/head-arabella-prev.jpg",
   },
   {
     name: "Nur Bilal Barakeh",
@@ -78,7 +78,7 @@ export const heads: Member[] = [
     name: "Ankit Ray",
     role: "Head of Volunteers",
     bio: "Hi! I'm Ankit, excited to join Bloom & Rise as Head of Volunteers. I value teamwork, equality and making a difference. I'm passionate about accessible health education, women's rights and challenging stigma surrounding women's health, while recognising wider health issues affecting our communities. I look forward to contributing to meaningful change!",
-    photo: "/team/head-ankit-v4.jpg",
+    photo: "/team/head-ankit-prev.jpg",
   },
   {
     name: "Maame Akua Twum-Barimah",
