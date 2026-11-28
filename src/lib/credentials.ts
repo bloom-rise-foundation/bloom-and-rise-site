@@ -1,9 +1,10 @@
 // Looks up credentials in Airtable (server-side only; the token never reaches the browser).
-export type Credential = { id: string; name: string; type: string; role?: string; description?: string; issued?: string; revoked: boolean };
+export type Credential = { id: string; name: string; type: string; role?: string; description?: string; hours?: string; issued?: string; revoked: boolean };
 export type Lookup = { state: "found"; cred: Credential } | { state: "missing" } | { state: "error" };
 
 const ORG = "Bloom & Rise Foundation";
-const T = { participation: "Participation", heads: "Heads", volunteers: "Volunteers", projects: "Projects" };
+// Heads and Executives are two tables with the same columns: a leadership credential can be in either.
+const T = { participation: "Participation", heads: "Heads", executives: "Executives", volunteers: "Volunteers", projects: "Projects" };
 const TITLES: Record<string, string> = {
   Volunteer: "Certificate of Volunteer Service",
   Head: "Certificate of Leadership",
@@ -12,7 +13,7 @@ const TITLES: Record<string, string> = {
 
 // Only these columns are ever requested. Emails, phones, notes and addresses are never fetched.
 const P_FIELDS = ["Credential ID", "Certificate Status", "Certificate Type", "Certificate Issue Date", "Volunteer", "Projects", "Role / Title", "Contribution Description", "Hours Contributed"];
-const H_FIELDS = ["Credential ID", "Head Name", "Role/Title", "Tenure Start Date", "Tenure End Date", "Department/Focus Area", "Certificate Issue Date"];
+const H_FIELDS = ["Credential ID", "Head Name", "Role/Title", "Tenure Start Date", "Tenure End Date", "Department/Focus Area", "Certificate Issue Date", "Total Contribution Hours"];
 
 // Used only when Airtable env vars are not set, so you can test locally.
 const DEMO: Credential[] = [
@@ -75,18 +76,29 @@ async function fromParticipation(r: Rec): Promise<Credential | undefined> {
   };
 }
 
+/** "12" or "12.5" for a whole or part number of hours (a lookup or rollup may arrive as a list; the first value is used). */
+function hoursText(v: unknown): string | undefined {
+  const raw = Array.isArray(v) ? v[0] : v;
+  const n = typeof raw === "number" ? raw : Number(String(raw ?? "").trim());
+  if (raw == null || raw === "" || !isFinite(n) || n <= 0) return undefined;
+  return String(Math.round(n * 100) / 100);
+}
+
+// A leadership credential, from either the Heads or the Executives table (same columns).
 function fromHeads(r: Rec): Credential | undefined {
   const f = r.fields;
   const roles = andJoin(Array.isArray(f["Role/Title"]) ? (f["Role/Title"] as unknown[]).map(String) : []);
   const focus = s(f["Department/Focus Area"]);
   const from = monthYear(s(f["Tenure Start Date"]));
   const to = monthYear(s(f["Tenure End Date"]));
+  const hours = hoursText(f["Total Contribution Hours"]);
   return {
     id: s(f["Credential ID"]) ?? `CERT-${r.id.slice(-8).toUpperCase()}`,
     name: s(f["Head Name"]) ?? "",
     type: TITLES.Head,
     role: roles || undefined,
-    description: `for outstanding leadership and dedicated service as ${roles || "a leader"} of ${ORG}${focus ? `, guiding ${focus}` : ""}${from ? (to ? `, from ${from} to ${to}` : `, since ${from}`) : ""}.`,
+    description: `for outstanding leadership and dedicated service as ${roles || "a leader"} of ${ORG}${focus ? `, guiding ${focus}` : ""}${from ? (to ? `, from ${from} to ${to}` : `, since ${from}`) : ""}${hours ? `, contributing ${hours} ${hours === "1" ? "hour" : "hours"}` : ""}.`,
+    hours,
     issued: s(f["Certificate Issue Date"]),
     revoked: false,
   };
@@ -103,9 +115,17 @@ export async function lookupCredential(raw: string): Promise<Lookup> {
   try {
     // "CERT-XXXXXXXX" is what the generator prints when Credential ID is blank (last 8 chars of the record ID).
     const formula = `LOWER({Credential ID})='${id.toLowerCase()}'`;
-    const [p, h] = await Promise.all([find(T.participation, formula, P_FIELDS), find(T.heads, formula, H_FIELDS)]);
-    const cred = (p && (await fromParticipation(p))) || (h && fromHeads(h));
-    return cred ? { state: "found", cred } : { state: "missing" };
+    const [p, h, e] = await Promise.allSettled([
+      find(T.participation, formula, P_FIELDS),
+      find(T.heads, formula, H_FIELDS),
+      find(T.executives, formula, H_FIELDS),
+    ]);
+    const val = <X,>(r: PromiseSettledResult<X>) => (r.status === "fulfilled" ? r.value : undefined);
+    const [pr, hr, er] = [val(p), val(h), val(e)];
+    const cred = (pr && (await fromParticipation(pr))) || (hr && fromHeads(hr)) || (er && fromHeads(er));
+    if (cred) return { state: "found", cred };
+    // not found: "missing" only if every table answered; if one could not be read, say so rather than wrongly claiming it does not exist
+    return [p, h, e].some((r) => r.status === "rejected") ? { state: "error" } : { state: "missing" };
   } catch {
     return { state: "error" };
   }
