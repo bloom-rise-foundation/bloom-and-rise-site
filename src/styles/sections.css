@@ -124,7 +124,7 @@
 .stack-card .num{position:absolute;left:clamp(1.4rem,3vw,2.6rem);top:.8rem;font-family:var(--display);font-weight:900;font-size:clamp(4.5rem,11vw,9rem);line-height:1;color:transparent;-webkit-text-stroke:2px var(--ink)}
 .stack-card h3{font-size:clamp(2.4rem,7vw,5.4rem);line-height:1;margin-bottom:.5rem}
 .stack-card p{font-size:clamp(1.1rem,2.2vw,1.6rem);max-width:26ch}
-.stack-card .sc-flower{position:absolute;right:clamp(1rem,3vw,3rem);top:clamp(1rem,3vw,2.4rem);width:clamp(84px,15vw,190px);height:auto}
+.stack-card .sc-flower{position:absolute;right:clamp(1rem,3vw,3rem);top:clamp(1rem,3vw,2.4rem);width:clamp(84px,15vw,190px);height:auto;aspect-ratio:1;max-width:none;opacity:.55}
 
 /* ---------- numbered rows ("How to join in", "How we'll begin") ---------- */
 .rows{list-style:none;padding:0;margin-top:2rem;--ink:var(--rum)}

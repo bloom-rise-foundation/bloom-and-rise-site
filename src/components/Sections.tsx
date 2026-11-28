@@ -161,7 +161,8 @@ export function Stack({ items }: { items: { title: string; text: string }[] }) {
           <span className="num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
           <h3 className="display">{v.title}</h3>
           <p>{v.text}</p>
-          <Flower size={96} className="sc-flower" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="sc-flower" src="/beige-flower.png" width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />
         </article>
       ))}
     </div>
