@@ -184,7 +184,7 @@ A small, binding palette. Token names in the code (CSS custom properties) are no
 **Body Font:** Montserrat (with system-ui, sans-serif)
 **Label Font:** Montserrat, caps
 
-**Character:** Playfair Display is the poster voice: heavy (800) for headlines and card titles, with its lighter italic as the accent word inside headings and the oversized outlined card numbers at 900. Montserrat does the plain talking, and as small wide-tracked caps it labels the controls.
+**Character:** Playfair Display is the poster voice: heavy (800) for headlines and card titles, with its lighter italic as the accent word inside headings and the oversized card numbers at 900 (solid, lining numerals; list numbers start outlined and fill as you scroll, with dividers in the same ink). Montserrat does the plain talking, and as small wide-tracked caps it labels the controls.
 
 ### Hierarchy
 - **Display** (800, clamp(2.8rem, 9vw, 6.5rem), 1.05): page h1.
@@ -238,7 +238,7 @@ Section edges are torn-paper shapes (torn, soft tear, deckle, perforated, pinkin
 A floating Logo Cream glass pill, no blur (a static fill), tightening on scroll. The logo and the menu button measure the bar and always fit. Links are wine caps; the current page is Dusty Blue Ink with a Rose underline. The hamburger opens a full-screen Wine menu whose links draw an underline on hover or press.
 
 ### Cards (Posters, Stack Cards, Tiles)
-- **Posters:** 44px, in Dusty Pink, Ice Blue, Mulberry and Dusty Blue in that order across the focus row; oversized outlined numbers, a large beige favicon flower behind the text at low opacity that turns as you scroll. Titles and text align across cards.
+- **Posters:** 44px, in Dusty Pink, Ice Blue, Mulberry and Dusty Blue in that order across the focus row; oversized solid lining numbers, a large beige favicon flower behind the text at low opacity that turns as you scroll. Titles and text align across cards.
 - **Stack cards:** 48px, same four tones, a beige flower in the corner.
 - **Tiles:** 32px on pink or blue tints with a 10px inset hairline.
 

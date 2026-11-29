@@ -323,7 +323,7 @@
       "name": "Framed Poster Card",
       "kind": "card",
       "refersTo": "card-poster",
-      "description": "4px card with a 1px inset hairline frame, outlined numeral and a quiet title.",
+      "description": "4px card with a 1px inset hairline frame, solid lining numeral and a quiet title.",
       "html": "<article class=\"ds-poster\"><span class=\"ds-num\">01</span><h3>Listen first</h3><p>We start small and ask before we plan.</p></article>",
       "css": ".ds-poster{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:300px;padding:2rem;border-radius:44px;background:#B45A69;color:#570F1D;outline:1px solid color-mix(in srgb,currentColor 30%,transparent);outline-offset:-12px} .ds-num{position:absolute;top:.9rem;left:1.6rem;font-family:\"Playfair Display\",Georgia,serif;font-weight:900;font-size:4.2rem;line-height:1;color:transparent;-webkit-text-stroke:2px #570F1D} .ds-poster h3{font-family:\"Playfair Display\",Georgia,serif;font-weight:800;font-size:1.9rem;line-height:1.04;margin:0 0 .5rem} .ds-poster p{margin:0;font-family:Montserrat,system-ui,sans-serif;font-size:1rem;max-width:30ch}"
     },
