@@ -41,7 +41,7 @@ Undecided. The user declined to name a single differentiating claim in this roun
 Binding (confirmed):
 
 - Name "Bloom & Rise" with suffix "Foundation", and the logo.
-- The palette recorded in the README (logo cream, mulberry, wine, petal, frozen blue, denim, old rose, garnet, blush, glacier) with its tokens in `src/styles/base.css`.
+- The palette in DESIGN.md (Logo Cream, Wine, Mulberry, Garnet, Old Rose, Dusty Pink, Blush, Ice Blue, Dusty Blue and its ink) with its tokens in `src/styles/base.css`.
 - Playfair Display (brand) and Montserrat (body).
 
 Existing voice, visible in current copy: warm, forthright, plain about limits ("We never claim what we do not have").

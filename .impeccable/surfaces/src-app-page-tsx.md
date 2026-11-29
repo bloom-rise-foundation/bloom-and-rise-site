@@ -5,7 +5,9 @@ primary_target: "src/app/page.tsx"
 related_targets: ["src/app/about/page.tsx","src/app/programmes/page.tsx","src/app/team/page.tsx","src/app/get-involved/page.tsx","src/app/contact/page.tsx","src/app/transparency/page.tsx","src/app/verify/page.tsx"]
 ---
 
-# Surface brief: whole site redesign (Persuade; every route)
+# Surface brief: whole site (Persuade; every route)
+
+Refreshed 2026-11-29 to the shipped look on the alpha branch. DESIGN.md is the source of truth for tokens and components; this brief records intent.
 
 ## Scope and visitor
 Persuade. Visitors: prospective volunteers/partners and community/guardians, equal weight. Actions in equal standing: learn (Blueprint), join (Rise with us), partner (Partner with us). Copy may be lightly edited, never changing a factual claim. Phones are first-class.
@@ -13,12 +15,11 @@ Persuade. Visitors: prospective volunteers/partners and community/guardians, equ
 ## Pinned (user): brand palette, Playfair Display + Montserrat, and four set pieces kept: the particle-bloom hero, the lamp string-pull lighting scroll story, the cards and flowers in the focus posters and stack cards, and the lit mission paragraph (word-by-word lighting).
 
 ## Direction contract
-THESIS: The site is a tokonoma alcove: one thing placed with patience, charged emptiness around it. It refuses the crowded NGO scroll of equal tiles; space does the speaking, and the honest status is shown as stages of a stem.
-OWN-WORLD: plaster cream ground with fine grain, hairline rules and square-cornered frames (2 to 4px radius), a wine lacquer shelf under the bloom, wine and denim rooms, petal/rose only for blooms and accents, iris-denim for links and active state. Playfair at light-to-medium weight with generous measure, small Montserrat in wide-tracked caps for controls; rectangular buttons with an arrow.
-STORY: Visitors see candour first (a calm, unhurried page), understand three ways in (learn, join, partner) within the first viewport, and trust the foundation because its status is stated plainly as stages: seed, bud, open.
-FIRST VIEWPORT: Flat plaster bar with name left and tracked caps nav right. Left two-thirds: light Playfair headline (large, off-centre, with empty plaster around it), lead, and the primary action plus two quiet text links (learn, partner). Right third: the particle bloom standing on a wine shelf line at the viewport's lower third. The dark-room dawn flood still plays.
-FORM: Ikebana Alcove, challenger win by user choice, SOURCE growth-metamorphosis-branching-ikebana-ma-arrangement. seed:6392957505d10b30
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+THESIS: "The Alcove, in Bloom." The site began as a tokonoma, one thing placed with patience in charged emptiness, and has since been planted: space still speaks, but the foundation's own playfulness has grown back in. Plain honest text and empty space win over the corporate-charity template.
+OWN-WORLD: plaster cream ground with a fixed fine grain; wine and mulberry rooms; Dusty Pink and Ice Blue rooms; Dusty Blue for fills and actions; Dusty Blue Ink for blue text. Round forms: poster cards 44px, stack cards 48px, tiles 32px, pill buttons and a floating pill header, blob portraits, hairline frames drawn inside cards. Torn, deckled, perforated and stacked-paper edges between rooms, never the same shape twice on a page, the stacked-pages edge only for the footer. Heavy Playfair (800) headlines with an italic accent word; small wide-tracked Montserrat caps for controls only. Wine text on Dusty Blue, Dusty Pink and Ice Blue; cream text only on Wine and Mulberry. The beige favicon flower is the recurring bloom.
+STORY: Visitors see candour first, understand three ways in (learn, join, partner) within the first viewport, and trust the foundation because its status and limits are stated plainly.
+FIRST VIEWPORT: Floating Logo Cream pill header with logo and menu. Headline, lead and actions in the left 62%; the realistic bloom to the right and partly off the edge. The hero opens beige and the wine floods in; petals fall slowly.
+FORM: Evolved from the Ikebana Alcove (the original challenger win) toward round, poster-like playfulness. The square-cornered, light-weight, iris-denim, wine-shelf-plank treatment is retired; do not restore it.
 
 ## Translations and decisions
-Catalog palette (plaster, pine, iris blue, bronze) maps onto the brand tokens: plaster = Logo Cream, pine/bronze = Mulberry/Wine, iris = Denim, bloom = Petal/Old Rose. Japanese vertical lettering is not used. The top bar stays (no left rail) so the pinned scroll stories keep their geometry.
+Palette tokens keep their old names in code (--rum wine, --beet mulberry, --pink Dusty Pink, --blue Ice Blue, --denim Dusty Blue, --lemon Logo Cream). The top bar stays so the pinned scroll stories keep their geometry. Motion is compositor-only and has a lite mode for weak devices.
