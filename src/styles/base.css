@@ -121,6 +121,7 @@ input,textarea,select{font-size:max(16px,1em)}
   html{overscroll-behavior-y:none}
   /* comfortable 44px targets */
   .fcol a,.footer .socials a,.socials a,.bio-more summary{min-height:44px;display:inline-flex;align-items:center}
+  .logo{min-height:44px;align-items:center}
   .vrow input,.vrow button{min-height:48px}
   /* press feedback replaces hover */
   .fcol a:active,.socials a:active,.tile-link:active{opacity:.6}
