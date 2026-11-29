@@ -21,6 +21,10 @@ export const closingDefaults: ClosingContent = {
 
 // Per-page overrides, keyed by path. Leave a field out (or as "") to keep the default.
 export const closingByPage: Record<string, Partial<ClosingContent>> = {
+  "/": {
+    title: "Unite. Act. Thrive.",
+    script: "Your support transforms lives.",
+  },
   "/about": {
     title: "Spotted a gap?",
     script: "Tell us",

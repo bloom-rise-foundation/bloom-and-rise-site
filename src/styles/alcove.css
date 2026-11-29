@@ -414,5 +414,9 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
   .closing .flank.left{left:clamp(1rem,12vw,5rem)}
   .closing .flank.right{right:clamp(1rem,12vw,5rem)}
 }
+/* homepage closing: title and script each stay on one line at every width */
+.closing.one-line h2{max-width:none;white-space:nowrap;font-size:min(clamp(2.8rem,8.4vw,7rem),8.4vw)}
+.closing.one-line h2 .script{font-size:.62em}
+
 /* the footer edge has one fixed height whatever its shape, so the closing flowers can stand with their stems tucked just behind it */
 .footer-shell>.edge-div{--eh:40px}
