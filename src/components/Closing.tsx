@@ -3,13 +3,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { partnerHref } from "@/config/site";
 import { FlankFlowers } from "./FlankFlowers";
-import { closingDefaults, closingByPage, type ClosingContent } from "@/config/closing";
+import { closingDefaults, closingByPage } from "@/config/closing";
 
 /** The per-page call to action above the footer (copy lives in config/closing.ts). */
 export default function Closing() {
   const pathname = usePathname() || "/";
   const o = closingByPage[pathname.replace(/(.)\/$/, "$1")] ?? {};
-  const pick = (k: keyof ClosingContent) => o[k]?.trim() || closingDefaults[k];
+  const pick = (k: "title" | "script" | "primaryLabel" | "primaryHref" | "secondaryLabel" | "secondaryHref"): string => o[k]?.trim() || closingDefaults[k];
   return (
     <section className={pathname === "/" ? "closing one-line" : "closing"}>
       <FlankFlowers>
