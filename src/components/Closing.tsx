@@ -18,7 +18,9 @@ export default function Closing() {
         <div className="row">
           <div data-fx="mag"><Link className="btn" href={pick("primaryHref")}>{pick("primaryLabel")}</Link></div>
           <div data-fx="mag"><Link className="btn ghost" href={pick("secondaryHref")}>{pick("secondaryLabel")}</Link></div>
-          {pick("primaryHref") !== partnerHref && pick("secondaryHref") !== partnerHref && (
+          {o.tertiaryLabel ? (
+            <div data-fx="mag"><a className="btn ghost" href={o.tertiaryHref || partnerHref}>{o.tertiaryLabel}</a></div>
+          ) : pick("primaryHref") !== partnerHref && pick("secondaryHref") !== partnerHref && (
             <div data-fx="mag"><a className="btn ghost" href={partnerHref}>Partner with us</a></div>
           )}
         </div>

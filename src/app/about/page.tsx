@@ -10,13 +10,13 @@ export default function About() {
     <>
       <PageHero
         tone="blue"
-        title="Who we"
-        script="are"
-        lead="Bloom & Rise Foundation promotes girls’ and women’s health, encourages open conversations about overlooked issues, and expands access to STEM education and opportunities. We support orphans and vulnerable children to feel safe, valued, and able to thrive."
+        title="Our"
+        script="purpose"
+        lead="Bloom & Rise Foundation intends to break the silence on stigmatized topics, expand hands-on science and tech mentorship, and partnering with local shelters, we help young people build confidence and shape their own futures."
       />
       <Section>
-        <h2 className="sr-only">What we hold to</h2>
-        <TileGrid items={site.values.map((v, i) => ({ ...v, tone: tones[i % tones.length] }))} />
+        <h2 className="sr-only">What we are here to do</h2>
+        <TileGrid items={site.purpose.map((v, i) => ({ ...v, tone: tones[i % tones.length] }))} />
       </Section>
       <Section tone="pink" close>
         <Reveal><h2 className="display">How we’ll <span className="script">begin</span></h2></Reveal>

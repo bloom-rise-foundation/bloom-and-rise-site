@@ -7,6 +7,9 @@ export type ClosingContent = {
   primaryHref: string;
   secondaryLabel: string;
   secondaryHref: string;
+  /** Optional third button. Without it, a "Partner with us" button is added unless a button already points there. */
+  tertiaryLabel?: string;
+  tertiaryHref?: string;
 };
 
 // Used on every page unless that page overrides a field below.
@@ -26,12 +29,14 @@ export const closingByPage: Record<string, Partial<ClosingContent>> = {
     script: "Your support transforms lives.",
   },
   "/about": {
-    title: "Spotted a gap?",
-    script: "Tell us",
-    primaryLabel: "Join us",
+    title: "Want to build change?",
+    script: "Start here",
+    primaryLabel: "Volunteer",
     primaryHref: "/get-involved",
-    secondaryLabel: "Reach us",
+    secondaryLabel: "Contact us",
     secondaryHref: "/contact",
+    tertiaryLabel: "Support us",
+    tertiaryHref: partnerHref,
   },
   "/contact": {
     title: "Bring your curiosity.",

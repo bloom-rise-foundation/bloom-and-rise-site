@@ -408,19 +408,19 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 .closing{--cb:0px;--fh:clamp(130px,19vw,280px);--clear:4.6rem;padding-bottom:var(--clear)}
 .flank-wrap{--cb:0px}
 .closing .flank{bottom:calc(1.2rem - var(--clear))}
+/* the text is always centred on the page; the right flower is slightly narrower, so it stands in a little further to give both flowers the same clear space inside (left is .887 of the flower height wide, right .555) */
+.closing .flank.right{right:calc(clamp(.4rem,3vw,3rem) + var(--fh) * .332)}
 @media(max-width:1000px){
   .closing{--fh:clamp(120px,34vw,210px);padding-bottom:calc(var(--clear) + var(--fh) + 1.2rem)}
   .closing .flank{bottom:calc(1.2rem - var(--clear) - var(--fh) - 1.2rem)}
   .closing .flank.left{left:clamp(1rem,12vw,5rem)}
-  .closing .flank.right{right:clamp(1rem,12vw,5rem)}
+  .closing .flank.right{right:calc(clamp(1rem,12vw,5rem) + var(--fh) * .332)}
 }
-/* the two flowers differ in width (left .887 of its height, right .555), so the gap between them is centred .166 of a flower-height right of the screen centre: shift the whole closing block there so it sits exactly between them */
-.closing .flank-wrap>.wrap{translate:calc(var(--fh) * .166) 0}
 /* homepage closing: title and script each stay on one line at every width */
 .closing.one-line h2{max-width:none;white-space:nowrap;font-size:min(clamp(2.8rem,8.4vw,7rem),7.8vw)}
 .closing.one-line h2 .script{font-size:.62em}
-/* with the flowers beside the text, keep the italic line at least 2rem clear of them (gap between flowers is about 66vw) */
-@media(min-width:1001px){.closing.one-line h2{font-size:min(clamp(2.8rem,8.4vw,7rem),7.8vw,calc(8.1vw - .49rem))}}
+/* with the flowers beside the text, keep the italic line clear of them (the gap between flowers is about 60vw) */
+@media(min-width:1001px){.closing.one-line h2{font-size:min(clamp(2.8rem,8.4vw,7rem),7.8vw,calc(7.3vw - .49rem))}}
 
 /* the footer edge has one fixed height whatever its shape, so the closing flowers can stand with their stems tucked just behind it */
 .footer-shell>.edge-div{--eh:40px}

@@ -51,10 +51,10 @@ export const site = {
   ],
   phrases: ["health awareness", "open conversations", "STEM education", "support for orphans and vulnerable children"],
   focus: [
-    { title: "Girls’ and women’s health", tone: "pink", text: "Forthright guidance on periods, puberty and stigma, with a discreet pointer to qualified help." },
-    { title: "Open conversations", tone: "blue", text: "Voluntary spaces to voice the questions that rarely find a hearing." },
-    { title: "STEM education", tone: "beet", text: "Workshops and mentors who bring a science career within reach." },
-    { title: "Vulnerable children", tone: "rum", text: "Supervised activities where every child feels cherished and secure." },
+    { title: "Girls’ and women’s health", tone: "pink", text: "Deliver clear, accurate health education and connect individuals with caring professionals." },
+    { title: "Open conversations", tone: "blue", text: "Host judgment-free spaces to explore unspoken questions, with complete respect for personal boundaries." },
+    { title: "STEM education", tone: "beet", text: "Spark curiosity through hands-on workshops, mentorship, and real tech opportunities for youth." },
+    { title: "Orphans and vulnerable children", tone: "rum", text: "Collaborate with local shelters to ensure every child feels safe, valued, and ready to grow." },
   ],
   joinSteps: [
     { title: "Learn", script: "something new", text: "Take away one reliable fact about health, STEM or child safety." },
@@ -67,13 +67,20 @@ export const site = {
     { title: "Stay honest", text: "We never claim what we do not have." },
     { title: "Protect people", text: "Consent, supervision and privacy come first, above all with children." },
   ],
+  // The four cards under "Our purpose" on the About page (the homepage stack uses `values`).
+  purpose: [
+    { title: "Spark curiosity", text: "Hands-on STEM mentorship that turns interest into real-world skills." },
+    { title: "Normalize the conversation", text: "Judgment-free spaces to ask hard questions about health and well-being." },
+    { title: "Bridge the gap", text: "Connecting underserved youth directly with trusted resources and role models." },
+    { title: "Nurture potential", text: "Consistent, protective support that helps vulnerable children thrive." },
+  ],
   begin: [
-    { title: "Form", script: "the team", text: "" },
-    { title: "Listen", script: "to the community", text: "" },
-    { title: "Find", script: "trusted advisers", text: "" },
-    { title: "Plan", script: "for safety", text: "" },
-    { title: "Pilot", script: "one or two activities", text: "" },
-    { title: "Learn", script: "and adapt", text: "" },
+    { title: "Align", script: "the founding group", text: "" },
+    { title: "Hear", script: "what youth need", text: "" },
+    { title: "Invite", script: "qualified guides", text: "" },
+    { title: "Set", script: "clear boundaries", text: "" },
+    { title: "Test", script: "early sessions", text: "" },
+    { title: "Refine", script: "from feedback", text: "" },
   ],
   // Put the PDF in the project's public/ folder; href is its filename with a leading slash.
   rolesPdf: { label: "Download the role descriptions (PDF)", href: "/docs/available-roles.pdf" },
