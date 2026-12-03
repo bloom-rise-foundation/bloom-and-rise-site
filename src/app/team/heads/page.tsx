@@ -2,7 +2,7 @@ import { PageHero, Section, TeamGrid } from "@/components/Sections";
 import { Flower, PetalRing } from "@/components/Decor";
 import { Reveal } from "@/components/ui";
 import { heads, byDepartment } from "@/data/team";
-export const metadata = { title: "Heads" };
+export const metadata = { title: "Heads", robots: { index: true, follow: true, noimageindex: true } };
 
 const tones = ["pink", "", "blue", ""] as const;
 const depts = byDepartment(heads);

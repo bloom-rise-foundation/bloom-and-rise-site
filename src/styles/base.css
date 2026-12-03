@@ -15,6 +15,10 @@ html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.7;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:inherit}
 img,svg{max-width:100%}
+/* images cannot be dragged out or long-press saved; text selection, right-click and keyboard are left alone for accessibility */
+img{-webkit-user-drag:none;-webkit-touch-callout:none}
+.photo,.photo img{-webkit-user-select:none;user-select:none}
+.photo img{pointer-events:none}
 :focus-visible{outline:3px solid var(--beet);outline-offset:3px;border-radius:6px}
 .wrap{width:min(var(--wrap),100% - 2 * max(1.25rem,var(--inset-x)));margin-inline:auto}
 main,footer,.closing{position:relative;z-index:1}

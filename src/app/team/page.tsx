@@ -1,6 +1,6 @@
 import { PageHero, Section, TeamRows } from "@/components/Sections";
 import { team } from "@/data/team";
-export const metadata = { title: "Executive" };
+export const metadata = { title: "Executive", robots: { index: true, follow: true, noimageindex: true } };
 
 export default function Team() {
   return (

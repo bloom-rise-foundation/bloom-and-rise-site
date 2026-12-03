@@ -35,7 +35,7 @@ export function Footer({ year }: { year: number }) {
       </div>
       <div className="wordmark" aria-hidden><span>Bloom <em>&amp; Rise</em></span></div>
       <div className="wrap fbottom small">
-        <span>© {year} {site.name} {site.suffix}</span>
+        <span>© {year} {site.name} {site.suffix}. Text, images and design may not be reused without permission.</span>
         <Link href="/sitemap">Sitemap</Link>
         <span>{site.statusShort}</span>
       </div>
