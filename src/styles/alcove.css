@@ -335,8 +335,8 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 .section.dark .steps,.section.beet .steps{--ink:var(--lemon)}
 .steps .rows{margin-top:0}
 .rail{position:absolute;left:0;top:0;bottom:0;width:var(--rw)}
-.rail::before,.rail-fill{content:"";position:absolute;left:calc(var(--rw) / 2 - 1.5px);top:0;bottom:0;width:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 20%,transparent)}
-.rail-fill{background:var(--rose);transform-origin:top}
+.rail::before,.rail-fill{content:"";position:absolute;left:calc(var(--rw) / 2 - 1.5px);top:0;bottom:0;width:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 28%,transparent)}
+.rail-fill{background:var(--ink);transform-origin:top}
 .rail-ride{position:absolute;left:0;top:0;width:var(--rw);height:100%}
 .rail-flower{display:block;width:calc(var(--rw) * 1.5);height:calc(var(--rw) * 1.5);margin:calc(var(--rw) * -.75) 0 0 calc(var(--rw) * -.25);max-width:none}
 @supports (animation-timeline:view()){
