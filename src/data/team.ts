@@ -14,7 +14,7 @@ export const team: Member[] = [
     name: "Bettina Kukua Donkoh",
     role: "Vice President",
     bio: "As Vice President of Bloom and Rise, I am a dedicated Year 12 student passionate about serving as a voice for the underserved. Founded alongside close friends, our non-profit organization works to uplift women and children worldwide through impactful community initiatives and essential resource distribution. Nevertheless, still as an ordinary girl who loves crocheting and playing badminton, i believe with your help, every dream can become a reality.",
-    photo: "/team/bettina.jpg",
+    photo: "/team/bettina-v2.jpg",
   },
   {
     name: "Shreya Riny Sumanlal",
