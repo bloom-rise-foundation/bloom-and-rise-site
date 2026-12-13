@@ -25,7 +25,7 @@ export default function Heads() {
         <h2 className="sr-only">Departments</h2>
         <nav className="dept-bands" aria-label="Jump to a department">
           {[depts.slice(0, 6), depts.slice(6)].filter((row) => row.length).map((row, r) => (
-            <ul key={r} className={`dept-band ${r ? "wine" : "pink"}`}>
+            <ul key={r} className={`dept-band ${r ? "pink" : "wine"}`}>
               {row.map((d, i) => (
                 <li key={d.id}>
                   {i > 0 && <BandFlower />}
