@@ -433,7 +433,7 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 /* closing titles can set a word in the script colour inline (a title like "every *‘later’* topic") */
 .closing .script.inline{display:inline;margin-inline:0}
 
-/* ---------- event countdown (/programmes): two cream flip cards hang on cords in the mulberry room ---------- */
+/* ---------- event countdown (/programmes): two cream flip cards hang on cords in the wine room ---------- */
 .countdown{--cw:clamp(5.6rem,17vw,9.5rem);--ch:calc(var(--cw) * 1.42);display:grid;justify-items:center;text-align:center;color:var(--lemon);padding-top:clamp(1rem,3vw,2rem)}
 .cd-cards{display:flex;gap:clamp(.5rem,1.6vw,1rem);padding-top:clamp(3.5rem,9vw,6rem)}
 .cd-card{position:relative;display:grid;place-items:center;width:var(--cw);height:var(--ch);border-radius:clamp(10px,1.6vw,16px);background:var(--lemon);color:var(--rum);

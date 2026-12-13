@@ -4,7 +4,6 @@ description: The Alcove, in bloom. Plaster cream and wine rooms, round playful c
 colors:
   logo-cream: "#FCF1DA"
   wine: "#570F1D"
-  mulberry: "#6F2B34"
   garnet: "#94404F"
   old-rose: "#C65C6A"
   dusty-pink: "#B45A69"
@@ -104,8 +103,8 @@ components:
     backgroundColor: "{colors.ice-blue}"
     textColor: "{colors.wine}"
     rounded: "{rounded.card}"
-  card-poster-mulberry:
-    backgroundColor: "{colors.mulberry}"
+  card-poster-wine:
+    backgroundColor: "{colors.wine}"
     textColor: "{colors.logo-cream}"
     rounded: "{rounded.card}"
   card-poster-dusty-blue:
@@ -129,7 +128,7 @@ components:
 
 <!-- impeccable:design-map -->
 Name: Bloom & Rise Foundation
-Colors: primary: wine #570F1D; secondary: mulberry #6F2B34; tertiary: garnet #94404F; neutral: logo-cream #FCF1DA; primary: dusty-blue #8DA9C4; primary: dusty-blue-ink #485C70 (+6 more in the sidecar)
+Colors: primary: wine #570F1D; tertiary: garnet #94404F; neutral: logo-cream #FCF1DA; primary: dusty-blue #8DA9C4; primary: dusty-blue-ink #485C70 (+6 more in the sidecar)
 Fonts: Playfair Display (display, hero, headline, statement, title); Montserrat (body, lead, label)
 Spacing: xs 8px, sm 14px, md 24px, lg 48px, section clamp(4rem, 9vw, 7rem)
 Radius: hair 2px, menu 22px, tile 32px, card 44px, stack 48px, pill 999px
@@ -154,7 +153,7 @@ Don't:
 - Don't add claims the status list in the site config does not support, or publish minors' photos or bios without consent.
 - Don't slide into the corporate-charity template.
 Do:
-- Do use Wine text on Dusty Blue, Dusty Pink and Ice Blue; cream text only on Wine and Mulberry.
+- Do use Wine text on Dusty Blue, Dusty Pink and Ice Blue; cream text only on Wine (Mulberry is retired).
 - Do keep to the two blues (Ice Blue, Dusty Blue) and use Dusty Blue Ink for blue text.
 - Do keep cards round and framed with the 1px inset hairline.
 - Do use a different torn edge for every room boundary on a page, and the stacked-pages edge for the footer only.

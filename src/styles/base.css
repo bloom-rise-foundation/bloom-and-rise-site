@@ -1,8 +1,8 @@
 /* THEME TOKENS: change colours, fonts and radii here. */
 :root{
-  /* palette: Logo cream (--lemon, page), Mulberry (--beet, headings/buttons), Wine (--rum, text + dark rooms), Petal (--pink, soft cards),
+  /* palette: Logo cream (--lemon, page), Wine (--beet, now the same as --rum: Mulberry is retired), Wine (--rum, text + dark rooms), Petal (--pink, soft cards),
      Frozen blue (--blue), Denim, Old rose (--rose), Garnet, Blush, Glacier. Token names are kept from earlier palettes so every component follows. */
-  --pink:#B45A69; --beet:#6F2B34; --blue:#CFE3F3; --lemon:#FCF1DA; --rum:#570F1D; --leaf:#B45A69; --denim:#8DA9C4; --denim-ink:color-mix(in srgb,#8DA9C4 45%,#101c2c);
+  --pink:#B45A69; --beet:#570F1D; --blue:#CFE3F3; --lemon:#FCF1DA; --rum:#570F1D; --leaf:#B45A69; --denim:#8DA9C4; --denim-ink:color-mix(in srgb,#8DA9C4 45%,#101c2c);
   --rose:#C65C6A; --garnet:#94404F; --blush:#F9DAD8; --glacier:#8DA9C4;
   --bg:var(--lemon); --ink:var(--rum);
   --display:var(--font-display),"Playfair Display",Georgia,serif;
@@ -37,7 +37,7 @@ h1 .script,h2 .script{margin-inline-start:.18em}
 .note{margin-top:1.5rem;max-width:60ch}
 .row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
 .btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;background:var(--beet);color:var(--lemon);font-weight:700;text-decoration:none;border:2px solid var(--beet);transition:transform .16s var(--ease),background-color .18s ease,color .18s ease,box-shadow .18s ease}
-@media(hover:hover) and (pointer:fine){.btn:hover{box-shadow:0 10px 26px rgba(111,43,52,.28)}}
+@media(hover:hover) and (pointer:fine){.btn:hover{box-shadow:0 10px 26px rgba(87,15,29,.28)}}
 .btn.ghost{background:transparent;color:var(--beet);box-shadow:none}
 @media(hover:hover) and (pointer:fine){.btn.ghost:hover{background:var(--beet);color:var(--lemon)}}
 .btn:active,.burger:active,.vrow button:active,.cred-actions .btn:active,.bio-more summary:active{transform:scale(.97)}

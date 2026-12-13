@@ -4,7 +4,6 @@ description: The Alcove, in bloom. Plaster cream and wine rooms, round playful c
 colors:
   logo-cream: "#FCF1DA"
   wine: "#570F1D"
-  mulberry: "#6F2B34"
   garnet: "#94404F"
   old-rose: "#C65C6A"
   dusty-pink: "#B45A69"
@@ -104,8 +103,8 @@ components:
     backgroundColor: "{colors.ice-blue}"
     textColor: "{colors.wine}"
     rounded: "{rounded.card}"
-  card-poster-mulberry:
-    backgroundColor: "{colors.mulberry}"
+  card-poster-wine:
+    backgroundColor: "{colors.wine}"
     textColor: "{colors.logo-cream}"
     rounded: "{rounded.card}"
   card-poster-dusty-blue:
@@ -157,7 +156,7 @@ A small, binding palette. Token names in the code (CSS custom properties) are no
 
 ### Secondary
 - **Dusty Pink** (#B45A69, [--pink], [--leaf]): The pink rooms, pink poster and stack cards, the pink ribbon, script accents on dark rooms, petals, the selection highlight. Mid-dark, so wine text on it is about 3:1: use it for large type and short text, and prefer cream where text is small.
-- **Mulberry** (#6F2B34, [--beet]): Dark colour-block rooms and the mulberry card; text on it is Logo Cream.
+- **Mulberry** retired (2026-12-13): every former Mulberry surface (dark rooms, the dark card, [--beet]) is now Wine; text on it is Logo Cream.
 - **Old Rose** (#C65C6A, [--rose]): Italic script accents inside headings, the stage marker, the cursor's petals on light ground, the stem line.
 
 ### Tertiary
@@ -266,7 +265,7 @@ Wine, with a pattern strip of bold geometric tiles (flowers, the symbols for wom
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Wine text on Dusty Blue, Dusty Pink and Ice Blue; cream text only on Wine and Mulberry.
+- **Do** use Wine text on Dusty Blue, Dusty Pink and Ice Blue; cream text only on Wine (Mulberry is retired).
 - **Do** keep to the two blues (Ice Blue, Dusty Blue) and use Dusty Blue Ink for blue text.
 - **Do** keep cards round and framed with the 1px inset hairline.
 - **Do** use a different torn edge for every room boundary on a page, and the stacked-pages edge for the footer only.
