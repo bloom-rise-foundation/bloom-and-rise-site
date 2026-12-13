@@ -16,7 +16,7 @@ export default function About() {
       />
       <Section>
         <h2 className="sr-only">What we are here to do</h2>
-        <TileGrid items={site.purpose.map((v, i) => ({ ...v, tone: tones[i % tones.length] }))} />
+        <TileGrid arch items={site.purpose.map((v, i) => ({ ...v, tone: tones[i % tones.length] }))} />
       </Section>
       <Section tone="pink" close>
         <Reveal><h2 className="display">How we’ll <span className="script">begin</span></h2></Reveal>

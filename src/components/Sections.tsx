@@ -103,9 +103,10 @@ export function Tile({ title, text, tone, i = 0, reveal = true, href }: TileData
   return href ? <Link href={href} {...props}>{inner}</Link> : <div {...props}>{inner}</div>;
 }
 
-export function TileGrid({ items, fill = false }: { items: TileData[]; fill?: boolean }) {
+/** `arch`: the cards are arches (a full round top, softly rounded foot) sized from the grid's own width. */
+export function TileGrid({ items, fill = false, arch = false }: { items: TileData[]; fill?: boolean; arch?: boolean }) {
   return (
-    <div className={`focus${fill ? " fill" : ""}`}>
+    <div className={`focus${fill ? " fill" : ""}${arch ? " arch" : ""}`}>
       {items.map((t, i) => <Tile key={t.title} {...t} i={i} />)}
     </div>
   );

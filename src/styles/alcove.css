@@ -453,3 +453,20 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
   @keyframes cdSway{from{rotate:-1.4deg}to{rotate:1.4deg}}
 }
 @media print{.cd-card::before{display:none}.cd-card{animation:none;box-shadow:none;border:1px solid #000}}
+
+/* ---------- arch cards (About: Our purpose) ----------
+   The grid is a size container, so every card knows its own width (--tw) from the grid's width, the column count and the gap.
+   The top corners are half that width (a true semicircle at any size); the foot keeps the site's soft card corners.
+   Four across on wide screens, two on tablets, one (capped, centred) on phones; the text sits in the body of the arch. */
+.focus.arch{container-type:inline-size;--cols:4;--ag:clamp(.9rem,2vw,1.4rem);--tall:1.42;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--ag);justify-items:center}
+.focus.arch .tile,.focus.arch .tile:nth-child(n){grid-column:auto;
+  --tw:min(calc((100cqw - (var(--cols) - 1) * var(--ag)) / var(--cols)),var(--cap,100cqw));
+  width:var(--tw);min-height:calc(var(--tw) * var(--tall));
+  border-radius:calc(var(--tw) / 2) calc(var(--tw) / 2) clamp(22px,calc(var(--tw) * .12),34px) clamp(22px,calc(var(--tw) * .12),34px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:calc(var(--tw) * .3) clamp(1.1rem,calc(var(--tw) * .1),2rem) clamp(1.6rem,calc(var(--tw) * .14),2.6rem)}
+.focus.arch .tile{outline-offset:-9px}
+.focus.arch .tile h3{font-size:clamp(1.35rem,calc(var(--tw) * .085),2rem);line-height:1.08;text-wrap:balance;margin-bottom:.7rem}
+.focus.arch .tile p{font-size:clamp(.95rem,calc(var(--tw) * .052),1.05rem);line-height:1.6;text-wrap:pretty;max-width:22ch}
+@media(max-width:1000px){.focus.arch{--cols:2;--tall:1.22}}
+@media(max-width:560px){.focus.arch{--cols:1;--tall:1.02;--cap:21rem;row-gap:1.4rem}}
