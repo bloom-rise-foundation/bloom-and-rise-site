@@ -7,20 +7,33 @@ export const metadata = { title: "Heads", robots: { index: true, follow: true, n
 const tones = ["pink", "", "blue", ""] as const;
 const depts = byDepartment(heads);
 
+/** The small four-petal flower between department links (petals in the text colour, a pinhole of the band colour at its heart). */
+function BandFlower() {
+  return (
+    <svg className="band-flower" viewBox="-10 -10 20 20" aria-hidden>
+      <circle cx="0" cy="-4.6" r="4.4" /><circle cx="4.6" cy="0" r="4.4" /><circle cx="0" cy="4.6" r="4.4" /><circle cx="-4.6" cy="0" r="4.4" />
+      <circle className="band-flower-eye" cx="0" cy="0" r="1.5" />
+    </svg>
+  );
+}
+
 export default function Heads() {
   return (
     <>
       <PageHero tone="rum" title="The heads behind " script="Bloom & Rise" lead="The students who lead our programmes, day to day, by department." />
       <Section>
         <h2 className="sr-only">Departments</h2>
-        <nav className="dept-nav" aria-label="Jump to a department">
-          <ul>
-            {depts.map((d) => (
-              <li key={d.id}>
-                <a href={`#${d.id}`}>{d.name}</a>
-              </li>
-            ))}
-          </ul>
+        <nav className="dept-bands" aria-label="Jump to a department">
+          {[depts.slice(0, 6), depts.slice(6)].filter((row) => row.length).map((row, r) => (
+            <ul key={r} className={`dept-band ${r ? "pink" : "wine"}`}>
+              {row.map((d, i) => (
+                <li key={d.id}>
+                  {i > 0 && <BandFlower />}
+                  <a href={`#${d.id}`}>{d.name}</a>
+                </li>
+              ))}
+            </ul>
+          ))}
         </nav>
       </Section>
       {depts.map((d, i) => (

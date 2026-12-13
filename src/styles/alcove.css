@@ -273,12 +273,6 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 /* =====================================================================
    HEADS, BY DEPARTMENT
    ===================================================================== */
-.dept-nav ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:.7rem}
-.dept-nav a{display:inline-flex;align-items:center;gap:.6rem;padding:.6rem 1.1rem;min-height:44px;border-radius:999px;border:2px solid var(--rum);text-decoration:none;font-weight:600;font-size:.95rem;line-height:1.2;transition:background-color .25s ease,color .25s ease,transform .3s var(--ease-overshoot)}
-@media(hover:hover) and (pointer:fine){
-  .dept-nav a:hover{background:var(--rum);color:var(--lemon);transform:translateY(-3px) rotate(-1.2deg)}
-}
-.dept-nav a:active{transform:scale(.96)}
 .dept{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:start}
 .dept-head{position:sticky;top:calc(var(--hdr) + 1.5rem)}
 .dept-head h2{font-size:clamp(1.7rem,2.9vw,2.6rem);margin-bottom:.9rem;overflow-wrap:normal;hyphens:none}
@@ -485,3 +479,18 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 
 /* the Denim rooms (#5E83AE): Wine text, and the italic accent words in cream (rose or garnet would not read on it) */
 .section.blue .script,.page-hero.blue .script,.poster.blue .script,.stack-card.blue .script,.tile.blue .script{color:var(--lemon)}
+
+/* ---------- Heads: department links as two full-width bands (wine, then dusty pink) with small flowers between ---------- */
+.dept-bands{width:100vw;margin-inline:calc(50% - 50vw);display:grid;gap:clamp(.9rem,2vw,1.5rem)}
+.dept-band{--bb:var(--rum);--bt:var(--lemon);list-style:none;margin:0;padding:clamp(.6rem,1.4vw,.9rem) max(1.25rem,var(--inset-x));background:var(--bb);color:var(--bt);
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:.2rem}
+.dept-band.pink{--bb:var(--pink);--bt:var(--rum)}
+.dept-band li{display:flex;align-items:center}
+.dept-band a{display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem;color:inherit;text-decoration:none;font-weight:600;font-size:clamp(.95rem,1.4vw,1.15rem);
+  text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:.3em;transition:text-decoration-color .2s ease}
+.dept-band a:focus-visible{outline-color:var(--bt)}
+@media(hover:hover) and (pointer:fine){.dept-band a:hover{text-decoration-color:currentColor}}
+.dept-band a:active{text-decoration-color:currentColor}
+.band-flower{flex:none;width:clamp(20px,2vw,28px);height:clamp(20px,2vw,28px);margin-inline:clamp(.6rem,1.6vw,1.2rem);fill:currentColor}
+.band-flower-eye{fill:var(--bb)}
+@media(max-width:600px){.dept-band{justify-content:center;column-gap:0}.band-flower{margin-inline:.45rem}}
