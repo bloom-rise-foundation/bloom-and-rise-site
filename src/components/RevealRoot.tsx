@@ -30,7 +30,14 @@ export default function RevealRoot() {
       { rootMargin: "0px 0px -8% 0px" },
     );
     els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
+    // rooms well out of view pause their looping animations (swaying cards, marquees, glows); they resume before they scroll back in
+    const rooms = Array.from(document.querySelectorAll<HTMLElement>("main section, .closing, .footer-shell"));
+    const pause = new IntersectionObserver(
+      (entries) => { for (const e of entries) e.target.classList.toggle("paused", !e.isIntersecting); },
+      { rootMargin: "300px 0px" },
+    );
+    rooms.forEach((r) => pause.observe(r));
+    return () => { io.disconnect(); pause.disconnect(); };
   }, [path]);
 
   return null;

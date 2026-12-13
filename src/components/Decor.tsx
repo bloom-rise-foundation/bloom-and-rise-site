@@ -151,12 +151,12 @@ export function Bloom() {
 /** The large beige favicon flower, used wherever a big decorative flower sits behind content (cards, page openers, department heads). */
 export function PetalRing(_props: { count?: number }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className="petal-ring" src="/beige-flower.png" width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />;
+  return <img className="petal-ring" src="/beige-flower.webp" width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />;
 }
 
 export function PosterFlower(_props: { count?: number }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className="poster-flower" src="/beige-flower.png" width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />;
+  return <img className="poster-flower" src="/beige-flower.webp" width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />;
 }
 
 /** Petals that keep falling, slowly, down every page once the hero flower has broken apart. Each is a shaded, veined petal (the

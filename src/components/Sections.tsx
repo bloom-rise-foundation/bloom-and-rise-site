@@ -162,7 +162,7 @@ export function Stack({ items }: { items: { title: string; text: string }[] }) {
           <h3 className="display">{v.title}</h3>
           <p>{v.text}</p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="sc-flower" src="/beige-flower.png" width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />
+          <img className="sc-flower" src="/beige-flower.webp" width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />
         </article>
       ))}
     </div>
@@ -176,7 +176,7 @@ export function Steps({ items }: { items: { title: string; script: string; text:
       <div className="rail" aria-hidden>
         <i className="rail-fill" />
         <span className="rail-ride">{/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="rail-flower" src="/rail-flower.png" width={256} height={256} alt="" decoding="async" /></span>
+          <img className="rail-flower" src="/rail-flower.webp" width={256} height={256} alt="" decoding="async" /></span>
       </div>
       <ol className="rows">
         {items.map((s, i) => (
@@ -252,7 +252,7 @@ export function Spotlight() {
         <div className="lamp-rig" aria-hidden>
           <div className="lamp-idle">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="lamp-img" src="/lamp.png" width={380} height={638} alt="" decoding="async" />
+            <img className="lamp-img" src="/lamp.webp" width={380} height={638} alt="" decoding="async" />
             <i className="lamp-dim" />
           </div>
         </div>

@@ -17,3 +17,8 @@
 .edge-div.pages::before{background:color-mix(in srgb,var(--c) 38%,#F7E8D4);-webkit-mask-image:var(--mb);mask-image:var(--mb);transform:translateY(-9px)}
 .edge-div.pages::after{background:var(--c)}
 .edge-div.bottom.pages::before{transform:translateY(9px)}
+
+/* one edge per boundary: when a room already hangs its edge down into the next coloured room, that room's own top edge stands down
+   (both edges otherwise overlap in the same strip and show as a torn band with the wrong colour inside it) */
+.page-hero:has(> .edge-div.bottom) + .section > .edge-div.top,
+.section:has(> .edge-div.bottom) + .section > .edge-div.top{display:none}

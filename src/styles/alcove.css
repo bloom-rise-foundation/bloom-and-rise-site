@@ -234,6 +234,10 @@ html.lite .stack-card{box-shadow:none}
 html.lite .bloom .warm{display:none}
 html.lite .pollen{display:none}
 html.lite{scroll-behavior:auto}
+/* lite: the looping ornaments hold still (the swaying flowers and countdown cards, the background drift, the lamp's idle glow) */
+html.lite .flank,html.lite .cd-card,html.lite .bg i,html.lite .lamp-idle,html.lite .light-idle,html.lite .bulb-glow{animation:none!important}
+/* rooms out of view pause their animations (RevealRoot marks them) */
+.paused,.paused *{animation-play-state:paused!important}
 
 /* role addresses on the contact page */
 .mails{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.2rem;max-width:34rem}
