@@ -243,7 +243,10 @@ A floating Logo Cream glass pill, no blur (a static fill), tightening on scroll.
 - **Tiles:** 32px on pink or blue tints with a 10px inset hairline.
 
 ### Rails and lists
-Numbered lists run beside a rail that fills as you scroll while the beige favicon flower rides it down, turning.
+Numbered lists run beside a rail. The flower rides it as a sticky marker at mid-screen, turning as you scroll, and the filled line ends at the flower.
+
+### Flowers
+The decorative flower is the favicon artwork in two colourings, both keeping its accents (darker rim, light streaks on each petal, golden centre): white/beige (`flower-white.webp`, rim #B08664 to cream) on coloured rooms, heroes and cards, and red (`flower-red.webp`, wine rim to rose petals) on the cream ground. The choice is automatic: every decorative flower is an `.fl` element painted from `--fl` / `--fl-rail`, which coloured containers switch to white. A replaced image gets a new filename, since these files are cached for 30 days.
 
 ### Lamp room
 A copper pendant lamp on a rope sways continuously. The room starts pitch dark; on scroll the light flickers on, a soft beam and a pool of light appear, the headline lights, and cream words appear only where the light reaches (placed to avoid overlapping each other, the text or the lamp).
