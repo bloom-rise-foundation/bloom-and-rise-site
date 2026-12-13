@@ -79,17 +79,17 @@ export const site = {
   begin: [
     { title: "Align", script: "the founding group", text: "" },
     { title: "Hear", script: "what youth need", text: "" },
-    { title: "Invite", script: "qualified guides", text: "" },
+    { title: "Invite", script: "qualified mentors", text: "" },
     { title: "Set", script: "clear boundaries", text: "" },
     { title: "Test", script: "early sessions", text: "" },
     { title: "Refine", script: "from feedback", text: "" },
   ],
   status: [
-    { k: "Registration", v: "Not yet registered; seeking guidance." },
-    { k: "Programmes", v: "None launched; first pilots planned." },
-    { k: "Funding", v: "No funds are being collected." },
+    { k: "Registration", v: "Registration done." },
+    { k: "Programmes", v: "First program planned." },
+    { k: "Funding", v: "Donations and funds are being collected." },
     { k: "Partnerships", v: "None formalised." },
-    { k: "Activities with children", v: "No activities until safeguards are in place." },
+    { k: "Activities with children", v: "Safeguards in place." },
   ],
   limits: [
     "Provide residential care, or take responsibility for any child’s care or private case.",

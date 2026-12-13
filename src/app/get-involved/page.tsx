@@ -8,7 +8,7 @@ export default function GetInvolved() {
     <>
       <PageHero tone="pink" title="Grow with " script="us" lead="Every step forward is a step together. We can’t wait to begin." />
       <Section><h2 className="sr-only">Three ways to start</h2><Steps items={site.joinSteps} /></Section>
-      <Section id="partner">
+      <Section id="partner" tone="pink" close>
         <Reveal>
           <h2 className="display">Partner <span className="script">with us</span></h2>
           <p className="lead">Schools, health professionals, community groups and child-welfare organisations: we’d value your guidance on content, safeguarding, venues and referrals.</p>
