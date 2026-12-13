@@ -71,9 +71,7 @@
 }
 
 /* ---------- strip of bold geometric tiles above the footer ---------- */
-.pat{overflow:hidden;height:clamp(54px,7.2vw,104px);margin-bottom:clamp(2.6rem,5vw,4rem)}
-.pat-track{display:flex;width:max-content;height:100%;animation:bandMove 80s linear infinite}
-.pat-track svg{display:block;height:100%;width:auto;aspect-ratio:7 / 1;flex:none}
+.pat{height:clamp(72px,9vw,132px);margin-bottom:clamp(2.6rem,5vw,4rem);background:#570F1D url(/kente-strip.svg) 0 0/auto 100% repeat-x}
 
 /* ---------- statement ---------- */
 .mission{background:var(--rum);color:var(--lemon);padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(4.5rem,10vw,8rem)}
