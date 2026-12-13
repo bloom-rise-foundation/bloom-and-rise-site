@@ -1,3 +1,5 @@
+import { partnerHref } from "./site";
+
 export type ClosingContent = {
   title: string;
   script: string;
@@ -5,6 +7,11 @@ export type ClosingContent = {
   primaryHref: string;
   secondaryLabel: string;
   secondaryHref: string;
+  /** Keep the title and the script line each on one line (sized per page in alcove.css, class p-<page>). */
+  oneLine?: boolean;
+  /** Optional third button. Without it, a "Partner with us" button is added unless a button already points there. */
+  tertiaryLabel?: string;
+  tertiaryHref?: string;
 };
 
 // Used on every page unless that page overrides a field below.
@@ -18,14 +25,22 @@ export const closingDefaults: ClosingContent = {
 };
 
 // Per-page overrides, keyed by path. Leave a field out (or as "") to keep the default.
+// Wrap words of a title in *asterisks* to set them in the italic script colour inline.
 export const closingByPage: Record<string, Partial<ClosingContent>> = {
+  "/": {
+    title: "Unite. Act. Thrive.",
+    script: "Your support transforms lives.",
+    oneLine: true,
+  },
   "/about": {
-    title: "Spotted a gap?",
-    script: "Tell us",
-    primaryLabel: "Join us",
+    title: "Want to build change?",
+    script: "Start here",
+    primaryLabel: "Volunteer",
     primaryHref: "/get-involved",
-    secondaryLabel: "Reach us",
+    secondaryLabel: "Contact us",
     secondaryHref: "/contact",
+    tertiaryLabel: "Support us",
+    tertiaryHref: partnerHref,
   },
   "/contact": {
     title: "Bring your curiosity.",
@@ -44,10 +59,11 @@ export const closingByPage: Record<string, Partial<ClosingContent>> = {
     secondaryHref: "/contact",
   },
   "/programmes": {
-    title: "Know a host for a pilot?",
-    script: "Let us talk.",
+    oneLine: true,
+    title: "Want to partner with us?",
+    script: "Let’s make a difference together.",
     primaryLabel: "Partner with us",
-    primaryHref: "/get-involved#partner",
+    primaryHref: partnerHref,
     secondaryLabel: "Say hello",
     secondaryHref: "/contact",
   },
@@ -60,12 +76,16 @@ export const closingByPage: Record<string, Partial<ClosingContent>> = {
     secondaryHref: "/contact",
   },
   "/team": {
-    title: "Every great change begins with one brave question.  ",
-    script: "Build this with us.",
+    title: "With our executive team, every *‘later’* topic is",
+    script: "brought to light.",
     primaryLabel: "Join us",
     primaryHref: "/get-involved",
     secondaryLabel: "Say hello",
     secondaryHref: "/contact",
+  },
+  "/team/heads": {
+    title: "Your voice has the power to inspire.",
+    script: "Share your story, grow with us.",
   },
   "/transparency": {
     title: "Anything unclear?",

@@ -1,6 +1,5 @@
-import { PageHero, Section, Steps } from "@/components/Sections";
-import { Reveal } from "@/components/motion";
-import { GlowCard } from "@/components/Fx";
+import { PageHero, Section, Steps, TileGrid } from "@/components/Sections";
+import { Reveal } from "@/components/ui";
 import { site } from "@/config/site";
 export const metadata = { title: "About" };
 
@@ -10,21 +9,16 @@ export default function About() {
   return (
     <>
       <PageHero
-        title="Who we"
-        script="are"
-        lead="Bloom & Rise Foundation promotes girls’ and women’s health, encourages open conversations about overlooked issues, and expands access to STEM education and opportunities. We support orphans and vulnerable children to feel safe, valued, and able to thrive."
+        tone="blue"
+        title="Our"
+        script="purpose"
+        lead="Bloom & Rise Foundation intends to break the silence on stigmatized topics, expand hands-on science and tech mentorship, and partnering with local shelters, we help young people build confidence and shape their own futures."
       />
       <Section>
-        <div className="focus">
-          {site.values.map((v, i) => (
-            <GlowCard key={v.title} dir={i % 2 ? 48 : -48} delay={(i % 2) * 0.1} className={`tile ${tones[i % tones.length]}`}>
-              <h3 className="display">{v.title}</h3>
-              <p>{v.text}</p>
-            </GlowCard>
-          ))}
-        </div>
+        <h2 className="sr-only">What we are here to do</h2>
+        <TileGrid arch items={site.purpose.map((v, i) => ({ ...v, tone: tones[i % tones.length] }))} />
       </Section>
-      <Section tone="pink">
+      <Section tone="pink" close>
         <Reveal><h2 className="display">How we’ll <span className="script">begin</span></h2></Reveal>
         <Steps items={site.begin} />
       </Section>

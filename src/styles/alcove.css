@@ -1,0 +1,499 @@
+/* =====================================================================
+   THE ALCOVE, WITH THE GARDEN BACK IN IT.
+   A tokonoma's patience (plaster grain, hairline frames, a wine shelf under the bloom, wide-tracked caps for controls)
+   carrying the foundation's own playfulness: round cards and stacks, pill controls, a floating glass bar, petal-scalloped
+   colour rooms, tilted ribbons, blob portraits, flowers that wake on hover, and a stem that grows with the page.
+   Loaded last; it re-dresses base, chrome and sections and never touches the pinned scroll stories' geometry.
+   ===================================================================== */
+:root{
+  --hair:color-mix(in srgb,var(--rum) 24%,transparent); --hair-lt:color-mix(in srgb,var(--lemon) 26%,transparent);
+  --caps:.74rem; --track:.16em;
+}
+
+/* ---------- ground: fine plaster grain instead of drifting colour clouds ---------- */
+/* grain lives on the body as a static tile (no fixed, blended full-screen layer to re-composite on every scroll frame) */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .34 0 0 0 0 .06 0 0 0 0 .11 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- type: Playfair carries the weight again, caps for controls ---------- */
+.btn,.nav a,.chip,.fcol .fh,.bio-more summary,.scroll-note{font-family:var(--body)}
+
+/* ---------- nav: caps links in the floating glass bar ---------- */
+/* The bar measures itself (container query), so the logo and the menu button always fit, on any width, zoom or font size:
+   the logo scales with the bar, "Foundation" appears only when there is room for it, and the burger can never be pushed out. */
+.header .bar{container:bar / inline-size;gap:.75rem}
+.logo{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap}
+.logo .display,.logo .script{font-size:clamp(12px,8cqw,1.55rem);overflow:hidden;text-overflow:ellipsis}
+.logo .script{display:none}
+.burger{flex:none}
+/* with room for both words: size the whole logo to the space left beside the menu button */
+@container bar (min-width:296px){.logo .script{display:inline}.logo .display,.logo .script{font-size:clamp(12px,calc((100cqw - 64px) / 11.8),1.5rem)}}
+.nav{gap:clamp(1.2rem,2.4vw,2.4rem)}
+.nav a{font-size:var(--caps);letter-spacing:var(--track);text-transform:uppercase;font-weight:600;color:var(--rum)}
+.nav>a::after,.nav-group>a::after{height:2px;bottom:-6px;background:var(--rose);border-radius:2px}
+.nav>a.on,.nav-group>a.on{color:var(--denim-ink)}
+.nav-menu a{text-transform:none;letter-spacing:0;font-size:1.05rem;font-weight:600}
+.menu a{font-weight:600}
+
+/* ---------- controls: pills with an arrow that leans in ---------- */
+.btn{display:inline-flex;align-items:center;gap:.9rem;padding:.95rem 1.6rem;background:var(--denim);color:var(--rum);border-color:var(--denim);font-size:var(--caps);letter-spacing:var(--track);text-transform:uppercase;font-weight:600;line-height:1.2}
+.btn::after{content:"";flex:none;width:1.25rem;height:.7rem;background:currentColor;transition:translate .3s var(--ease);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h19M15 1l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 12' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h19M15 1l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat}
+@media(hover:hover) and (pointer:fine){.btn:hover{background:var(--rum);color:var(--lemon);border-color:var(--rum);box-shadow:0 12px 26px -8px rgba(87,15,29,.45)}.btn:hover::after{translate:6px 0}}
+.btn.ghost{background:transparent;color:var(--rum);border-color:var(--rum)}
+@media(hover:hover) and (pointer:fine){.btn.ghost:hover{background:var(--rum);color:var(--lemon)}}
+:focus-visible{outline:3px solid var(--denim-ink);outline-offset:3px}
+.small{opacity:.9}
+
+/* ---------- sections ---------- */
+.section.dark .script,.section.beet .script{color:var(--pink)} .section.rum .script{color:var(--rum)}
+.lead{max-width:56ch}
+
+/* ---------- home hero: equal actions ---------- */
+.hero{--art:min(37vw,560px)}
+.hero .row{align-items:center;gap:.9rem}
+.hero .btn.ghost{animation:btnG 2.6s linear both}
+@media(min-width:821px){
+  .hero .hero-inner{width:min(var(--wrap),100% - 2 * max(1.25rem,var(--inset-x)));padding-right:0}
+  .hero h1{font-size:clamp(2.1rem,3.8vw,3.9rem)}
+}
+
+/* ---------- statement ---------- */
+.mission{padding:clamp(5rem,11vw,9rem) 0}
+
+/* ---------- the two "light on" effects, made unmistakable ---------- */
+@supports (animation-timeline:view()){
+  /* mission words: dim at rest, then each one LIGHTS (a flare of glow in its own colour) as the scroll reaches it and settles back to
+     the normal, fully readable word. The word only changes opacity; the flare is a duplicate of the word (data-w) whose opacity swells
+     and fades, so both run on the compositor and nothing repaints while you scroll. */
+  .lit .lw{position:relative;opacity:.3;--g:rgba(252,241,218,.95);view-timeline:--lw block;animation:lw linear both;animation-timeline:--lw;animation-range:cover calc(2% + var(--t,0) * 42%) cover calc(22% + var(--t,0) * 42%)}
+  .lit .lw.a0{--g:rgba(180,90,105,.95)} .lit .lw.a1{--g:rgba(94,131,174,.95)} .lit .lw.a2{--g:rgba(198,92,106,.95)} .lit .lw.a3{--g:rgba(141,169,196,.95)}
+  .lit .lw::after{content:attr(data-w);position:absolute;left:0;top:0;white-space:pre;color:transparent;pointer-events:none;text-shadow:0 0 .6em var(--g),0 0 .14em var(--g);opacity:0;animation:lwGlow linear both;animation-timeline:--lw;animation-range:cover calc(2% + var(--t,0) * 42%) cover calc(22% + var(--t,0) * 42%)}
+  @keyframes lw{0%{opacity:.3}35%,100%{opacity:1}}
+  @keyframes lwGlow{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+}
+@media (prefers-reduced-motion:reduce){.lit .lw{opacity:1}}
+/* lamp words: bigger; they appear only once the light reaches them, flaring like a struck match */
+.spot-words span{font-size:clamp(1.4rem,3.3vw,3rem);font-weight:600;color:var(--lemon);text-shadow:0 2px 3px rgba(6,1,2,.85),0 0 10px rgba(6,1,2,.7),0 0 22px rgba(180,90,105,.55)}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    @keyframes wordOn{
+      from{opacity:0;translate:-50% calc(-50% + 12px);scale:.94}
+      50%{opacity:1;translate:-50% calc(-50% - 3px);scale:1.12}
+      to{opacity:1;translate:-50% -50%;scale:1}
+    }
+    @keyframes textLit{0%{opacity:0}8%{opacity:.5}16%{opacity:0}28%{opacity:.62}36%{opacity:0}52%{opacity:.5}60%{opacity:0}78%{opacity:1}100%{opacity:1}}
+  }
+}
+
+/* ---------- cards: round again, framed with a hairline, flowers wake on hover ---------- */
+.poster,.stack-card{outline:1px solid color-mix(in srgb,currentColor 30%,transparent);outline-offset:-12px}
+.tile{outline:1px solid color-mix(in srgb,currentColor 22%,transparent);outline-offset:-10px}
+.tile.pink{background:color-mix(in srgb,var(--pink) 60%,var(--lemon))}
+.stack-card{box-shadow:0 -18px 44px -14px rgba(87,15,29,.3)}
+.poster-flower{transition:scale 1s var(--ease),opacity .4s ease}
+.sc-flower{transition:rotate 1.1s var(--ease),scale 1.1s var(--ease)}
+@media(hover:hover) and (pointer:fine){
+  .poster:hover .poster-flower{scale:1.1;opacity:.95}
+  .stack-card:hover .sc-flower{rotate:32deg;scale:1.12}
+}
+
+/* ---------- team: blob portraits, hairline ring instead of a hard shadow ---------- */
+.photo{box-shadow:none;outline:2px solid var(--beet);outline-offset:7px}
+.role{font-weight:600}
+.bio-more summary{font-size:var(--caps);letter-spacing:var(--track);text-transform:uppercase}
+
+/* ---------- closing and footer ---------- */
+.closing .row{justify-content:center}
+.footer .fcol .fh{font-weight:600;font-size:var(--caps);letter-spacing:var(--track);text-transform:uppercase}
+.limits li::before{content:"";width:.9rem;height:2px;border-radius:2px;background:var(--leaf);top:.85em}
+.limits li{padding-left:1.8rem}
+
+/* ---------- stages: where we stand, as a stem ---------- */
+.stages{list-style:none;padding:0;margin:0 0 clamp(2rem,5vw,3.5rem);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--hair)}
+.stage{padding:1.1rem 1.2rem 0 0;display:grid;gap:.25rem;color:color-mix(in srgb,var(--rum) 78%,var(--lemon))}
+.stage b{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,2.4vw,1.8rem);color:inherit}
+.stage span{font-size:.95rem}
+.stage.here{color:var(--rum);border-top:4px solid var(--rose);margin-top:-3px}
+.stage.here b{font-style:italic;color:var(--rose)}
+
+/* ---------- delights ---------- */
+/* a stem that grows with the page, its flower riding the tip (scroll-driven; absent where unsupported) */
+.stem{display:none}
+@media (min-width:821px) and (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:scroll()){
+    .stem{display:block;position:fixed;z-index:40;right:clamp(10px,1.5vw,22px);top:calc(var(--hdr) + 1rem);height:calc(100svh - var(--hdr) - 2.4rem);width:2px;pointer-events:none;--sh:calc(100svh - var(--hdr) - 2.4rem)}
+    .stem-line{position:absolute;inset:0;border-radius:2px;background:linear-gradient(to top,var(--garnet),var(--rose));transform-origin:50% 100%;animation:stemGrow linear both;animation-timeline:scroll(root)}
+    .stem-head{position:absolute;left:1px;top:0;width:26px;height:26px;margin:-13px 0 0 -13px;animation:headRise linear both;animation-timeline:scroll(root)}
+    @keyframes stemGrow{from{transform:scaleY(.02)}to{transform:scaleY(1)}}
+    @keyframes headRise{from{translate:0 var(--sh);rotate:0deg}to{translate:0 0;rotate:540deg}}
+  }
+}
+/* a small burst of petals where a link or button is pressed (Delights.tsx) */
+.burst{position:fixed;left:0;top:0;width:0;height:0;z-index:9998;pointer-events:none}
+.burst i{position:absolute;left:-5px;top:-8px;width:10px;height:16px;border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;background:var(--bc);opacity:0;animation:burstOut .85s var(--ease) both}
+@keyframes burstOut{0%{opacity:.95;transform:translate(0,0) rotate(0) scale(.5)}100%{opacity:0;transform:translate(var(--bx),var(--by)) rotate(var(--br)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.burst{display:none}}
+/* copy-address control on the contact page */
+.copy{display:inline-flex;align-items:center;gap:.6rem;margin-top:1rem;font:inherit;font-weight:600;background:none;border:0;color:var(--rum);cursor:pointer;padding:.6rem .2rem;border-bottom:2px solid currentColor;min-height:44px}
+.copy[data-done=true]{color:var(--denim-ink)}
+
+/* ---------- socials, forms ---------- */
+.section .socials a{font-size:var(--caps);letter-spacing:var(--track);text-transform:uppercase}
+
+/* ---------- phone ---------- */
+@media(max-width:600px){
+  .hero{padding:calc(1.4rem + var(--hdr)) 0 2.4rem}
+  .hero h1{font-size:clamp(1.75rem,calc((100vw - 2.5rem) / 10),2.7rem);max-width:100%}
+  .hero .lead{margin-top:.8rem;font-size:1rem}
+  .hero .through{margin-top:1rem;font-size:1.2rem}
+  .hero .row{flex-wrap:wrap;gap:.7rem;margin-top:1.1rem}
+  .hero .row>div{flex:1 1 100%}
+  .hero .row>div .btn,.hero .row .btn.ghost{width:100%;justify-content:center;padding:.85rem 1rem}
+  .btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;letter-spacing:.1em}
+  .stages{grid-template-columns:1fr}
+  .stage{padding:1rem 0;border-bottom:2px solid var(--hair)}
+  .stage.here{border-top:0}
+}
+
+/* on the petal-pink room the stage strip stays fully legible */
+.section.pink .stages{border-top-color:color-mix(in srgb,var(--rum) 45%,transparent)}
+.section.pink .stage{color:var(--rum)}
+.section.pink .stage.here b{color:var(--rum);text-decoration:underline;text-decoration-color:var(--rum);text-decoration-thickness:2px;text-underline-offset:.2em}
+.section.pink .stage.here{border-top-color:var(--rum)}
+/* the copy control reads as a plain text action, not a label */
+.copy{text-transform:none;letter-spacing:0;font-size:1rem;font-weight:600}
+
+/* =====================================================================
+   ADAPT: any screen, any input, any hardware
+   ===================================================================== */
+body{overflow-wrap:break-word}
+img,svg,video,canvas{max-width:100%}
+
+/* very narrow screens (small phones, folded foldables, split-screen): the logo gives up its second word before it overflows */
+@media(max-width:359px){
+  .wrap{width:calc(100% - 2 * max(1rem,var(--inset-x)))}
+  .btn{padding:.85rem 1rem;letter-spacing:.08em}
+  .fcols{grid-template-columns:minmax(0,1fr)}
+  .vrow input{flex-basis:100%}
+  .hero h1{font-size:clamp(1.6rem,calc((100vw - 2rem) / 10),2.4rem)}
+}
+@media(max-width:279px){.stage{padding-right:0}}
+
+/* short screens (landscape phones, tiny windows): nothing is pinned or sticky that the height cannot hold */
+@media(max-height:560px){
+  .stack-card{position:relative;top:auto;min-height:0}
+  .hero{min-height:0;padding-bottom:2.4rem}
+  .poster{min-height:0}
+  .section{padding-block:clamp(2.5rem,7vw,4.5rem)}
+}
+@media(max-height:560px) and (orientation:landscape){
+  .hero h1{font-size:clamp(1.8rem,5vw,2.8rem)}
+  .menu{justify-content:flex-start}
+  .menu a{font-size:clamp(1.3rem,5vh,1.8rem);padding:.15rem 0}
+}
+
+/* tablets and mid widths: one more column step so cards never get cramped */
+@media(min-width:601px) and (max-width:1019px){
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* large and ultrawide screens: the page, the hero art and the type scale up together instead of floating in space */
+@media(min-width:1920px){html{font-size:112.5%}}
+@media(min-width:2560px){html{font-size:137.5%}}
+@media(min-width:3440px){html{font-size:175%}}
+@media(min-width:1500px){
+  .hero .hero-inner{width:min(var(--wrap),100% - 2 * max(1.25rem,var(--inset-x)))}
+  .hero-art{right:max(-6vw,calc((100vw - var(--wrap)) / 2 - 9rem));--art:min(30vw,35rem)}
+  .hero{--art:min(30vw,35rem)}
+}
+
+/* hover only where hover exists; touch gets press feedback (already) and no sticky hover states */
+@media(hover:none){.poster:hover .poster-flower,.stack-card:hover .sc-flower{scale:1;rotate:0deg}}
+
+/* high-contrast / forced colours, and print */
+@media(forced-colors:active){.btn{border:1px solid ButtonText}.stem,.petals,body{background-image:none}}
+@media print{
+  .header,.petals,.stem,.closing,.footer .wordmark,.pat,.band,.cursor,.burst,.scroll-note{display:none!important}
+  body,.section,.page-hero{background:#fff!important;color:#000!important}
+  .section,.page-hero{padding:1rem 0!important}
+  a{text-decoration:underline}
+}
+
+/* =====================================================================
+   LITE MODE: the same site, lighter to render. Set before first paint on devices that report little memory, few cores or
+   Save-Data, and switched on at runtime (PerfWatch) the moment a device actually drops frames. Nothing is removed: the
+   hero bloom, the lamp, the cards and the lit words all stay; only the costliest finishing effects step back.
+   ===================================================================== */
+html.lite .header .bar::before{background:rgba(252,241,218,.96)}
+html.lite .petals{display:none}
+html.lite .stem{display:none!important}
+html.lite body{background-image:none}
+html.lite .mote{display:none}
+html.lite .stack-card{box-shadow:none}
+html.lite .bloom .warm{display:none}
+html.lite .pollen{display:none}
+html.lite{scroll-behavior:auto}
+/* lite: the looping ornaments hold still (the swaying flowers and countdown cards, the background drift, the lamp's idle glow) */
+html.lite .flank,html.lite .cd-card,html.lite .bg i,html.lite .lamp-idle,html.lite .light-idle,html.lite .bulb-glow{animation:none!important}
+/* rooms out of view pause their animations (RevealRoot marks them) */
+.paused,.paused *{animation-play-state:paused!important}
+
+/* role addresses on the contact page */
+.mails{list-style:none;padding:0;margin:0 0 1rem;display:grid;gap:.2rem;max-width:34rem}
+.mails li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.2rem 1.5rem;padding:.9rem 0;border-top:2px solid var(--hair)}
+.mails li:last-child{border-bottom:2px solid var(--hair)}
+.mails span{font-family:var(--display);font-weight:700;font-size:1.2rem}
+.mails a{font-weight:600;overflow-wrap:anywhere;text-underline-offset:.25em}
+
+/* =====================================================================
+   PETAL RAIN: the flower's petals keep falling, slowly, down every page, in front of the content (never blocking it).
+   Two layers per petal, compositor-only (translate, rotate, scale, transform), and nothing updates from JavaScript.
+   ===================================================================== */
+.rp{position:absolute;left:var(--x);top:0;width:var(--s);height:var(--s);margin-left:calc(var(--s) / -2);opacity:.92;will-change:transform,translate;
+  animation:rpFall var(--d) linear var(--t) infinite,rpSway var(--sw) ease-in-out var(--t2) infinite alternate}
+.rp svg{display:block;width:100%;height:100%;overflow:visible;animation:rpTilt var(--sw) ease-in-out var(--t2) infinite alternate,rpFlip var(--fl) ease-in-out var(--t3) infinite alternate}
+@keyframes rpFall{from{translate:0 -14vh}to{translate:0 114vh}}
+@keyframes rpSway{from{transform:translate3d(calc(var(--amp) * -1),0,0)}to{transform:translate3d(var(--amp),0,0)}}
+@keyframes rpTilt{from{rotate:-28deg}to{rotate:32deg}}
+@keyframes rpFlip{from{scale:1 1}to{scale:.16 1}}
+/* the rain gathers as the hero flower breaks apart: more petals are released over the first screen of scrolling */
+@supports (animation-timeline:scroll()){
+  .rp:nth-of-type(n+5){animation:rpFall var(--d) linear var(--t) infinite,rpSway var(--sw) ease-in-out var(--t2) infinite alternate,rpRelease linear both;animation-timeline:auto,auto,scroll(root);animation-range:normal,normal,0 80vh}
+  @keyframes rpRelease{from{opacity:0}to{opacity:.92}}
+}
+@media(max-width:820px){.rp:nth-of-type(n+7){display:none}}
+html.lite .rp:nth-of-type(n+5){display:none}
+@media (prefers-reduced-motion:reduce){.petals{display:none}}
+
+/* once the hero has scrolled away the flower costs nothing: it is hidden and its animations are held (HeroWatch.tsx) */
+html.hero-off .hero-art{visibility:hidden}
+html.hero-off .hero-art *{animation-play-state:paused!important}
+
+/* =====================================================================
+   HEADS, BY DEPARTMENT
+   ===================================================================== */
+.dept{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(1.5rem,5vw,4.5rem);align-items:start}
+.dept-head{position:sticky;top:calc(var(--hdr) + 1.5rem)}
+.dept-head h2{font-size:clamp(1.7rem,2.9vw,2.6rem);margin-bottom:.9rem;overflow-wrap:normal;hyphens:none}
+.dept-head h2 .script{display:block;margin-inline-start:0}
+.dept-art{width:clamp(110px,13vw,170px);aspect-ratio:1;margin-top:1.6rem;color:var(--rose);opacity:.7}
+.dept-art .petal-ring{width:100%;height:100%}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .dept-art .petal-ring{animation:deptTurn linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes deptTurn{from{rotate:-80deg;scale:.7}50%{scale:1.05}to{rotate:120deg;scale:.9}}
+  }
+}
+.dept .team{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:2.6rem 1.8rem}
+.dept .member{transition:translate .35s var(--ease)}
+@media(hover:hover) and (pointer:fine){.dept .member:hover{translate:0 -4px}.dept .member:hover .role{color:var(--rose)}}
+.dept .role{transition:color .3s ease}
+@media(max-width:820px){.dept{grid-template-columns:minmax(0,1fr)}.dept-head{position:static}.dept-head h2 .script{display:inline}.dept-art{display:none}}
+.section.pink .dept-head .script{color:var(--rum)}
+
+/* odd aspect ratios: on squarish and short portrait screens the backdrop flower never grows taller than the viewport lets it */
+@media(max-width:820px){.hero-art{--art:min(104vw,86svh)}}
+
+/* =====================================================================
+   HERO SPLASH, INVERTED: the page opens beige and the red floods in (it used to open red and flood to beige). Everything that
+   changes colour as the red reaches it (text, buttons, the rotating phrase) now runs beige-room colours to red-room colours.
+   ===================================================================== */
+.hero{background:var(--lemon)}
+.dawn{background:var(--rum)}
+.hero h1{color:var(--lemon);animation:inkA 2.65s linear both}
+.hero h1 .ln:last-child .w{color:var(--leaf);animation:inkB 2.65s linear both}
+.hero .lead{color:var(--lemon);animation:fade-up .5s var(--ease) var(--d) both,inkC 1.5s 1.15s ease-in-out both}
+.hero .through{color:var(--lemon);animation:fade-up .5s var(--ease) var(--d) both,inkC 1.5s 1.15s ease-in-out both}
+.hero .chip{color:var(--lemon)}
+.cycle>.script,.cycle>.script:nth-child(n){--pc:var(--leaf);animation:cyc calc(var(--n)*2.8s) var(--ease) infinite both,inkD 2.65s linear both;animation-delay:calc(var(--i)*2.8s - .4s),0s}
+.hero .btn{background:var(--leaf);color:var(--beet);border-color:var(--leaf);animation:btnA 2.6s linear both}
+.hero .btn.ghost{background:transparent;color:var(--lemon);border-color:var(--pink);animation:btnB 2.6s linear both}
+@keyframes inkA{0%,43%{color:var(--beet)}}
+@keyframes inkB{0%,43%{color:var(--rose)}}
+@keyframes inkC{from{color:var(--rum)}}
+@keyframes inkD{0%,43%{color:var(--denim-ink)}}
+@keyframes btnA{0%,46%{background:var(--denim);color:var(--rum);border-color:var(--denim)}}
+@keyframes btnB{0%,46%{background:transparent;color:var(--rum);border-color:var(--rum)}}
+@media(hover:hover) and (pointer:fine){
+  .hero .btn:hover{background:var(--lemon);color:var(--rum);border-color:var(--lemon);box-shadow:0 12px 26px -8px rgba(0,0,0,.45)}
+  .hero .btn.ghost:hover{background:var(--lemon);color:var(--rum);border-color:var(--lemon)}
+}
+
+/* =====================================================================
+   THE STEPS RAIL (the original scrolling element, back): a line fills as the list scrolls through and a flower rides it down,
+   turning as it goes. The ride is sticky (see .rail-ride); only the turn is a scroll-driven animation.
+   ===================================================================== */
+.steps{--rw:44px;--ink:var(--rum);position:relative;padding-left:calc(var(--rw) + 2.6rem);margin-top:2rem;view-timeline:--steps block}
+.section.pink .steps{--ink:var(--rum)}
+.section.dark .steps,.section.beet .steps{--ink:var(--lemon)}
+.steps .rows{margin-top:0}
+.rail{position:absolute;left:0;top:0;bottom:0;width:var(--rw)}
+.rail::before,.rail-fill{content:"";position:absolute;left:calc(var(--rw) / 2 - 1.5px);top:0;bottom:0;width:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 28%,transparent)}
+.rail-fill{background:none;overflow:clip;left:0;width:var(--rw);border-radius:0}
+/* the flower is sticky: it holds at the middle of the screen while the list scrolls past, and can never leave the rail
+   (or the screen) because sticky stays inside the rail. The filled line is a long tail drawn up from the flower and clipped by
+   the rail, so the fill always ends exactly at the flower. */
+.rail-ride,.rail-tail{position:sticky;top:50svh;display:block;width:var(--rw);height:0}
+.rail-tail::before{content:"";position:absolute;left:calc(var(--rw) / 2 - 1.5px);bottom:0;width:3px;height:400vh;border-radius:3px;background:var(--ink)}
+.rail-ride{position:absolute;inset:0;height:auto}
+.rail-ride>.rail-flower{position:sticky;top:calc(50svh - var(--rw) * .75)}
+.rail-flower{display:block;width:calc(var(--rw) * 1.5);height:calc(var(--rw) * 1.5);margin:calc(var(--rw) * -.75) 0 0 calc(var(--rw) * -.25);max-width:none}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .rail-flower{animation:railSpin linear both;animation-timeline:--steps;animation-range:entry 30% exit 30%}
+    @keyframes railSpin{to{rotate:540deg}}
+  }
+}
+@media(max-width:600px){.steps{--rw:32px;padding-left:calc(var(--rw) + 1.4rem)}}
+
+/* the glow of the flower fades into the room below instead of ending on a hard edge */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:min(22vh,12rem);background:linear-gradient(to bottom,transparent,var(--rum));pointer-events:none;z-index:1}
+
+@media(max-width:359px){.steps{--rw:22px;padding-left:calc(var(--rw) + .8rem)}.row-item{grid-template-columns:3.2rem minmax(0,1fr);gap:.8rem}.rn{font-size:clamp(3rem,16vw,4rem)}}
+
+/* the lists keep only the scrolling rail flower: two columns now (numeral, text) */
+.row-item{grid-template-columns:clamp(6.5rem,21vw,16rem) minmax(0,1fr)}
+@media(max-width:600px){.row-item{grid-template-columns:5.5rem minmax(0,1fr)}}
+@media(max-width:359px){.row-item{grid-template-columns:3.2rem minmax(0,1fr)}}
+
+/* the band's glow now sits at its foot, so the hero (which ends in the same wine) flows into it with no visible edge */
+.band::before{background:radial-gradient(55% 45% at 50% 58%,rgba(198,92,106,.2),transparent 100%)}
+
+/* =====================================================================
+   TRANSITIONS (see components/Dividers.tsx and styles/dividers.css)
+   ===================================================================== */
+.rb-track .mars{flex:none;width:clamp(20px,2.6vw,32px);height:auto;color:var(--lemon)}
+.rb2 .venus{color:var(--rum)}
+.page-hero{--c:var(--pink)}
+.footer-shell{position:relative;--c:var(--rum)}
+
+/* the lamp room: a word that would collide with another word, the text, the lamp or the edge of the screen is hidden (SpotFit.tsx) */
+.spot-words span[data-off]{display:none}
+
+/* WaveMarquee: words slide along a wavy edge that opens the next section */
+.wm{position:relative;--c:var(--pink)}
+.wm.pink{--c:var(--pink)} .wm.blue{--c:var(--blue)} .wm.beet{--c:var(--beet)} .wm.rum{--c:var(--denim)} .wm.wine{--c:var(--rum)}
+.wm-text{overflow:hidden;padding:clamp(1.6rem,3.2vw,2.6rem) 0 calc(var(--eh,50px) * .72);color:var(--rum)}
+.wm-track{list-style:none;margin:0;padding:0;display:flex;width:max-content;align-items:center;animation:bandMove 60s linear infinite}
+.wm-track li{display:flex;align-items:center;gap:clamp(.8rem,2vw,1.6rem);padding-right:clamp(.8rem,2vw,1.6rem);font-family:var(--body);font-weight:800;font-size:clamp(1rem,2.2vw,1.5rem);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.wm-track .flower{flex:none;width:clamp(16px,1.8vw,24px);height:auto}
+.wm-edge{top:auto!important;bottom:0;transform:none!important}
+
+/* FlankFlowers: two drawn flowers stand either side of the closing call to action */
+.flank-wrap{position:relative}
+.flank{position:absolute;bottom:calc(-1 * var(--cb));height:var(--fh,200px);width:auto;z-index:0;pointer-events:none}
+.flank.left{left:clamp(.4rem,3vw,3rem)}
+.flank.right{right:clamp(.4rem,3vw,3rem)}
+.flank-wrap>.wrap{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+  .flank{transform-origin:50% 100%;animation:flankSway 6s var(--ease-io) infinite alternate}
+  .flank.right{animation-delay:-3s}
+  @keyframes flankSway{from{rotate:-1.6deg}to{rotate:1.6deg}}
+}
+@media print{.edge-div,.wm,.flank{display:none!important}}
+
+
+/* the hero flower sits further right, and the hero text never runs into it (wide screens: the text column ends where the flower begins) */
+@media(min-width:821px){
+  .hero-art{right:max(-6vw,calc((100vw - var(--wrap)) / 2 - 9rem))}
+  .hero .hero-inner>*{max-width:min(62%,calc(100vw - var(--art) * .8 - 4.5rem))}
+}
+
+/* the closing flowers stand wholly above the footer edge: the section keeps clear space below them for the edge, and on narrow screens they sit under the buttons instead of beside them */
+.closing{--cb:0px;--fh:clamp(130px,19vw,280px);--clear:4.6rem;padding-bottom:var(--clear)}
+.flank-wrap{--cb:0px}
+.closing .flank{bottom:calc(1.2rem - var(--clear))}
+/* the text is always centred on the page; the right flower is slightly narrower, so it stands in a little further to give both flowers the same clear space inside (left is .887 of the flower height wide, right .555) */
+.closing .flank.right{right:calc(clamp(.4rem,3vw,3rem) + var(--fh) * .332)}
+@media(max-width:1000px){
+  .closing{--fh:clamp(120px,34vw,210px);padding-bottom:calc(var(--clear) + var(--fh) + 1.2rem)}
+  .closing .flank{bottom:calc(1.2rem - var(--clear) - var(--fh) - 1.2rem)}
+  .closing .flank.left{left:clamp(1rem,12vw,5rem)}
+  .closing .flank.right{right:calc(clamp(1rem,12vw,5rem) + var(--fh) * .332)}
+}
+/* homepage closing: title and script each stay on one line at every width */
+.closing.one-line{--fit:7.8vw;--fit-gap:calc(7.3vw - .49rem);--sc:.62em}
+.closing.one-line h2{max-width:none;white-space:nowrap;font-size:min(clamp(2.8rem,8.4vw,7rem),var(--fit))}
+.closing.one-line h2 .script{font-size:var(--sc)}
+/* /programmes: a longer title, so a smaller size, and a larger script line under it */
+.closing.one-line.p-programmes{--fit:5.7vw;--fit-gap:calc(5.4vw - .36rem);--sc:.74em}
+/* with the flowers beside the text, keep the italic line clear of them (the gap between flowers is about 60vw) */
+@media(min-width:1001px){.closing.one-line h2{font-size:min(clamp(2.8rem,8.4vw,7rem),var(--fit),var(--fit-gap))}}
+
+/* the footer edge has one fixed height whatever its shape, so the closing flowers can stand with their stems tucked just behind it */
+.footer-shell>.edge-div{--eh:40px}
+
+/* closing titles can set a word in the script colour inline (a title like "every *‘later’* topic") */
+.closing .script.inline{display:inline;margin-inline:0}
+
+/* ---------- event countdown (/programmes): two cream flip cards hang on cords in the wine room ---------- */
+.countdown{--cw:clamp(5.6rem,17vw,9.5rem);--ch:calc(var(--cw) * 1.42);display:grid;justify-items:center;text-align:center;color:var(--lemon);padding-top:clamp(1rem,3vw,2rem)}
+.cd-cards{display:flex;gap:clamp(.5rem,1.6vw,1rem);padding-top:clamp(3.5rem,9vw,6rem)}
+.cd-card{position:relative;display:grid;place-items:center;width:var(--cw);height:var(--ch);border-radius:clamp(10px,1.6vw,16px);background:var(--lemon);color:var(--rum);
+  box-shadow:0 18px 34px -16px rgba(20,2,6,.6),inset 0 -2px 0 color-mix(in srgb,var(--rum) 10%,transparent);transform-origin:50% calc(-1 * clamp(3.5rem,9vw,6rem))}
+/* the cord the card hangs from, and the split line of a flip card */
+.cd-card::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:clamp(3.5rem,9vw,6rem);margin-left:-1px;background:color-mix(in srgb,var(--lemon) 55%,transparent)}
+.cd-card::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:color-mix(in srgb,var(--rum) 55%,transparent);box-shadow:0 1px 0 color-mix(in srgb,var(--lemon) 70%,transparent)}
+.cd-num{font-family:var(--display);font-weight:800;font-size:calc(var(--ch) * .74);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;translate:0 -.02em}
+.cd-caption{display:grid;justify-items:center;gap:.15rem;margin-top:clamp(1.6rem,4vw,2.4rem)}
+.cd-days{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,4.2vw,2.6rem);line-height:1;letter-spacing:.06em;text-transform:uppercase}
+.cd-event{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;color:var(--blush)}
+.cd-date{margin-top:.5rem;font-size:var(--caps);letter-spacing:var(--track);text-transform:uppercase;font-weight:600;opacity:.85}
+@media(prefers-reduced-motion:no-preference){
+  .cd-card{animation:cdSway 7s var(--ease-io) infinite alternate;animation-delay:calc(var(--i) * -2.3s)}
+  @keyframes cdSway{from{rotate:-1.4deg}to{rotate:1.4deg}}
+}
+@media print{.cd-card::before{display:none}.cd-card{animation:none;box-shadow:none;border:1px solid #000}}
+
+/* ---------- arch cards (About: Our purpose) ----------
+   The grid is a size container, so every card knows its own width (--tw) from the grid's width, the column count and the gap.
+   The top corners are half that width (a true semicircle at any size); the foot keeps the site's soft card corners.
+   Four across on wide screens, two on tablets, one (capped, centred) on phones; the text sits in the body of the arch. */
+.focus.arch{container-type:inline-size;--cols:4;--ag:clamp(.9rem,2vw,1.4rem);--tall:1.42;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--ag);justify-items:center}
+.focus.arch .tile,.focus.arch .tile:nth-child(n){grid-column:auto;
+  --tw:min(calc((100cqw - (var(--cols) - 1) * var(--ag)) / var(--cols)),var(--cap,100cqw));
+  width:var(--tw);min-height:calc(var(--tw) * var(--tall));
+  border-radius:calc(var(--tw) / 2) calc(var(--tw) / 2) clamp(22px,calc(var(--tw) * .12),34px) clamp(22px,calc(var(--tw) * .12),34px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:calc(var(--tw) * .3) clamp(1.1rem,calc(var(--tw) * .1),2rem) clamp(1.6rem,calc(var(--tw) * .14),2.6rem)}
+.focus.arch .tile{outline-offset:-9px}
+.focus.arch .tile h3{font-size:clamp(1.35rem,calc(var(--tw) * .085),2rem);line-height:1.08;text-wrap:balance;margin-bottom:.7rem}
+.focus.arch .tile p{font-size:clamp(.95rem,calc(var(--tw) * .052),1.05rem);line-height:1.6;text-wrap:pretty;max-width:22ch}
+@media(max-width:1000px){.focus.arch{--cols:2;--tall:1.22}}
+@media(max-width:560px){.focus.arch{--cols:1;--tall:1.02;--cap:21rem;row-gap:1.4rem}}
+
+/* small print on the Dusty Pink room is set at full strength so it stays readable */
+.section.pink .small{opacity:1}
+
+/* ---------- flowers take their colour from the room ----------
+   On the cream ground a flower is the red one (wine rim, rose petals, golden centre); inside any coloured room, hero, card
+   or tile it is the white (beige) one. Every decorative flower is an <i class="fl"> painted from these variables, so a new
+   section or card picks the right flower with no extra code. */
+:root{--fl:url(/flower-red.webp);--fl-rail:url(/rail-flower-red.webp)}
+.section:is(.pink,.blue,.dark,.beet,.rum),.page-hero:is(.pink,.blue,.dark,.beet,.rum),.hero,.poster,.stack-card,.tile:is(.pink,.blue,.beet,.rum),.footer-shell{--fl:url(/flower-white.webp);--fl-rail:url(/rail-flower-white.webp)}
+.fl{display:block;background:var(--fl) center/contain no-repeat;aspect-ratio:1}
+.fl.fl-rail{background-image:var(--fl-rail)}
+/* department flowers on the cream rooms are the red flower at near full strength */
+.section:not(:is(.pink,.blue,.dark,.beet,.rum)) .dept-art{opacity:.95}
+
+/* the Denim rooms (#5E83AE): Wine text, and the italic accent words in cream (rose or garnet would not read on it) */
+.section.blue .script,.page-hero.blue .script,.poster.blue .script,.stack-card.blue .script,.tile.blue .script{color:var(--lemon)}
+
+/* ---------- Heads: department links as two full-width bands (wine, then dusty pink) with small flowers between ---------- */
+.dept-bands{width:100vw;margin-inline:calc(50% - 50vw);display:grid;gap:clamp(.9rem,2vw,1.5rem)}
+.dept-band{--bb:var(--rum);--bt:var(--lemon);list-style:none;margin:0;padding:clamp(.6rem,1.4vw,.9rem) max(1.25rem,var(--inset-x));background:var(--bb);color:var(--bt);
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;row-gap:.2rem}
+.dept-band.pink{--bb:var(--pink);--bt:var(--rum)}
+.dept-band li{display:flex;align-items:center}
+.dept-band a{display:inline-flex;align-items:center;min-height:44px;padding:0 .2rem;color:inherit;text-decoration:none;font-weight:600;font-size:clamp(.95rem,1.4vw,1.15rem);
+  text-decoration-line:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:.3em;transition:text-decoration-color .2s ease}
+.dept-band a:focus-visible{outline-color:var(--bt)}
+@media(hover:hover) and (pointer:fine){.dept-band a:hover{text-decoration-color:currentColor}}
+.dept-band a:active{text-decoration-color:currentColor}
+.band-flower{flex:none;width:clamp(20px,2vw,28px);height:clamp(20px,2vw,28px);margin-inline:clamp(.6rem,1.6vw,1.2rem);fill:currentColor}
+.band-flower-eye{fill:var(--bb)}
+@media(max-width:600px){.dept-band{justify-content:center;column-gap:0}.band-flower{margin-inline:.45rem}}
+
+/* About arches: every card's heading and text in cream, as on the wine card */
+.focus.arch .tile,.focus.arch .tile:is(.pink,.blue,.beet,.rum) :is(h3,p,.script),.focus.arch .tile :is(h3,p){color:var(--lemon)}

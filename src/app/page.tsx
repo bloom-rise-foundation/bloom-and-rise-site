@@ -1,25 +1,31 @@
-import { Hero, Section, FocusGrid, Spotlight, Steps } from "@/components/Sections";
-import { Reveal } from "@/components/motion";
-import { Marquee } from "@/components/Fx";
+import { Hero, Section, FocusPin, Stack, Spotlight, Steps } from "@/components/Sections";
+import { Band } from "@/components/Ribbons";
+import { Reveal } from "@/components/ui";
+import LitLines from "@/components/Lit";
 import { site } from "@/config/site";
+
+const band = site.phrases.slice(0, 3);
+const band2 = site.values.map((v) => v.title);
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Section>
-        <Reveal><p className="statement display">{site.mission}</p></Reveal>
-      </Section>
-      <Section>
-        <Reveal><h2 className="display">What we <span className="script">hold dear</span></h2></Reveal>
-        <FocusGrid />
-      </Section>
+      <Band items={band} items2={band2} />
+      <section className="section mission">
+        <div className="wrap">
+          <LitLines text={site.mission} className="statement display" accents={["clear", "knowledge", "trusted", "care", "right", "communities", "protection"]} />
+        </div>
+      </section>
+      <FocusPin />
       <section className="section">
-        <div className="wrap"><Reveal><h2 className="display">How we <span className="script">work</span></h2></Reveal></div>
-        <Marquee items={site.values} />
+        <div className="wrap">
+          <Reveal><h2 className="display">How we <span className="script">work</span></h2></Reveal>
+          <Stack items={site.values} />
+        </div>
       </section>
       <Spotlight />
-      <Section>
+      <Section tone="pink" close>
         <Reveal><h2 className="display">How to <span className="script">join in</span></h2></Reveal>
         <Steps items={site.joinSteps} />
       </Section>

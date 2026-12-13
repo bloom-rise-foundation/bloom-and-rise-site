@@ -14,7 +14,7 @@ export const team: Member[] = [
     name: "Bettina Kukua Donkoh",
     role: "Vice President",
     bio: "As Vice President of Bloom and Rise, I am a dedicated Year 12 student passionate about serving as a voice for the underserved. Founded alongside close friends, our non-profit organization works to uplift women and children worldwide through impactful community initiatives and essential resource distribution. Nevertheless, still as an ordinary girl who loves crocheting and playing badminton, i believe with your help, every dream can become a reality.",
-    photo: "/team/bettina.jpg",
+    photo: "/team/bettina-v2.jpg",
   },
   {
     name: "Shreya Riny Sumanlal",
@@ -24,24 +24,130 @@ export const team: Member[] = [
   },
 ];
 
-// Heads page (/team/heads). Placeholders: replace names, roles and bios, and add photos in /public/team/.
+// Heads page (/team/heads). Photos live in /public/team/ (head-<name>.jpg). Leave photo as "" to show initials; leave bio as "" to hide it.
 export const heads: Member[] = [
   {
-    name: "Name Surname",
-    role: "Head of Programmes",
-    bio: "Two or three sentences about who they are and what they lead.",
-    photo: "",
+    name: "Nikita Gwalani",
+    role: "Secretary & Head of Communications",
+    bio: "Hi, I’m Nikita, and I’m the Secretary and Head of Communications at Bloom & Rise! I’m excited to be part of a community that strives to make a difference, and I look forward to growing, learning and contributing to all that we do together!",
+    photo: "/team/head-nikita.jpg",
   },
   {
-    name: "Name Surname",
-    role: "Head of Communications",
-    bio: "Two or three sentences about who they are and what they lead.",
-    photo: "",
+    name: "Vansh Johari",
+    role: "Head of Fundraising",
+    bio: "Hi, I’m Vansh! I joined Bloom & Rise because I believe in creating positive change, supporting the community and making a meaningful difference in people’s lives. I’m excited to contribute my ideas and efforts to the foundation’s mission!",
+    photo: "/team/head-vansh.jpg",
   },
   {
-    name: "Name Surname",
+    name: "Arabella Grace Naa Ameley Dagadu",
+    role: "Co-Head of Fundraising",
+    bio: "Hello everyone, my name is Arabella. I’m an AS Level student you will always catch reading a different book, and I’m Co-Head of Fundraising at Bloom & Rise. I am dedicated to helping girls discover themselves and educating them on different aspects of womanhood, and I am so excited to have you join me on that journey.",
+    photo: "/team/head-arabella-prev.jpg",
+  },
+  {
+    name: "Nur Bilal Barakeh",
     role: "Head of Partnerships",
-    bio: "Two or three sentences about who they are and what they lead.",
-    photo: "",
+    bio: "Hey everyone! I’m really excited to be part of Bloom & Rise! I enjoy meeting new people, learning and getting involved in causes that make a difference. I chose Bloom & Rise because I believe in supporting others and creating positive change, particularly for women, children and young people. I’m looking forward to this journey and everything it has to offer!",
+    photo: "/team/head-nur.jpg",
+  },
+  {
+    name: "Sarah Kaliati",
+    role: "Co-Head of Partnerships",
+    bio: "Hi, I’m KT, and I’m the Co-Head of Partnerships. My goal is to build meaningful relationships, create opportunities and collaborate with organisations to make a lasting difference. I chose Bloom & Rise Foundation because it empowers individuals, supports communities and gives me the opportunity to create positive change for those in need.",
+    photo: "/team/head-sarah-v5.jpg",
+  },
+  {
+    name: "Hasini Eaga",
+    role: "Treasurer",
+    bio: "Hi! I’m Hasini, and I’m the Treasurer of Bloom & Rise Foundation! I joined the foundation hoping to be part of this social welfare initiative. I’m committed to managing resources transparently so that every contribution makes a real difference!",
+    photo: "/team/head-hasini-v2.jpg",
+  },
+  {
+    name: "Melissa Akomaning",
+    role: "Head of Education",
+    bio: "My name is Melissa Akomaning, and I’m a Year 11 student who loves maths and economics. I love learning hard things and helping other people understand them, because I believe there is nothing a person can’t understand.",
+    photo: "/team/head-melissa-v4.jpg",
+  },
+  {
+    name: "Himanshi Joshi",
+    role: "Co-Head of Education",
+    bio: "Hi, I’m Himanshi! I love learning and making a positive impact, and I’m excited to be part of Bloom & Rise as Co-Head of Education, helping to raise awareness about women’s health and mental well-being. That is why I chose Bloom & Rise Foundation.",
+    photo: "/team/head-himanshi.jpg",
+  },
+  {
+    name: "Thristain Cyril Nii Allotey Thompson",
+    role: "Head of STEM",
+    bio: "I’m Thristain, a student passionate about technology, science, innovation and problem-solving. I enjoy exploring new ideas, developing creative solutions and discovering how STEM can address real-world challenges. I joined Bloom & Rise because I believe every girl deserves the opportunity, confidence and resources to explore STEM and shape the future.",
+    photo: "/team/head-thristain.jpg",
+  },
+  {
+    name: "Ademola Bello",
+    role: "Co-Head of STEM",
+    bio: "Hello! I’m Ademola Bello, a young girl who values thought and innovation above all else. I joined Bloom & Rise because I want girls to have a voice they can rely on and trust.",
+    photo: "/team/head-ademola-v3.jpg",
+  },
+  {
+    name: "Awurama S. Nti",
+    role: "Head of Outreach & Community Engagement",
+    bio: "Hello! I’m Awurama, the Head of Outreach and Community Engagement at Bloom & Rise Foundation. In my role, I help build and maintain strong relationships between our organisation and the community. I hope that by spreading awareness we can foster better relationships in our community and around the world.",
+    photo: "/team/head-awurama.jpg",
+  },
+  {
+    name: "Abigail Darko",
+    role: "Co-Head of Outreach & Community Engagement",
+    bio: "Hi, I’m Abigail, a Year 12 student and the Co-Head of Outreach at Bloom & Rise Foundation. I am passionate about raising awareness, creating meaningful connections and finding effective ways to reach people who may need support. Through this role, I hope to contribute to the foundation’s mission, make a positive impact on society and help bring about meaningful change through our initiatives.",
+    photo: "/team/head-abigail.jpg",
+  },
+  {
+    name: "Zaima Aribah",
+    role: "Head of Research & Impact",
+    bio: "Hi! I’m Zaima, and I’m passionate about women’s rights, girls’ education and advocacy. I joined Bloom & Rise because I believe in empowering young people, raising awareness and creating meaningful change. I’m excited to work with everyone!",
+    photo: "/team/head-zaima.jpg",
+  },
+  {
+    name: "Nidhi Dhulugade",
+    role: "Co-Head of Research & Impact",
+    bio: "I am a compassionate, action-oriented person who believes that everyone deserves the chance to live a healthy, thriving life. I joined this foundation because empowering women, children and young people is a cause close to my heart, and I wanted to turn my care into real, lasting impact. I am proud to contribute my time and energy to a team building healthier, stronger futures every day.",
+    photo: "/team/head-nidhi.jpg",
+  },
+  {
+    name: "Emmarine Madisa",
+    role: "Head of Logistics",
+    bio: "Hi everyone! I’m Emmarine Madisa, an AS Level student who finds joy in music, art and creative expression. I’m passionate about feminism, women’s rights and creating opportunities for young girls to dream boldly, find their voices and thrive.",
+    photo: "/team/head-emmarine-v8.jpg",
+  },
+  {
+    name: "Iman Musah",
+    role: "Co-Head of Logistics",
+    bio: "My name is Iman, and I’m the Co-Head of Logistics at Bloom & Rise. I love trying new things, and I joined because I wanted to be part of something that can benefit society and make a difference.",
+    photo: "/team/head-iman-v6.jpg",
+  },
+  {
+    name: "Ankit Ray",
+    role: "Head of Volunteers",
+    bio: "Hi! I’m Ankit, and I’m excited to join Bloom & Rise as Head of Volunteers. I value teamwork, equality and making a difference. I’m passionate about accessible health education, women’s rights and challenging the stigma surrounding women’s health, while recognising the wider health issues affecting our communities. I look forward to contributing to meaningful change!",
+    photo: "/team/head-ankit-prev.jpg",
+  },
+  {
+    name: "Maame Akua Twum-Barimah",
+    role: "Co-Head of Volunteers",
+    bio: "My name is Akua, and I’m the Co-Head of Volunteers at Bloom & Rise Foundation! I’m passionate about empowering women through education, awareness and community support. I joined Bloom & Rise to strengthen well-being, amplify women’s and children’s voices and help build inclusive communities. I’m excited to contribute to meaningful work and create lasting impact together!",
+    photo: "/team/head-akua.jpg",
   },
 ];
+
+export type Department = { id: string; name: string; members: Member[] };
+
+/** Groups people into departments straight from their role titles ("Head of STEM", "Co-Head of Fundraising",
+ *  "Secretary & Head of Communications"; the Treasurer leads Finance), in the order they first appear (so the heads array order is the page order). */
+export function byDepartment(members: Member[]): Department[] {
+  const out: Department[] = [];
+  for (const m of members) {
+    const name = /Head of (.+)$/.exec(m.role)?.[1].trim() ?? (/Treasurer/.test(m.role) ? "Finance" : "Leadership");
+    const id = name.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    let d = out.find((x) => x.id === id);
+    if (!d) out.push((d = { id, name, members: [] }));
+    d.members.push(m);
+  }
+  return out;
+}

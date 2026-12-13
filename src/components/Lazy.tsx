@@ -2,8 +2,12 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
-const SceneImpl = dynamic(() => import("./Scene").then((m) => m.Scene), { ssr: false });
 const CursorImpl = dynamic(() => import("./Cursor").then((m) => m.Cursor), { ssr: false });
+const PointerImpl = dynamic(() => import("./Pointer"), { ssr: false });
+const GovernorImpl = dynamic(() => import("./ScrollGovernor"), { ssr: false });
+const DelightsImpl = dynamic(() => import("./Delights"), { ssr: false });
+const WatchImpl = dynamic(() => import("./PerfWatch"), { ssr: false });
+const HeroImpl = dynamic(() => import("./HeroWatch"), { ssr: false });
 
 /** Runs `cb` once the window has loaded and the browser is idle, so it never competes with the first load. */
 function afterLoadIdle(cb: () => void): () => void {
@@ -13,7 +17,7 @@ function afterLoadIdle(cb: () => void): () => void {
   let timer = 0;
   const go = () => {
     if (cancelled) return;
-    if (w.requestIdleCallback) idle = w.requestIdleCallback(() => !cancelled && cb(), { timeout: 1500 });
+    if (w.requestIdleCallback) idle = w.requestIdleCallback(() => !cancelled && cb(), { timeout: 2000 });
     else timer = window.setTimeout(() => !cancelled && cb(), 200);
   };
   if (document.readyState === "complete") go();
@@ -26,19 +30,33 @@ function afterLoadIdle(cb: () => void): () => void {
   };
 }
 
-/* The background scene is not needed for first paint (the loading splash covers it): its chunk, photo and boat are fetched after the page has loaded. */
-export function Scene() {
-  const [on, setOn] = useState(false);
-  useEffect(() => afterLoadIdle(() => setOn(true)), []);
-  return on ? <SceneImpl /> : null;
-}
+/** Everything that is not needed for first paint loads once the window has loaded and the browser is idle, so none of it competes
+ *  with hydration: the frame watcher, the petal burst and (mouse users only) the scroll governor, flower cursor and pointer effects. */
+export function Extras() {
+  const [ready, setReady] = useState(false);
+  const [mouse, setMouse] = useState(false);
 
-/* The custom cursor only exists for mouse users: touch devices never download it. */
-export function Cursor() {
-  const [on, setOn] = useState(false);
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    return afterLoadIdle(() => setOn(true));
+    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    return afterLoadIdle(() => {
+      setReady(true);
+      if (fine) setMouse(true);
+    });
   }, []);
-  return on ? <CursorImpl /> : null;
+
+  if (!ready) return null;
+  return (
+    <>
+      <WatchImpl />
+      <HeroImpl />
+      <DelightsImpl />
+      {mouse && (
+        <>
+          <GovernorImpl />
+          <PointerImpl />
+          <CursorImpl />
+        </>
+      )}
+    </>
+  );
 }
