@@ -494,3 +494,6 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 .band-flower{flex:none;width:clamp(20px,2vw,28px);height:clamp(20px,2vw,28px);margin-inline:clamp(.6rem,1.6vw,1.2rem);fill:currentColor}
 .band-flower-eye{fill:var(--bb)}
 @media(max-width:600px){.dept-band{justify-content:center;column-gap:0}.band-flower{margin-inline:.45rem}}
+
+/* About arches: every card's heading and text in cream, as on the wine card */
+.focus.arch .tile,.focus.arch .tile:is(.pink,.blue,.beet,.rum) :is(h3,p,.script),.focus.arch .tile :is(h3,p){color:var(--lemon)}
