@@ -176,7 +176,7 @@ export function Steps({ items }: { items: { title: string; script: string; text:
     <div className="steps">
       <div className="rail" aria-hidden>
         <i className="rail-fill" />
-        <span className="rail-ride"><i className="fl rail rail-flower" aria-hidden /></span>
+        <span className="rail-ride"><i className="fl fl-rail rail-flower" aria-hidden /></span>
       </div>
       <ol className="rows">
         {items.map((s, i) => (
