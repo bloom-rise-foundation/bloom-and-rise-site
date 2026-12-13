@@ -53,10 +53,10 @@ export const site = {
   event: { place: "Teshie Children’s Home", date: "2026-12-23", dateLabel: "23rd December" },
   phrases: ["health awareness", "open conversations", "STEM education", "support for orphans and vulnerable children"],
   focus: [
-    { title: "Girls’ and women’s health", tone: "pink", text: "Deliver clear, accurate health education and connect individuals with caring professionals." },
-    { title: "Open conversations", tone: "blue", text: "Host judgment-free spaces to explore unspoken questions, with complete respect for personal boundaries." },
-    { title: "STEM education", tone: "beet", text: "Spark curiosity through hands-on workshops, mentorship, and real tech opportunities for youth." },
-    { title: "Orphans and vulnerable children", tone: "rum", text: "Collaborate with local shelters to ensure every child feels safe, valued, and ready to grow." },
+    { title: "Spark curiosity", tone: "pink", text: "Hands-on STEM mentorship that turns interest into real-world skills." },
+    { title: "Normalize the conversation", tone: "blue", text: "Judgment-free spaces to ask hard questions about health and well-being." },
+    { title: "Bridge the gap", tone: "beet", text: "Connecting underserved youth directly with trusted resources and role models." },
+    { title: "Nurture potential", tone: "rum", text: "Consistent, protective support that helps vulnerable children thrive." },
   ],
   joinSteps: [
     { title: "Learn", script: "something new", text: "Take away one reliable fact about health, STEM or child safety." },
@@ -69,12 +69,12 @@ export const site = {
     { title: "Stay honest", text: "We never claim what we do not have." },
     { title: "Protect people", text: "Consent, supervision and privacy come first, above all with children." },
   ],
-  // The four cards under "Our purpose" on the About page (the homepage stack uses `values`).
+  // The four arch cards under "Our purpose" on the About page: the four focus areas. (The homepage "Our core values" posters use `focus`.)
   purpose: [
-    { title: "Spark curiosity", text: "Hands-on STEM mentorship that turns interest into real-world skills." },
-    { title: "Normalize the conversation", text: "Judgment-free spaces to ask hard questions about health and well-being." },
-    { title: "Bridge the gap", text: "Connecting underserved youth directly with trusted resources and role models." },
-    { title: "Nurture potential", text: "Consistent, protective support that helps vulnerable children thrive." },
+    { title: "Girls’ and women’s health", text: "Deliver clear, accurate health education and connect individuals with caring professionals." },
+    { title: "Open conversations", text: "Host judgment-free spaces to explore unspoken questions, with complete respect for personal boundaries." },
+    { title: "STEM education", text: "Spark curiosity through hands-on workshops, mentorship, and real tech opportunities for youth." },
+    { title: "Orphans and vulnerable children", text: "Collaborate with local shelters to ensure every child feels safe, valued, and ready to grow." },
   ],
   begin: [
     { title: "Align", script: "the founding group", text: "" },
