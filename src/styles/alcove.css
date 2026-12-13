@@ -328,7 +328,7 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 
 /* =====================================================================
    THE STEPS RAIL (the original scrolling element, back): a line fills as the list scrolls through and a flower rides it down,
-   turning as it goes. Compositor-only (scaleY, translate, rotate); without scroll timelines the rail simply shows full.
+   turning as it goes. The ride is sticky (see .rail-ride); only the turn is a scroll-driven animation.
    ===================================================================== */
 .steps{--rw:44px;--ink:var(--rum);position:relative;padding-left:calc(var(--rw) + 2.6rem);margin-top:2rem;view-timeline:--steps block}
 .section.pink .steps{--ink:var(--rum)}
@@ -336,16 +336,18 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 .steps .rows{margin-top:0}
 .rail{position:absolute;left:0;top:0;bottom:0;width:var(--rw)}
 .rail::before,.rail-fill{content:"";position:absolute;left:calc(var(--rw) / 2 - 1.5px);top:0;bottom:0;width:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 28%,transparent)}
-.rail-fill{background:var(--ink);transform-origin:top}
-.rail-ride{position:absolute;left:0;top:0;width:var(--rw);height:100%}
+.rail-fill{background:none;overflow:clip;left:0;width:var(--rw);border-radius:0}
+/* the flower is sticky: it holds at the middle of the screen while the list scrolls past, and can never leave the rail
+   (or the screen) because sticky stays inside the rail. The filled line is a long tail drawn up from the flower and clipped by
+   the rail, so the fill always ends exactly at the flower. */
+.rail-ride,.rail-tail{position:sticky;top:50svh;display:block;width:var(--rw);height:0}
+.rail-tail::before{content:"";position:absolute;left:calc(var(--rw) / 2 - 1.5px);bottom:0;width:3px;height:400vh;border-radius:3px;background:var(--ink)}
+.rail-ride{position:absolute;inset:0;height:auto}
+.rail-ride>.rail-flower{position:sticky;top:calc(50svh - var(--rw) * .75)}
 .rail-flower{display:block;width:calc(var(--rw) * 1.5);height:calc(var(--rw) * 1.5);margin:calc(var(--rw) * -.75) 0 0 calc(var(--rw) * -.25);max-width:none}
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
-    .rail-fill{transform:scaleY(0);animation:railFill linear both;animation-timeline:--steps;animation-range:entry 30% cover 62%}
-    .rail-ride{animation:railRide linear both;animation-timeline:--steps;animation-range:entry 30% cover 62%}
-    .rail-flower{animation:railSpin linear both;animation-timeline:--steps;animation-range:entry 30% cover 62%}
-    @keyframes railFill{to{transform:scaleY(1)}}
-    @keyframes railRide{to{translate:0 100%}}
+    .rail-flower{animation:railSpin linear both;animation-timeline:--steps;animation-range:entry 30% exit 30%}
     @keyframes railSpin{to{rotate:540deg}}
   }
 }
