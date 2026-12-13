@@ -120,7 +120,7 @@ export const heads: Member[] = [
     name: "Iman Musah",
     role: "Co-Head of Logistics",
     bio: "My name is Iman, and I’m the Co-Head of Logistics at Bloom & Rise. I love trying new things, and I joined because I wanted to be part of something that can benefit society and make a difference.",
-    photo: "/team/head-iman-v5.jpg",
+    photo: "/team/head-iman-v6.jpg",
   },
   {
     name: "Ankit Ray",
