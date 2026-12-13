@@ -15,6 +15,7 @@ import { FlowerDefs, Petals } from "@/components/Decor";
 import { site } from "@/config/site";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Amplitude from "@/components/Amplitude";
 
 // Playfair Display is the brand face (its italic replaces the old handwritten accents); Montserrat sets body copy.
 const display = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ScrollTop />
         <RevealRoot />
         <Extras />
+        <Amplitude />
         <Analytics />
         <SpeedInsights />
       </body>

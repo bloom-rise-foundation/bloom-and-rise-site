@@ -84,8 +84,6 @@ export const site = {
     { title: "Test", script: "early sessions", text: "" },
     { title: "Refine", script: "from feedback", text: "" },
   ],
-  // Put the PDF in the project's public/ folder; href is its filename with a leading slash.
-  rolesPdf: { label: "Download the role descriptions (PDF)", href: "/docs/available-roles.pdf" },
   status: [
     { k: "Registration", v: "Not yet registered; seeking guidance." },
     { k: "Programmes", v: "None launched; first pilots planned." },
