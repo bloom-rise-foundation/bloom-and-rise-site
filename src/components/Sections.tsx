@@ -163,7 +163,7 @@ export function Stack({ items }: { items: { title: string; text: string }[] }) {
           <h3 className="display">{v.title}</h3>
           <p>{v.text}</p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="sc-flower" src="/beige-flower.webp" width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />
+          <i className="fl sc-flower" aria-hidden />
         </article>
       ))}
     </div>
@@ -176,8 +176,7 @@ export function Steps({ items }: { items: { title: string; script: string; text:
     <div className="steps">
       <div className="rail" aria-hidden>
         <i className="rail-fill" />
-        <span className="rail-ride">{/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="rail-flower" src="/rail-flower.webp" width={256} height={256} alt="" decoding="async" /></span>
+        <span className="rail-ride"><i className="fl rail rail-flower" aria-hidden /></span>
       </div>
       <ol className="rows">
         {items.map((s, i) => (

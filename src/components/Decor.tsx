@@ -147,17 +147,14 @@ export function Bloom() {
   );
 }
 
-/** A big outlined ring of petals used as quiet page-hero decoration. */
-/** The large beige favicon flower, used wherever a big decorative flower sits behind content (cards, page openers, department heads). */
-/** `red`: the same flower recoloured in the dark wine reds (public/red-flower.webp). */
-export function PetalRing({ red = false }: { count?: number; red?: boolean }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="petal-ring" src={red ? "/red-flower.webp" : "/beige-flower.webp"} width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />;
+/** The big decorative flower (cards, page openers, department heads). It takes its colour from the room it sits in:
+ *  the white (beige) flower on coloured rooms and cards, the red flower on the cream ground (see .fl in alcove.css). */
+export function PetalRing(_props: { count?: number }) {
+  return <i className="fl petal-ring" aria-hidden />;
 }
 
 export function PosterFlower(_props: { count?: number }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img className="poster-flower" src="/beige-flower.webp" width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />;
+  return <i className="fl poster-flower" aria-hidden />;
 }
 
 /** Petals that keep falling, slowly, down every page once the hero flower has broken apart. Each is a shaded, veined petal (the

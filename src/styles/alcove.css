@@ -469,3 +469,14 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 
 /* small print on the Dusty Pink room is set at full strength so it stays readable */
 .section.pink .small{opacity:1}
+
+/* ---------- flowers take their colour from the room ----------
+   On the cream ground a flower is the red one (wine rim, rose petals, golden centre); inside any coloured room, hero, card
+   or tile it is the white (beige) one. Every decorative flower is an <i class="fl"> painted from these variables, so a new
+   section or card picks the right flower with no extra code. */
+:root{--fl:url(/red-flower.webp);--fl-rail:url(/red-rail-flower.webp)}
+.section:is(.pink,.blue,.dark,.beet,.rum),.page-hero:is(.pink,.blue,.dark,.beet,.rum),.hero,.poster,.stack-card,.tile:is(.pink,.blue,.beet,.rum),.footer-shell{--fl:url(/beige-flower.webp);--fl-rail:url(/rail-flower.webp)}
+.fl{display:block;background:var(--fl) center/contain no-repeat;aspect-ratio:1}
+.fl.rail{background-image:var(--fl-rail)}
+/* department flowers on the cream rooms are the red flower at near full strength */
+.section:not(:is(.pink,.blue,.dark,.beet,.rum)) .dept-art{opacity:.95}
