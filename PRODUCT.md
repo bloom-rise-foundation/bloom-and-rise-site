@@ -32,7 +32,7 @@ Undecided. The user declined to name a single differentiating claim in this roun
 
 ## Capabilities and Constraints
 
-- **No overclaiming (confirmed).** The foundation is not registered, has no launched programmes, collects no funds, has no formalised partnerships and runs no activities with children until safeguards exist. Copy must never claim registration, funding, partnerships, impact or launched programmes. The status and limits lists in `site.ts` are the source of truth.
+- **No overclaiming (confirmed).** As of 2026-12-13 the foundation is registered, has safeguards in place, collects donations and funds, and has its first programme planned (an event at Teshie Children's Home on 23 December 2026). It has no formalised partnerships and no reported impact yet. Copy must never claim partnerships, impact or outcomes it does not have, and must not add donation details the user has not supplied. The status and limits lists in `site.ts` are the source of truth.
 - **Minors on the team.** Team members are minors; guardian consent is needed before adding photos, names or bios. (From earlier project notes, not re-asked in this round.)
 - Terminology in use: "Blueprint" (about), "Cultivators" (team), "Heads", "Executive", "Rise with us".
 

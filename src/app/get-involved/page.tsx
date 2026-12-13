@@ -13,7 +13,6 @@ export default function GetInvolved() {
           <h2 className="display">Partner <span className="script">with us</span></h2>
           <p className="lead">Schools, health professionals, community groups and child-welfare organisations: we’d value your guidance on content, safeguarding, venues and referrals.</p>
           <div className="row"><a className="btn" href={partnerHref}>Email {emails.partnerships}</a></div>
-          <p className="small note">Donations are not yet open. We will not collect funds until the legal requirements are clear.</p>
         </Reveal>
       </Section>
     </>

@@ -41,12 +41,12 @@ export function PageHero({ title, script, lead, tone = "" }: { title: string; sc
   );
 }
 
-/** Where we stand, as the stages of a stem. Honest: we are at the seed. */
+/** Where we stand, as the stages of a stem. Honest: registered, safeguards in place, first programme planned, so we are at the bud. */
 export function Stages() {
   return (
     <ol className="stages" aria-label="Stages of growth">
-      <li className="stage here" aria-current="step"><b>Seed</b><span>We are here: forming the team and asking for guidance.</span></li>
-      <li className="stage"><b>Bud</b><span>First pilots, once safeguards are in place.</span></li>
+      <li className="stage"><b>Seed</b><span>Forming the team and asking for guidance.</span></li>
+      <li className="stage here" aria-current="step"><b>Bud</b><span>We are here: our first programme is planned, with safeguards in place.</span></li>
       <li className="stage"><b>Open</b><span>Programmes we can honestly report on.</span></li>
     </ol>
   );

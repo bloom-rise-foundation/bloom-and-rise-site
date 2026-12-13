@@ -1,7 +1,7 @@
-// ONE PLACE TO CUSTOMISE: copy, links, nav, footer, focus areas, steps, roles PDF, status.
+// ONE PLACE TO CUSTOMISE: copy, links, nav, footer, focus areas, steps, event, status.
 const domain = "bloomandrisefoundation.com";
 /** Role addresses shown on the site. Individual team addresses and the money-related ones (fundraising, donations) are
- *  deliberately not published: team members are minors, and no funds are being collected. */
+ *  deliberately not published here: team members are minors. */
 export const emails = {
   info: `info@${domain}`,
   partnerships: `partnerships@${domain}`,
@@ -95,8 +95,6 @@ export const site = {
     "Provide residential care, or take responsibility for any child’s care or private case.",
     "Diagnose, prescribe, treat or counsel, or present volunteers as clinicians.",
     "Promise any specialist service unless it genuinely exists and is properly authorised.",
-    "Collect or manage funds until the process and legal requirements are clear.",
-    "Claim registration we do not have.",
   ],
   safeguards: [
     { title: "Safeguarding", text: "Conduct expectations, adult supervision, a named person for concerns, and a plan for responding or referring." },
