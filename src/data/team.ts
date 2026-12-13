@@ -54,7 +54,7 @@ export const heads: Member[] = [
     name: "Sarah Kaliati",
     role: "Co-Head of Partnerships",
     bio: "Hi, I'm KT and I'm the Co-Head of Partnerships. My goal is to build meaningful relationships, create opportunities, and collaborate with organisations to make a lasting difference. I chose Bloom and Rise Foundation because it empowers individuals, supports communities, and gives me the opportunity to create positive change for those in need.",
-    photo: "/team/head-sarah-v4.jpg",
+    photo: "/team/head-sarah-v5.jpg",
   },
   {
     name: "Hasini Eaga",
@@ -114,13 +114,13 @@ export const heads: Member[] = [
     name: "Emmarine Madisa",
     role: "Head of Logistics",
     bio: "Hi everyone! I’m Emmarine Madisa, an AS Level student who finds joy in music, art and creative expression. I’m passionate about feminism, women’s rights and creating opportunities for young girls to dream boldly, find their voices and thrive.",
-    photo: "/team/head-emmarine-v4.jpg",
+    photo: "/team/head-emmarine-v5.jpg",
   },
   {
     name: "Iman Musah",
     role: "Co-Head of Logistics",
     bio: "My name is Iman i’m the co head of logistics at Bloom and Rise, i personally love trying new things so  i joined because i wanted to be part of something that can benefit society and make a difference",
-    photo: "/team/head-iman-v4.jpg",
+    photo: "/team/head-iman-v5.jpg",
   },
   {
     name: "Ankit Ray",

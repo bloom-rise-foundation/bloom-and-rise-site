@@ -36,8 +36,8 @@ export const site = {
       label: "Cultivators",
       href: "/team",
       children: [
-        { label: "Heads", href: "/team/heads" },
         { label: "Executive", href: "/team" },
+        { label: "Heads", href: "/team/heads" },
       ],
     },
     { label: "Get involved", href: "/get-involved" },
