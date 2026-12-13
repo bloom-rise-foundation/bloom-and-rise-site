@@ -11,10 +11,10 @@ export default function Closing() {
   const o = closingByPage[pathname.replace(/(.)\/$/, "$1")] ?? {};
   const pick = (k: "title" | "script" | "primaryLabel" | "primaryHref" | "secondaryLabel" | "secondaryHref"): string => o[k]?.trim() || closingDefaults[k];
   return (
-    <section className={pathname === "/" ? "closing one-line" : "closing"}>
+    <section className={o.oneLine ? `closing one-line p-${pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home"}` : "closing"}>
       <FlankFlowers>
       <div className="wrap">
-        <h2 className="display">{pick("title")} <span className="script">{pick("script")}</span></h2>
+        <h2 className="display">{pick("title").split(/\*(.+?)\*/).map((part, i) => (i % 2 ? <span key={i} className="script inline">{part}</span> : part))} <span className="script">{pick("script")}</span></h2>
         <div className="row">
           <div data-fx="mag"><Link className="btn" href={pick("primaryHref")}>{pick("primaryLabel")}</Link></div>
           <div data-fx="mag"><Link className="btn ghost" href={pick("secondaryHref")}>{pick("secondaryLabel")}</Link></div>

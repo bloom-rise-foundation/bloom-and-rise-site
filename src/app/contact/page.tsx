@@ -8,7 +8,7 @@ export const metadata = { title: "Contact" };
 export default function Contact() {
   return (
     <>
-      <PageHero tone="blue" title="Drop us a " script="line" lead="Questions, ideas, offers or a wish to join: we would love to hear from you." />
+      <PageHero tone="blue" title="Want to " script="connect?" lead="Let’s create impact together: we would love to hear from you." />
       <Section>
         <Reveal>
           <h2 className="sr-only">Ways to reach us</h2>

@@ -6,7 +6,7 @@ export const metadata = { title: "Get involved" };
 export default function GetInvolved() {
   return (
     <>
-      <PageHero tone="pink" title="Rise with " script="us" lead="You need not be an expert. Inquisitiveness and care are enough." />
+      <PageHero tone="pink" title="Grow with " script="us" lead="Every step forward is a step together. We can’t wait to begin." />
       <Section><h2 className="sr-only">Three ways to start</h2><Steps items={site.joinSteps} /></Section>
       <Section tone="pink" close>
         <Reveal>

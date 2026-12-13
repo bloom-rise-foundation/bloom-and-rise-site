@@ -417,10 +417,35 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
   .closing .flank.right{right:calc(clamp(1rem,12vw,5rem) + var(--fh) * .332)}
 }
 /* homepage closing: title and script each stay on one line at every width */
-.closing.one-line h2{max-width:none;white-space:nowrap;font-size:min(clamp(2.8rem,8.4vw,7rem),7.8vw)}
-.closing.one-line h2 .script{font-size:.62em}
+.closing.one-line{--fit:7.8vw;--fit-gap:calc(7.3vw - .49rem);--sc:.62em}
+.closing.one-line h2{max-width:none;white-space:nowrap;font-size:min(clamp(2.8rem,8.4vw,7rem),var(--fit))}
+.closing.one-line h2 .script{font-size:var(--sc)}
+/* /programmes: a longer title, so a smaller size, and a larger script line under it */
+.closing.one-line.p-programmes{--fit:5.7vw;--fit-gap:calc(5.4vw - .36rem);--sc:.74em}
 /* with the flowers beside the text, keep the italic line clear of them (the gap between flowers is about 60vw) */
-@media(min-width:1001px){.closing.one-line h2{font-size:min(clamp(2.8rem,8.4vw,7rem),7.8vw,calc(7.3vw - .49rem))}}
+@media(min-width:1001px){.closing.one-line h2{font-size:min(clamp(2.8rem,8.4vw,7rem),var(--fit),var(--fit-gap))}}
 
 /* the footer edge has one fixed height whatever its shape, so the closing flowers can stand with their stems tucked just behind it */
 .footer-shell>.edge-div{--eh:40px}
+
+/* closing titles can set a word in the script colour inline (a title like "every *‘later’* topic") */
+.closing .script.inline{display:inline;margin-inline:0}
+
+/* ---------- event countdown (/programmes): two cream flip cards hang on cords in the mulberry room ---------- */
+.countdown{--cw:clamp(5.6rem,17vw,9.5rem);--ch:calc(var(--cw) * 1.42);display:grid;justify-items:center;text-align:center;color:var(--lemon);padding-top:clamp(1rem,3vw,2rem)}
+.cd-cards{display:flex;gap:clamp(.5rem,1.6vw,1rem);padding-top:clamp(3.5rem,9vw,6rem)}
+.cd-card{position:relative;display:grid;place-items:center;width:var(--cw);height:var(--ch);border-radius:clamp(10px,1.6vw,16px);background:var(--lemon);color:var(--rum);
+  box-shadow:0 18px 34px -16px rgba(20,2,6,.6),inset 0 -2px 0 color-mix(in srgb,var(--rum) 10%,transparent);transform-origin:50% calc(-1 * clamp(3.5rem,9vw,6rem))}
+/* the cord the card hangs from, and the split line of a flip card */
+.cd-card::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:clamp(3.5rem,9vw,6rem);margin-left:-1px;background:color-mix(in srgb,var(--lemon) 55%,transparent)}
+.cd-card::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:color-mix(in srgb,var(--rum) 55%,transparent);box-shadow:0 1px 0 color-mix(in srgb,var(--lemon) 70%,transparent)}
+.cd-num{font-family:var(--display);font-weight:800;font-size:calc(var(--ch) * .74);line-height:1;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;translate:0 -.02em}
+.cd-caption{display:grid;justify-items:center;gap:.15rem;margin-top:clamp(1.6rem,4vw,2.4rem)}
+.cd-days{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,4.2vw,2.6rem);line-height:1;letter-spacing:.06em;text-transform:uppercase}
+.cd-event{font-family:var(--display);font-style:italic;font-weight:600;font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.05;color:var(--blush)}
+.cd-date{margin-top:.5rem;font-size:var(--caps);letter-spacing:var(--track);text-transform:uppercase;font-weight:600;opacity:.85}
+@media(prefers-reduced-motion:no-preference){
+  .cd-card{animation:cdSway 7s var(--ease-io) infinite alternate;animation-delay:calc(var(--i) * -2.3s)}
+  @keyframes cdSway{from{rotate:-1.4deg}to{rotate:1.4deg}}
+}
+@media print{.cd-card::before{display:none}.cd-card{animation:none;box-shadow:none;border:1px solid #000}}
