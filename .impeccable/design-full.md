@@ -8,7 +8,7 @@ colors:
   old-rose: "#C65C6A"
   dusty-pink: "#B45A69"
   blush: "#F9DAD8"
-  ice-blue: "#CFE3F3"
+  denim: "#5E83AE"
   dusty-blue: "#8DA9C4"
   dusty-blue-ink: "#485C70"
   beige-flower-shade: "#B08664"
@@ -100,7 +100,7 @@ components:
     textColor: "{colors.wine}"
     rounded: "{rounded.card}"
   card-poster-ice:
-    backgroundColor: "{colors.ice-blue}"
+    backgroundColor: "{colors.denim}"
     textColor: "{colors.wine}"
     rounded: "{rounded.card}"
   card-poster-wine:
@@ -116,7 +116,7 @@ components:
     textColor: "{colors.wine}"
     rounded: "{rounded.stack}"
   tile:
-    backgroundColor: "{colors.ice-blue}"
+    backgroundColor: "{colors.denim}"
     textColor: "{colors.wine}"
     rounded: "{rounded.tile}"
   input-field:
@@ -132,7 +132,7 @@ components:
 
 The site began as a tokonoma: one thing placed with patience in charged emptiness. It has since been planted. The plaster-cream ground with its fine grain, the wine rooms and the wide-tracked caps for controls remain; around them the foundation's own playfulness has grown back in: round poster and stack cards, pill buttons, a floating glass header, tilted ribbons, blob portraits, torn-paper edges between rooms, and flowers that wake on hover. Space still does a lot of the speaking, but now there is a garden in it.
 
-The mood is warm, candid and unhurried, playful in a poster-like way, never corporate. Everything lives on one palette of cream, wine, rose and two quiet blues. Dusty Pink and Ice Blue colour the rooms; Dusty Blue carries the primary actions; Wine is the ink and the dark rooms. The large beige favicon flower is the recurring bloom: it rides the numbered-list rail, sits behind cards and page openers, and turns as you scroll.
+The mood is warm, candid and unhurried, playful in a poster-like way, never corporate. Everything lives on one palette of cream, wine, rose and two quiet blues. Dusty Pink and Denim colour the rooms; Dusty Blue carries the primary actions; Wine is the ink and the dark rooms. The large beige favicon flower is the recurring bloom: it rides the numbered-list rail, sits behind cards and page openers, and turns as you scroll.
 
 Anti-reference: the corporate-charity template (stock hero, equal-weight tile wall, donate-first urgency). Where it and the Alcove disagree, plain honest text and empty space win.
 
@@ -165,15 +165,15 @@ A small, binding palette. Token names in the code (CSS custom properties) are no
 
 ### Neutral
 - **Logo Cream** (#FCF1DA, [--lemon], [--bg]): The page ground, header band, and text on dark rooms.
-- **Ice Blue** (#CFE3F3, [--blue]): The light blue rooms, cards and tiles.
+- **Denim** (#5E83AE, [--blue]): The light blue rooms, cards and tiles.
 - **Beige flower shade** (#B08664): The shadow tone of the beige favicon flower (the flower runs from this to Logo Cream).
 - **Lamp night** (#060102): The pitch-dark room before the light comes on.
 - **Hairline** (wine at 24% over transparent; cream at 26% on dark rooms): Every rule and inset frame.
 
 ### Named Rules
-**The Two Blues Rule.** The site has exactly two blues: Ice Blue for light rooms and Dusty Blue for fills and actions. Any blue text uses Dusty Blue Ink, which is Dusty Blue darkened, not a third blue.
+**The Two Blues Rule.** The site has exactly two blues: Denim for light rooms and Dusty Blue for fills and actions. Any blue text uses Dusty Blue Ink, which is Dusty Blue darkened, not a third blue.
 
-**The Wine On Blue Rule.** Text on Dusty Blue, Dusty Pink or Ice Blue is Wine. Cream text is reserved for Wine, Mulberry and the dark rooms.
+**The Wine On Blue Rule.** Text on Dusty Blue, Dusty Pink or Denim is Wine. Cream text is reserved for Wine, Mulberry and the dark rooms.
 
 **The Plaster Rule.** The ground stays warm: nothing greys the cream.
 
@@ -237,7 +237,7 @@ Section edges are torn-paper shapes (torn, soft tear, deckle, perforated, pinkin
 A floating Logo Cream glass pill, no blur (a static fill), tightening on scroll. The logo and the menu button measure the bar and always fit. Links are wine caps; the current page is Dusty Blue Ink with a Rose underline. The hamburger opens a full-screen Wine menu whose links draw an underline on hover or press.
 
 ### Cards (Posters, Stack Cards, Tiles)
-- **Posters:** 44px, in Dusty Pink, Ice Blue, Mulberry and Dusty Blue in that order across the focus row; oversized solid lining numbers, a large beige favicon flower behind the text at low opacity that turns as you scroll. Titles and text align across cards.
+- **Posters:** 44px, in Dusty Pink, Denim, Mulberry and Dusty Blue in that order across the focus row; oversized solid lining numbers, a large beige favicon flower behind the text at low opacity that turns as you scroll. Titles and text align across cards.
 - **Stack cards:** 48px, same four tones, a beige flower in the corner.
 - **Tiles:** 32px on pink or blue tints with a 10px inset hairline.
 
@@ -265,8 +265,8 @@ Wine, with a pattern strip of bold geometric tiles (flowers, the symbols for wom
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Wine text on Dusty Blue, Dusty Pink and Ice Blue; cream text only on Wine (Mulberry is retired).
-- **Do** keep to the two blues (Ice Blue, Dusty Blue) and use Dusty Blue Ink for blue text.
+- **Do** use Wine text on Dusty Blue, Dusty Pink and Denim; cream text only on Wine (Mulberry is retired).
+- **Do** keep to the two blues (Denim, Dusty Blue) and use Dusty Blue Ink for blue text.
 - **Do** keep cards round and framed with the 1px inset hairline.
 - **Do** use a different torn edge for every room boundary on a page, and the stacked-pages edge for the footer only.
 - **Do** keep everything compositor-only in motion (transform, opacity) and graceful under reduced motion.
@@ -274,7 +274,7 @@ Wine, with a pattern strip of bold geometric tiles (flowers, the symbols for wom
 
 ### Don't:
 - **Don't** introduce colours outside this palette, or a third blue.
-- **Don't** set cream text on Dusty Blue or Ice Blue.
+- **Don't** set cream text on Dusty Blue or Denim.
 - **Don't** use petal or rose as a link colour.
 - **Don't** repeat an edge shape on one page, or use the spiral-binding edge (retired).
 - **Don't** add claims the status list in the site config does not support, or publish minors' photos or bios without consent.

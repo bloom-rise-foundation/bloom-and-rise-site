@@ -390,4 +390,4 @@ html.js .tile[data-reveal]{transition:opacity .65s var(--ease) var(--d,0s),trans
 /* accent words in headings take a hue that differs from the heading itself */
 h1 .script,h2 .script,h3 .script{color:var(--rose)}
 .section.pink .script,.page-hero.pink .script{color:var(--denim-ink)}
-.section.blue .script{color:var(--garnet)}
+.section.blue .script{color:var(--lemon)}

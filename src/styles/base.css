@@ -2,7 +2,7 @@
 :root{
   /* palette: Logo cream (--lemon, page), Wine (--beet, now the same as --rum: Mulberry is retired), Wine (--rum, text + dark rooms), Petal (--pink, soft cards),
      Frozen blue (--blue), Denim, Old rose (--rose), Garnet, Blush, Glacier. Token names are kept from earlier palettes so every component follows. */
-  --pink:#B45A69; --beet:#570F1D; --blue:#CFE3F3; --lemon:#FCF1DA; --rum:#570F1D; --leaf:#B45A69; --denim:#8DA9C4; --denim-ink:color-mix(in srgb,#8DA9C4 45%,#101c2c);
+  --pink:#B45A69; --beet:#570F1D; --blue:#5E83AE; --lemon:#FCF1DA; --rum:#570F1D; --leaf:#B45A69; --denim:#8DA9C4; --denim-ink:color-mix(in srgb,#8DA9C4 45%,#101c2c);
   --rose:#C65C6A; --garnet:#94404F; --blush:#F9DAD8; --glacier:#8DA9C4;
   --bg:var(--lemon); --ink:var(--rum);
   --display:var(--font-display),"Playfair Display",Georgia,serif;

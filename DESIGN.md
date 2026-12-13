@@ -8,7 +8,7 @@ colors:
   old-rose: "#C65C6A"
   dusty-pink: "#B45A69"
   blush: "#F9DAD8"
-  ice-blue: "#CFE3F3"
+  denim: "#5E83AE"
   dusty-blue: "#8DA9C4"
   dusty-blue-ink: "#485C70"
   beige-flower-shade: "#B08664"
@@ -100,7 +100,7 @@ components:
     textColor: "{colors.wine}"
     rounded: "{rounded.card}"
   card-poster-ice:
-    backgroundColor: "{colors.ice-blue}"
+    backgroundColor: "{colors.denim}"
     textColor: "{colors.wine}"
     rounded: "{rounded.card}"
   card-poster-wine:
@@ -116,7 +116,7 @@ components:
     textColor: "{colors.wine}"
     rounded: "{rounded.stack}"
   tile:
-    backgroundColor: "{colors.ice-blue}"
+    backgroundColor: "{colors.denim}"
     textColor: "{colors.wine}"
     rounded: "{rounded.tile}"
   input-field:
@@ -134,8 +134,8 @@ Spacing: xs 8px, sm 14px, md 24px, lg 48px, section clamp(4rem, 9vw, 7rem)
 Radius: hair 2px, menu 22px, tile 32px, card 44px, stack 48px, pill 999px
 North Star: "The Alcove, in Bloom"
 Rules:
-- The Two Blues Rule. The site has exactly two blues: Ice Blue for light rooms and Dusty Blue for fills and actions.
-- The Wine On Blue Rule. Text on Dusty Blue, Dusty Pink or Ice Blue is Wine.
+- The Two Blues Rule. The site has exactly two blues: Denim for light rooms and Dusty Blue for fills and actions.
+- The Wine On Blue Rule. Text on Dusty Blue, Dusty Pink or Denim is Wine.
 - The Plaster Rule. The ground stays warm: nothing greys the cream.
 - The Caps Are Controls Rule. Tracked uppercase Montserrat is only for things you act on or navigate by.
 - The Poster Weight Rule. Playfair headlines are heavy (800) and set tight; the italic accent word is where the type softens.
@@ -147,14 +147,14 @@ Elevation:
 - Button hover: 0 12px 26px -8px rgba(87,15,29,.45)
 Don't:
 - Don't introduce colours outside this palette, or a third blue.
-- Don't set cream text on Dusty Blue or Ice Blue.
+- Don't set cream text on Dusty Blue or Denim.
 - Don't use petal or rose as a link colour.
 - Don't repeat an edge shape on one page, or use the spiral-binding edge (retired).
 - Don't add claims the status list in the site config does not support, or publish minors' photos or bios without consent.
 - Don't slide into the corporate-charity template.
 Do:
-- Do use Wine text on Dusty Blue, Dusty Pink and Ice Blue; cream text only on Wine (Mulberry is retired).
-- Do keep to the two blues (Ice Blue, Dusty Blue) and use Dusty Blue Ink for blue text.
+- Do use Wine text on Dusty Blue, Dusty Pink and Denim; cream text only on Wine (Mulberry is retired).
+- Do keep to the two blues (Denim, Dusty Blue) and use Dusty Blue Ink for blue text.
 - Do keep cards round and framed with the 1px inset hairline.
 - Do use a different torn edge for every room boundary on a page, and the stacked-pages edge for the footer only.
 - Do keep everything compositor-only in motion (transform, opacity) and graceful under reduced motion.
