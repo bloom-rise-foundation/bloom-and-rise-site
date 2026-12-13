@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PageHero, Section } from "@/components/Sections";
 import { Reveal } from "@/components/motion";
 import { GlowCard } from "@/components/Fx";
@@ -10,7 +11,7 @@ const statusTones = ["pink", "blue", "rum", "pink"]; // for every card except Re
 export default function Transparency() {
   return (
     <>
-      <PageHero title="Where we" script="stand" lead="We would rather admit we are early than overstate what we are. Last updated: 31/10/2026" />
+      <PageHero title="Where we" script="stand" lead="We would rather admit we are early than overstate what we are. Last updated: 13/12/2026" />
       <Section>
         <div className="focus fill">
           {site.status
@@ -21,7 +22,7 @@ export default function Transparency() {
               return (
                 <GlowCard key={s.k} dir={s.i % 2 ? 48 : -48} delay={(s.i % 2) * 0.1} className={`tile ${tone}`}>
                   <h3 className="display">{s.k}</h3>
-                  <p>{s.v}</p>
+                  <p>{"href" in s && s.href ? <Link href={s.href}>{s.v}</Link> : s.v}</p>
                 </GlowCard>
               );
             })}

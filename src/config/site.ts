@@ -64,12 +64,19 @@ export const site = {
   ],
   // Put the PDF in the project's public/ folder; href is its filename with a leading slash.
   rolesPdf: { label: "Download the role descriptions (PDF)", href: "/docs/available-roles.pdf" },
+  // The first outreach visit: shared by the announcement on /programmes and the subpage.
+  visit: {
+    href: "/programmes/teshie-childrens-home-visit",
+    title: "Teshie Children’s Home Visit",
+    date: "Wednesday, 23 December 2026",
+    place: "Teshie Children’s Home, Accra",
+  },
   status: [
     { k: "Registration", v: "Not yet registered; seeking guidance." },
-    { k: "Programmes", v: "None launched; first pilots planned." },
+    { k: "Programmes", v: "First outreach visit, Teshie Children’s Home, 23 December 2026", href: "/programmes/teshie-childrens-home-visit" },
     { k: "Funding", v: "No funds are being collected." },
     { k: "Partnerships", v: "None formalised." },
-    { k: "Activities with children", v: "No activities until safeguards are in place." },
+    { k: "Activities with children", v: "Child-safety rules in place" },
   ],
   limits: [
     "Provide residential care, or take responsibility for any child’s care or private case.",
