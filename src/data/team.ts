@@ -114,7 +114,7 @@ export const heads: Member[] = [
     name: "Emmarine Madisa",
     role: "Head of Logistics",
     bio: "Hi everyone! I’m Emmarine Madisa, an AS Level student who finds joy in music, art and creative expression. I’m passionate about feminism, women’s rights and creating opportunities for young girls to dream boldly, find their voices and thrive.",
-    photo: "/team/head-emmarine-v6.jpg",
+    photo: "/team/head-emmarine-v7.jpg",
   },
   {
     name: "Iman Musah",
