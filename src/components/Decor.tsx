@@ -149,9 +149,10 @@ export function Bloom() {
 
 /** A big outlined ring of petals used as quiet page-hero decoration. */
 /** The large beige favicon flower, used wherever a big decorative flower sits behind content (cards, page openers, department heads). */
-export function PetalRing(_props: { count?: number }) {
+/** `red`: the same flower recoloured in the dark wine reds (public/red-flower.webp). */
+export function PetalRing({ red = false }: { count?: number; red?: boolean }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className="petal-ring" src="/beige-flower.webp" width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />;
+  return <img className="petal-ring" src={red ? "/red-flower.webp" : "/beige-flower.webp"} width={358} height={358} alt="" aria-hidden decoding="async" loading="lazy" />;
 }
 
 export function PosterFlower(_props: { count?: number }) {

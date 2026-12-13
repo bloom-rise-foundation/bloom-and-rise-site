@@ -30,7 +30,7 @@ export default function Heads() {
               <Reveal>
                 <h2 className="display">Department of <span className="script">{d.name}</span></h2>
               </Reveal>
-              <div className="dept-art" aria-hidden><PetalRing count={5 + (i % 8)} /></div>
+              <div className="dept-art" aria-hidden><PetalRing red={i % 2 === 1} /></div>
             </div>
             <TeamGrid members={d.members} />
           </div>
