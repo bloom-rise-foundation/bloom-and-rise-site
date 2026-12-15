@@ -3,3 +3,6 @@ node_modules
 
 .env*.local
 .github/copilot-instructions.md
+
+# local agent instructions
+CLAUDE.md

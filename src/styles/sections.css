@@ -70,7 +70,7 @@
   }
 }
 
-/* ---------- strip of bold geometric tiles above the footer ---------- */
+/* ---------- kente strip above the footer (static SVG tile, slid by CSS) ---------- */
 .pat{--ph:clamp(72px,9vw,132px);position:relative;overflow:hidden;height:var(--ph);margin-bottom:clamp(2.6rem,5vw,4rem);background:#570F1D}
 /* the weave slides left forever: one tile (2.5x the strip height wide) per loop, so the seam never shows */
 .pat::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(100% + var(--ph) * 2.5);background:url(/kente-strip.svg) 0 0/auto 100% repeat-x;animation:patSlide 9s linear infinite;will-change:transform}

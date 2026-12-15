@@ -47,8 +47,8 @@ export function Band({ items, items2 }: { items: string[]; items2: string[] }) {
   );
 }
 
-/** A still band of kente-style weave (horizontal threads, warp stripes, cream diamonds) in the brand colours, above the footer.
- *  One static SVG tile repeated by CSS: no JavaScript, no motion. */
+/** A band of kente-style weave (horizontal threads, warp stripes, cream diamonds) in the brand colours, above the footer.
+ *  One static SVG tile (public/kente-strip.svg) repeated and slid left by CSS: no JavaScript; still under reduced motion. */
 export function PatternStrip() {
   return <div className="pat" aria-hidden />;
 }
