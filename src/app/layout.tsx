@@ -13,7 +13,6 @@ import { Extras } from "@/components/Lazy";
 import { Footer } from "@/components/Chrome";
 import { FlowerDefs, Petals } from "@/components/Decor";
 import { site } from "@/config/site";
-import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Amplitude from "@/components/Amplitude";
 
@@ -73,7 +72,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <RevealRoot />
         <Extras />
         <Amplitude />
-        <Analytics />
         <SpeedInsights />
       </body>
     </html>
