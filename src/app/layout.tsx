@@ -18,8 +18,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Amplitude from "@/components/Amplitude";
 
 // Playfair Display is the brand face (its italic replaces the old handwritten accents); Montserrat sets body copy.
-const display = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-display", display: "swap" });
-const body = Montserrat({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Playfair_Display({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-display", display: "swap", adjustFontFallback: true });
+const body = Montserrat({ subsets: ["latin"], variable: "--font-body", display: "swap", adjustFontFallback: true });
 
 export const metadata: Metadata = {
   title: { default: `${site.name} ${site.suffix}`, template: `%s · ${site.name} ${site.suffix}` },

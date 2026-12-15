@@ -497,3 +497,6 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 
 /* About arches: every card's heading and text in cream, as on the wine card */
 .focus.arch .tile,.focus.arch .tile:is(.pink,.blue,.beet,.rum) :is(h3,p,.script),.focus.arch .tile :is(h3,p){color:var(--lemon)}
+
+/* ---------- hero lead: wrap slack so the fallback font does not push the page down on swap ---------- */
+.page-hero:has(+ .section .countdown) .lead{max-width:max(56ch,39.5em)}
