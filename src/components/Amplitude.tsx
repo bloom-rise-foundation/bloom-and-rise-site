@@ -11,6 +11,37 @@ export default function Amplitude() {
       console.error("[amplitude] NEXT_PUBLIC_AMPLITUDE_API_KEY is not set — no events will be sent");
       return;
     }
+    let started = false;
+    const events = ["pointerdown", "keydown"] as const;
+    const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    let idle = 0;
+    let timer = 0;
+    const off = () => {
+      window.removeEventListener("load", onLoad);
+      events.forEach((e) => window.removeEventListener(e, start));
+      if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+      window.clearTimeout(timer);
+    };
+    const onLoad = () => {
+      if (w.requestIdleCallback) idle = w.requestIdleCallback(start, { timeout: 3000 });
+      else timer = window.setTimeout(start, 1500);
+    };
+    const start = () => {
+      if (started) return;
+      started = true;
+      off();
+      load(key);
+    };
+    events.forEach((e) => window.addEventListener(e, start, { once: true, passive: true }));
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+    return off;
+  }, []);
+  return null;
+}
+
+function load(key: string) {
+  {
     import("@amplitude/unified").then(({ initAll }) => {
       initAll(key, {
         serverZone: "US",
@@ -20,7 +51,6 @@ export default function Amplitude() {
         sessionReplay: { sampleRate: 0.1 },
       });
     });
-  }, []);
-  return null;
+  }
 }
 
