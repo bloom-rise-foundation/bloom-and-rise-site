@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import { Reveal, SplitWords, vars } from "./ui";
 import { Bloom, Flower, PetalRing, PosterFlower } from "./Decor";
 import { EdgeDivider, claimEdge } from "./Dividers";
@@ -27,6 +28,9 @@ export function Section({ children, tone = "", id, cv = false, edge = true, clos
 /** Colour-blocked page opener: giant Playfair title, an oversized petal ring that turns as you scroll, a scalloped edge. */
 export function PageHero({ title, script, lead, tone = "" }: { title: string; script: string; lead?: string; tone?: Tone }) {
   const variant = tone ? claimEdge() : null;
+  // the opener's big flower is the largest paint on these pages: start fetching it now (coloured rooms use the white art, see --fl in alcove.css)
+  // rules-allow: preload of the room flower image, not a class in markup
+  preload(tone ? "/flower-white.webp" : "/flower-red.webp", { as: "image", fetchPriority: "high" });
   return (
     <section className={`page-hero ${tone}`}>
       <div className="ph-art" aria-hidden><PetalRing /></div>
@@ -252,7 +256,7 @@ export function Spotlight() {
         <div className="lamp-rig" aria-hidden>
           <div className="lamp-idle">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="lamp-img" src="/lamp.webp" width={380} height={638} alt="" decoding="async" />
+            <img className="lamp-img" src="/lamp-v2.webp" width={352} height={591} alt="" decoding="async" loading="lazy" />
             <i className="lamp-dim" />
           </div>
         </div>

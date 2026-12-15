@@ -470,8 +470,8 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
    On the cream ground a flower is the red one (wine rim, rose petals, golden centre); inside any coloured room, hero, card
    or tile it is the white (beige) one. Every decorative flower is an <i class="fl"> painted from these variables, so a new
    section or card picks the right flower with no extra code. */
-:root{--fl:url(/flower-red.webp);--fl-rail:url(/rail-flower-red.webp)}
-.section:is(.pink,.blue,.dark,.beet,.rum),.page-hero:is(.pink,.blue,.dark,.beet,.rum),.hero,.poster,.stack-card,.tile:is(.pink,.blue,.beet,.rum),.footer-shell{--fl:url(/flower-white.webp);--fl-rail:url(/rail-flower-white.webp)}
+:root{--fl:url(/flower-red.webp);--fl-rail:url(/rail-flower-red-v2.webp)}
+.section:is(.pink,.blue,.dark,.beet,.rum),.page-hero:is(.pink,.blue,.dark,.beet,.rum),.hero,.poster,.stack-card,.tile:is(.pink,.blue,.beet,.rum),.footer-shell{--fl:url(/flower-white.webp);--fl-rail:url(/rail-flower-white-v2.webp)}
 .fl{display:block;background:var(--fl) center/contain no-repeat;aspect-ratio:1}
 .fl.fl-rail{background-image:var(--fl-rail)}
 /* department flowers on the cream rooms are the red flower at near full strength */
@@ -497,3 +497,6 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 
 /* About arches: every card's heading and text in cream, as on the wine card */
 .focus.arch .tile,.focus.arch .tile:is(.pink,.blue,.beet,.rum) :is(h3,p,.script),.focus.arch .tile :is(h3,p){color:var(--lemon)}
+
+/* ---------- hero lead: wrap slack so the fallback font does not push the page down on swap ---------- */
+.page-hero:has(+ .section .countdown) .lead{max-width:max(56ch,39.5em)}

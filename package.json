@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "typecheck": "tsc --noEmit -p .",
+    "check:rules": "node scripts/check-rules.mjs --all",
+    "ci": "npm run typecheck && npm run check:rules && npm run build"
   },
   "dependencies": {
     "@amplitude/unified": "^1.3.5",

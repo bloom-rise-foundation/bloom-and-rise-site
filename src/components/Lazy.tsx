@@ -8,6 +8,7 @@ const GovernorImpl = dynamic(() => import("./ScrollGovernor"), { ssr: false });
 const DelightsImpl = dynamic(() => import("./Delights"), { ssr: false });
 const WatchImpl = dynamic(() => import("./PerfWatch"), { ssr: false });
 const HeroImpl = dynamic(() => import("./HeroWatch"), { ssr: false });
+const AnalyticsImpl = dynamic(() => import("@vercel/analytics/next").then((m) => m.Analytics), { ssr: false });
 
 /** Runs `cb` once the window has loaded and the browser is idle, so it never competes with the first load. */
 function afterLoadIdle(cb: () => void): () => void {
@@ -50,6 +51,7 @@ export function Extras() {
       <WatchImpl />
       <HeroImpl />
       <DelightsImpl />
+      <AnalyticsImpl />
       {mouse && (
         <>
           <GovernorImpl />
