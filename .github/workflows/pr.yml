@@ -1,0 +1,129 @@
+name: PR checks
+
+on:
+  pull_request:
+    branches: [main, alpha]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  diff-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Rules on added lines
+        env:
+          BASE: ${{ github.base_ref }}
+        run: node scripts/check-rules.mjs --diff "origin/$BASE"
+
+  assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: No modified files under public/ (replaced images need a new filename)
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          mod=$(git -c core.quotepath=off diff --name-only --diff-filter=MR "origin/$BASE...HEAD" -- public/)
+          if [ -n "$mod" ]; then
+            echo "$mod" | while read -r f; do echo "::error file=$f::Modified in place; save replaced images under a new filename (-v2, -v3...)"; done
+            exit 1
+          fi
+      - name: Added images are small enough; team portraits square and 520-720px
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          set -euo pipefail
+          pip install --quiet pillow
+          git -c core.quotepath=off diff --name-only --diff-filter=A "origin/$BASE...HEAD" -- public/ > added.txt
+          python - <<'PY'
+          import os, sys
+          from PIL import Image
+          exts = (".jpg", ".jpeg", ".png", ".webp", ".avif", ".gif")
+          bad = 0
+          for f in open("added.txt").read().split("\n"):
+              f = f.strip()
+              if not f or not f.lower().endswith(exts):
+                  continue
+              kb = os.path.getsize(f) / 1024
+              if kb > 400:
+                  print(f"::error file={f}::{kb:.0f} KB is over the 400 KB limit"); bad = 1
+              if f.startswith("public/team/"):
+                  w, h = Image.open(f).size
+                  if w != h or not 520 <= w <= 720:
+                      print(f"::error file={f}::portrait is {w}x{h}; must be square, 520-720px"); bad = 1
+          sys.exit(bad)
+          PY
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: Start server
+        run: |
+          nohup npx next start -p 3000 > server.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS http://localhost:3000/ > /dev/null && exit 0
+            sleep 2
+          done
+          cat server.log
+          exit 1
+      - name: Lighthouse (mobile, gating)
+        run: npx --yes @lhci/cli@0.17.0 autorun --config=.github/lighthouserc.mobile.json
+      - name: Lighthouse (desktop, warn only)
+        run: npx --yes @lhci/cli@0.17.0 autorun --config=.github/lighthouserc.desktop.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouseci
+          path: .lighthouseci
+          if-no-files-found: ignore
+
+  privacy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+      - name: robots.txt keeps image bots off portraits; team pages carry noimageindex
+        run: |
+          set -euo pipefail
+          nohup npx next start -p 3000 > server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://localhost:3000/ > /dev/null && break; sleep 2; done
+          robots=$(curl -fsS http://localhost:3000/robots.txt)
+          echo "$robots"
+          for line in "User-Agent: Googlebot-Image" "Disallow: /team/*.jpg$" "Disallow: /team/*.webp$" "Disallow: /_next/image"; do
+            echo "$robots" | grep -qiF "$line" || { echo "::error::robots.txt is missing: $line"; exit 1; }
+          done
+          bad=0
+          for route in /team /team/heads; do
+            curl -fsS "http://localhost:3000$route" | grep -qi 'name="robots"[^>]*noimageindex' || { echo "::error::$route is missing the noimageindex robots meta"; bad=1; }
+          done
+          exit $bad

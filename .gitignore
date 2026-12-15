@@ -7,3 +7,4 @@ node_modules
 # local agent instructions
 CLAUDE.md
 .claude/
+tsconfig.tsbuildinfo
