@@ -108,7 +108,7 @@ Client components, and what each one does:
   - **CSS layout:** rules are written one per line, so grep for the selector.
 - **Flowers:**
   - Decorative flowers are `<i class="fl …">` painted from `--fl` and `--fl-rail`.
-  - They default to the red art (`flower-red.webp`, `rail-flower-red.webp`). Coloured rooms, cards, hero, poster and footer switch them to the white art.
+  - They default to the red art (`flower-red.webp`, `rail-flower-red-v2.webp`). Coloured rooms, cards, hero, poster and footer switch them to the white art.
   - The class is `fl-rail`, not `rail` (`.rail` draws the steps line).
 - **Animation:**
   - Prefer CSS scroll timelines (`animation-timeline: view()`) and compositor-only properties.

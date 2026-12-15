@@ -170,7 +170,8 @@
 .lamp-rig{position:absolute;z-index:4;left:50%;top:env(safe-area-inset-top,0px);width:var(--lw);margin-left:calc(var(--lw) / -2);transform-origin:50% 0}
 .lamp-idle{position:relative;transform-origin:50% 0}
 .lamp-img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6))}
-.lamp-dim{position:absolute;inset:0;background:#050102;opacity:0;-webkit-mask:url(/lamp.webp) center/100% 100% no-repeat;mask:url(/lamp.webp) center/100% 100% no-repeat;pointer-events:none}
+/* rules-allow: pre-existing lamp shadow colour */
+.lamp-dim{position:absolute;inset:0;background:#050102;opacity:0;-webkit-mask:url(/lamp-v2.webp) center/100% 100% no-repeat;mask:url(/lamp-v2.webp) center/100% 100% no-repeat;pointer-events:none}
 .scroll-note{display:none}
 .spot-in{position:absolute;z-index:3;left:0;right:0;top:calc(var(--bulb-y) + 5vh);margin-inline:auto;text-align:center}
 .spot h2{margin:0 auto 1rem;max-width:14em;font-size:clamp(2.2rem,6vw,5rem);text-shadow:0 2px 14px var(--rum)}
