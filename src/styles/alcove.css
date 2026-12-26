@@ -82,7 +82,6 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
       50%{opacity:1;translate:-50% calc(-50% - 3px);scale:1.12}
       to{opacity:1;translate:-50% -50%;scale:1}
     }
-    @keyframes textLit{0%{opacity:0}8%{opacity:.5}16%{opacity:0}28%{opacity:.62}36%{opacity:0}52%{opacity:.5}60%{opacity:0}78%{opacity:1}100%{opacity:1}}
   }
 }
 
@@ -229,13 +228,13 @@ html.lite .header .bar::before{background:rgba(252,241,218,.96)}
 html.lite .petals{display:none}
 html.lite .stem{display:none!important}
 html.lite body{background-image:none}
-html.lite .mote{display:none}
+html.lite .mote,html.lite .grain,html.lite .flare{display:none}
 html.lite .stack-card{box-shadow:none}
 html.lite .bloom .warm{display:none}
 html.lite .pollen{display:none}
 html.lite{scroll-behavior:auto}
 /* lite: the looping ornaments hold still (the swaying flowers and countdown cards, the background drift, the lamp's idle glow) */
-html.lite .flank,html.lite .cd-card,html.lite .bg i,html.lite .lamp-idle,html.lite .light-idle,html.lite .bulb-glow{animation:none!important}
+html.lite .flank,html.lite .cd-card,html.lite .bg i,html.lite .lamp-idle,html.lite .light-idle,html.lite .pool-idle,html.lite .bulb-glow{animation:none!important}
 /* rooms out of view pause their animations (RevealRoot marks them) */
 .paused,.paused *{animation-play-state:paused!important}
 
@@ -500,3 +499,13 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 
 /* ---------- hero lead: wrap slack so the fallback font does not push the page down on swap ---------- */
 .page-hero:has(+ .section .countdown) .lead{max-width:max(56ch,39.5em)}
+
+/* ---------- lamp room: film set ---------- */
+.spot-cam{position:absolute;inset:0;z-index:0;transform-origin:50% 0;pointer-events:none}
+.pool-sway,.pool-idle{position:absolute;inset:0}
+.flare{position:absolute;left:50%;top:0;width:min(110vw,1500px);height:5px;translate:-50% -50%;border-radius:50%;background:linear-gradient(90deg,transparent,rgba(249,218,216,.5) 35%,rgba(255,244,224,.95) 50%,rgba(249,218,216,.5) 65%,transparent);opacity:0}
+.bulb-hot{position:absolute;left:50%;top:var(--bulb-h);width:calc(var(--lw) * 1.5);aspect-ratio:2.4;translate:-50% -50%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,244,224,.75),rgba(255,214,170,.28) 38%,transparent);pointer-events:none}
+.vig,.grain{position:absolute;inset:0;z-index:1;pointer-events:none}
+.vig{background:radial-gradient(ellipse 78% 86% at 50% 46%,transparent 48%,rgba(20,3,8,.5) 100%)}
+.grain{opacity:.08;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px}
+@media(max-width:820px){.spot-words span{font-size:clamp(1.3rem,min(6.7vw,3.1svh),1.8rem)}}

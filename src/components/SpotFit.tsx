@@ -49,7 +49,8 @@ export default function SpotFit() {
         }
       });
       const rig = root.querySelector<HTMLElement>(".lamp-rig");
-      if (rig) addRect(rig.getBoundingClientRect(), 6);
+      // from layout, not getBoundingClientRect: the camera scale and the swing must not move the words about with the scroll position
+      if (rig) addRect(new DOMRect(sr.left + rig.offsetLeft, sr.top + rig.offsetTop, rig.offsetWidth, rig.offsetHeight), 6);
       const note = root.querySelector<HTMLElement>(".scroll-note");
       if (note) addRect(note.getBoundingClientRect(), 8);
 
@@ -73,6 +74,8 @@ export default function SpotFit() {
         };
       });
 
+      // on phones the next room's torn edge covers the foot of the stage, so words stay above it
+      const floor = narrow ? H - 52 : H;
       const kept: Box[] = [];
       const placed = words.map((_, i) => {
         const { hw, hh } = size[i];
@@ -80,7 +83,7 @@ export default function SpotFit() {
         const ty = (narrow ? want[i].my : want[i].y) * H;
         let best: { x: number; y: number; d: number } | null = null;
         const stepY = Math.max(10, hh / 2.5);
-        for (let y = hh + 6; y <= H - hh - 6; y += stepY) {
+        for (let y = hh + 6; y <= floor - hh - 6; y += stepY) {
           for (let x = hw + 6; x <= W - hw - 6; x += 16) {
             const d = (x - tx) ** 2 + ((y - ty) * 1.6) ** 2; // moving sideways is cheaper than moving up or down
             if (best && d >= best.d) continue;

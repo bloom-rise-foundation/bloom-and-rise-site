@@ -110,6 +110,7 @@ Client components, and what each one does:
   - Decorative flowers are `<i class="fl …">` painted from `--fl` and `--fl-rail`.
   - They default to the red art (`flower-red.webp`, `rail-flower-red-v2.webp`). Coloured rooms, cards, hero, poster and footer switch them to the white art.
   - The class is `fl-rail`, not `rail` (`.rail` draws the steps line).
+- **Lamp room** (`Spotlight`): a scroll-scrubbed set on `--spot`. `.spot-cam` pulls back from the lamp; the wall is static and only the beam, bulb glow and floor pool move with the pendulum (the beam overshoots the stage, so no edge shows); vignette and grain sit over it. Base styles are the finished lit room with only the idle loops running; reduced motion is fully still.
 - **Animation:**
   - Prefer CSS scroll timelines (`animation-timeline: view()`) and compositor-only properties.
   - **Lite mode:** `.lite` on `<html>` steps costly effects back.
