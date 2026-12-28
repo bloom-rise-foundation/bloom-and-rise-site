@@ -355,8 +355,10 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 
 /* the lists keep only the scrolling rail flower: two columns now (numeral, text) */
 .row-item{grid-template-columns:clamp(6.5rem,21vw,16rem) minmax(0,1fr)}
-@media(max-width:600px){.row-item{grid-template-columns:5.5rem minmax(0,1fr)}}
-@media(max-width:359px){.row-item{grid-template-columns:3.2rem minmax(0,1fr)}}
+/* phones: the number column is sized from the number itself, so two digits always fit on one line (06 is the widest, 1.25em) */
+.rn{white-space:nowrap}
+@media(max-width:600px){.row-item{--rnf:clamp(4.6rem,15vw,11.5rem);grid-template-columns:calc(var(--rnf) * 1.28) minmax(0,1fr)}}
+@media(max-width:359px){.row-item{--rnf:clamp(3rem,16vw,4rem)}}
 
 /* the band's glow now sits at its foot, so the hero (which ends in the same wine) flows into it with no visible edge */
 .band::before{background:radial-gradient(55% 45% at 50% 58%,rgba(198,92,106,.2),transparent 100%)}
