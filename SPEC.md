@@ -113,6 +113,9 @@ Client components, and what each one does:
 - **Lamp room** (`Spotlight`): a scroll-scrubbed set on `--spot`. `.spot-cam` pulls back from the lamp; the wall is static and only the beam, bulb glow and floor pool move with the pendulum (the beam overshoots the stage, so no edge shows); vignette and grain sit over it. Base styles are the finished lit room with only the idle loops running; reduced motion is fully still.
 - **Animation:**
   - Prefer CSS scroll timelines (`animation-timeline: view()`) and compositor-only properties.
+  - **Springs** (`base.css`): `--spring` for things that travel, `--pop` for small ornaments only; opacity always uses `--ease`. Both fall back to the older curves where `linear()` is unsupported.
+  - **Entrances:** `RevealRoot` gives `.in` to `[data-reveal]` (which also has the default fade and rise) and to `[data-live]` (no default styling; it starts a component's own one-shot motion: stack flowers, countdown, stages line). Hidden pre-states are written `html.js:not(.rv-fallback) … :not(.in)`, inside `prefers-reduced-motion:no-preference`, so the finished state is the base.
+  - **Desktop-only scroll extras:** the backdrop drift, the marquee surge and the step-row easing are gated to `(hover:hover) and (pointer:fine) and (min-width:821px)`; on phones and touch the backdrop is still and the marquees only loop.
   - **Lite mode:** `.lite` on `<html>` steps costly effects back.
   - **`.paused`:** freezes animations in offscreen rooms.
   - Respect `prefers-reduced-motion`.

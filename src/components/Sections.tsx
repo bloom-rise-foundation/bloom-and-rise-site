@@ -50,7 +50,7 @@ export function Stages() {
   return (
     <ol className="stages" aria-label="Stages of growth">
       <li className="stage"><b>Seed</b><span>Forming the team and asking for guidance.</span></li>
-      <li className="stage here" aria-current="step"><b>Bud</b><span>We are here: our first programme is planned, with safeguards in place.</span></li>
+      <li className="stage here" aria-current="step" data-live><b>Bud</b><span>We are here: our first programme is planned, with safeguards in place.</span></li>
       <li className="stage"><b>Open</b><span>Programmes we can honestly report on.</span></li>
     </ol>
   );
@@ -95,8 +95,8 @@ export function Tile({ title, text, tone, i = 0, reveal = true, href }: TileData
   const props = {
     className: `tile ${tone}${href ? " tile-link" : ""}`,
     "data-fx": "glow",
-    ...(reveal ? { "data-reveal": i % 2 ? "right" : "left" } : {}),
-    style: reveal && i % 2 ? vars({ "--d": "0.1s" }) : undefined,
+    ...(reveal ? { "data-reveal": "up" } : {}),
+    style: reveal && i % 4 ? vars({ "--d": `${(i % 4) * 70}ms` }) : undefined,
   };
   const inner = (
     <>
@@ -162,7 +162,7 @@ export function Stack({ items }: { items: { title: string; text: string }[] }) {
   return (
     <div className="stack">
       {items.map((v, i) => (
-        <article key={v.title} className={`stack-card ${STACK_TONES[i % 4]}`} style={vars({ "--i": i, "--r": `${[-1.4, 1.1, -0.8, 1.5][i % 4]}deg` })}>
+        <article key={v.title} data-live className={`stack-card ${STACK_TONES[i % 4]}`} style={vars({ "--i": i, "--r": `${[-1.4, 1.1, -0.8, 1.5][i % 4]}deg` })}>
           <span className="num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
           <h3 className="display">{v.title}</h3>
           <p>{v.text}</p>
@@ -185,7 +185,7 @@ export function Steps({ items }: { items: { title: string; script: string; text:
       <ol className="rows">
         {items.map((s, i) => (
           <li key={s.title + i} className="row-item">
-            <span className="rn" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+            <span className="rn" aria-hidden data-n={String(i + 1).padStart(2, "0")}>{String(i + 1).padStart(2, "0")}</span>
             <div className="rt">
               <h3 className="display">{s.title} <span className="script">{s.script}</span></h3>
               {s.text && <p>{s.text}</p>}

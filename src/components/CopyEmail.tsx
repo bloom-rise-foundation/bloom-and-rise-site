@@ -14,7 +14,7 @@ export default function CopyEmail({ email }: { email: string }) {
           try { await navigator.clipboard.writeText(email); setDone(true); window.setTimeout(() => setDone(false), 2200); } catch { /* clipboard blocked: the address is still a link */ }
         }}
       >
-        {done ? "Copied" : "Copy the address"}
+        <span key={done ? "done" : "idle"} className="swap">{done ? "Copied" : "Copy the address"}</span>
       </button>
       <span className="sr-only" role="status">{done ? "Address copied to the clipboard" : ""}</span>
     </>

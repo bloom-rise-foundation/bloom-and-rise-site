@@ -29,7 +29,7 @@ export default function Delights() {
         box.appendChild(p);
       }
       document.body.appendChild(box);
-      window.setTimeout(() => { box.remove(); live--; }, 950);
+      window.setTimeout(() => { box.remove(); live--; }, 1200);
     };
     window.addEventListener("pointerdown", onDown, { passive: true });
     return () => window.removeEventListener("pointerdown", onDown);

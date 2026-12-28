@@ -28,11 +28,12 @@
 .nav-menu::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
 .nav-group:hover:not(.shut) .nav-menu,.nav-group:focus-within:not(.shut) .nav-menu{opacity:1;visibility:visible;translate:-50% 0;transition:opacity .18s var(--ease),translate .22s var(--ease),visibility 0s}
 .nav-group.shut .nav-menu{transition:none}
+@media(prefers-reduced-motion:no-preference){.nav-menu{scale:.96;transform-origin:50% 0;transition:opacity .12s ease,translate .12s ease,scale .12s ease,visibility .12s} .nav-group:hover:not(.shut) .nav-menu,.nav-group:focus-within:not(.shut) .nav-menu{scale:1;transition:opacity .18s var(--ease),translate .22s var(--ease),scale .24s var(--spring),visibility 0s} .nav-group.shut .nav-menu{transition:none}}
 .nav-menu a{display:block;padding:.55rem 1rem;border-radius:14px;font-size:1.05rem;color:var(--beet)}
 .nav-menu a.on{background:var(--pink)}
 @media(hover:hover) and (pointer:fine){.nav-menu a:hover{background:var(--pink)}}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
-.burger i{position:absolute;left:10px;right:10px;height:3px;border-radius:3px;background:var(--beet);transition:transform .25s var(--ease)}
+.burger i{position:absolute;left:10px;right:10px;height:3px;border-radius:3px;background:var(--beet);transition:transform .32s var(--spring)}
 .burger i:first-child{top:16px} .burger i:last-child{top:25px}
 .burger[aria-expanded=true] i:first-child{transform:translateY(4.5px) rotate(45deg)}
 .burger[aria-expanded=true] i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
@@ -84,7 +85,7 @@ html:has(.menu.open){overflow:hidden}
 .cursor.on-dark{mix-blend-mode:normal;--cf-p:#FCF1DA;--cf-s:#570F1D;--cf-c:#C65C6A;--cf-d:#B45A69}
 .cursor.on-dark .cursor-in{opacity:.95;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
 .cf-petal{fill:var(--cf-p);stroke:var(--cf-s)} .cf-core{fill:var(--cf-c)} .cf-dot{fill:var(--cf-d)}
-.cursor-in{width:28px;height:28px;margin:-14px 0 0 -14px;opacity:.85;transition:transform .25s var(--ease),opacity .2s}
+.cursor-in{width:28px;height:28px;margin:-14px 0 0 -14px;opacity:.85;transition:transform .35s var(--pop),opacity .2s}
 .cursor.hot .cursor-in{transform:scale(1.15) rotate(20deg)}
 .cursor.down .cursor-in{transform:scale(.82)}
 .cursor.out .cursor-in,.cursor.text .cursor-in{opacity:0}

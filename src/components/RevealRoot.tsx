@@ -2,7 +2,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-/** One IntersectionObserver for every [data-reveal] on the page (re-armed on each route change). */
+/** One IntersectionObserver for every [data-reveal] and [data-live] on the page (re-armed on each route change).
+ *  Both get `.in`; [data-live] has no default styling, it only tells a component's own motion to begin. */
 export default function RevealRoot() {
   const path = usePathname();
   const first = useRef(true);
@@ -13,7 +14,7 @@ export default function RevealRoot() {
     // from the second route onwards, pages ease in (see .navd in base.css)
     if (!first.current) document.documentElement.classList.add("navd");
     first.current = false;
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.in)"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.in),[data-live]:not(.in)"));
     if (!("IntersectionObserver" in window)) {
       els.forEach((e) => e.classList.add("in"));
       return;
