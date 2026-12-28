@@ -199,32 +199,42 @@ export function Steps({ items }: { items: { title: string; script: string; text:
 
 // [word, centre x %, centre y %, rotation, order, mobile x %, mobile y %]: ambient words hidden in the dark. Topics already on the site; nothing new is claimed.
 // `order` is the lighting-up sequence (deliberately irregular, so it reads as a wave rather than a metronome).
-// Phones have a narrower, taller stage where the headline wraps to four lines, so each word has its own spot clear of it.
+// Phones have a narrower, taller stage where the text wraps to four lines, so each word has its own spot: a zigzag from just under
+// the text down to above the next room's torn edge.
 const WORDS: [string, number, number, number, number, number, number][] = [
-  ["periods", 25, 77, -6, 0, 26, 70],
-  ["puberty", 62, 78, 4, 1, 70, 72],
-  ["stigma", 42, 87, -3, 2.2, 32, 80],
-  ["questions", 74, 89, 5, 3, 68, 86],
-  ["science", 18, 90, 4, 4.3, 24, 90],
-  ["health", 85, 86, 5, 5, 80, 79],
-  ["safety", 52, 95, -5, 6.2, 52, 95],
-  ["consent", 86, 94, -3, 7, 84, 90],
-  ["privacy", 28, 96, 3, 8.3, 22, 96],
-  ["listen", 66, 96, -4, 9, 76, 95],
+  ["periods", 25, 77, -6, 0, 27, 56],
+  ["puberty", 62, 78, 4, 1, 72, 59],
+  ["stigma", 42, 87, -3, 2.2, 30, 65],
+  ["questions", 74, 89, 5, 3, 40, 73.5],
+  ["science", 18, 90, 4, 4.3, 22, 82],
+  ["health", 85, 86, 5, 5, 74, 68],
+  ["safety", 52, 95, -5, 6.2, 36, 90.5],
+  ["consent", 86, 94, -3, 7, 66, 85],
+  ["privacy", 28, 96, 3, 8.3, 76, 92],
+  ["listen", 66, 96, -4, 9, 80, 77],
 ];
 
-// A few specks of dust drifting up through the beam. Deterministic values (no hydration mismatch); they only show once the light is on.
-const MOTES = Array.from({ length: 10 }, (_, i) => ({
-  x: 36 + ((i * 17) % 29),
-  y: (i * 23) % 70,
-  s: 2 + (i % 3),
-  d: 5 + (i % 4) * 1.3,
-  t: -((i * 1.1) % 6),
-  dx: (i % 2 ? 1 : -1) * (8 + ((i * 5) % 22)),
-}));
+// Dust drifting up through the beam at three depths: nine fine specks, four nearer ones and three big out-of-focus ones.
+// Deterministic values (no hydration mismatch); they only show once the light is on.
+const MOTES = Array.from({ length: 16 }, (_, i) => {
+  const soft = i % 6 === 2;
+  const near = !soft && i % 4 === 1;
+  return {
+    soft,
+    thin: !soft && i % 4 === 3, // every other fine speck: dropped on touch screens
+    x: 34 + ((i * 13) % 33),
+    y: (i * 23) % 70,
+    s: soft ? 14 + (i % 4) * 2 : near ? 3 + ((i >> 2) % 2) : 2,
+    d: soft ? 11 + (i % 4) : 5 + (i % 4) * 1.3,
+    t: -((i * 1.1) % 6),
+    dx: (i % 2 ? 1 : -1) * (8 + ((i * 5) % 22)),
+  };
+});
 
 /** The hanging lamp. The page pins for a short stretch of scroll and the scroll position drives a story:
- *  the lamp is nudged, clicks and swings, the light flickers, floods on brightly, then the hidden words light one by one.
+ *  the camera is close on a dark lamp while it is nudged and swings like a pendulum (the headline barely readable); the bulb stutters
+ *  twice and strikes (flash and lens flare) as the camera pulls back, then the hidden words light one by one. The wall is static:
+ *  only the beam, the glow and the floor pool move with the lamp.
  *  The story is CSS scroll-driven animation (transform/opacity only); the idle life (sway, glow breath, dust, word bob) is compositor-only loops.
  *  Without scroll timelines, or under reduced motion, it is simply the lit room. See styles/sections.css. */
 export function Spotlight() {
@@ -232,19 +242,36 @@ export function Spotlight() {
     <section className="spot">
       <SpotFit />
       <div className="spot-stick">
-        <div className="light" aria-hidden>
-          <div className="light-sway">
-            <div className="light-idle">
-              <div className="wall" />
-              <div className="beam" />
-              <div className="bulb-glow" />
-              {MOTES.map((m, i) => (
-                <i key={i} className="mote" style={vars({ "--x": `${m.x}%`, "--y": `${m.y}%`, "--s": `${m.s}px`, "--d": `${m.d}s`, "--t": `${m.t}s`, "--dx": `${m.dx}px` })} />
-              ))}
+        <div className="spot-cam" aria-hidden>
+          <div className="light">
+            <div className="wall" />
+            <div className="light-sway">
+              <div className="light-idle">
+                <div className="beam" />
+                <div className="bulb-glow" />
+              </div>
+            </div>
+            <div className="pool-sway">
+              <div className="pool-idle">
+                <div className="pool" />
+              </div>
+            </div>
+            {MOTES.map((m, i) => (
+              <i key={i} className={m.soft ? "mote soft" : m.thin ? "mote thin" : "mote"} style={vars({ "--x": `${m.x}%`, "--y": `${m.y}%`, "--s": `${m.s}px`, "--d": `${m.d}s`, "--t": `${m.t}s`, "--dx": `${m.dx}px` })} />
+            ))}
+            <i className="flare" />
+          </div>
+          <div className="lamp-rig">
+            <div className="lamp-idle">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="lamp-img" src="/lamp-v2.webp" width={352} height={591} alt="" decoding="async" loading="lazy" />
+              <i className="lamp-dim" />
+              <i className="bulb-hot" />
             </div>
           </div>
-          <div className="pool" />
         </div>
+        <div className="vig" aria-hidden />
+        <div className="grain" aria-hidden />
         <div className="flash" aria-hidden />
         <div className="spot-words" aria-hidden>
           {WORDS.map(([w, x, y, r, o, mx, my]) => (
@@ -252,13 +279,6 @@ export function Spotlight() {
               <em data-w={w}>{w}</em>
             </span>
           ))}
-        </div>
-        <div className="lamp-rig" aria-hidden>
-          <div className="lamp-idle">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="lamp-img" src="/lamp-v2.webp" width={352} height={591} alt="" decoding="async" loading="lazy" />
-            <i className="lamp-dim" />
-          </div>
         </div>
         <div className="scroll-note" aria-hidden>
           <span>
