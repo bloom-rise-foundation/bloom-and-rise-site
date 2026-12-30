@@ -5,7 +5,7 @@ const HOT = "a,button,[role=button],summary,label,select,.btn,.burger";
 const TEXT = "input:not([type=checkbox]):not([type=radio]):not([type=submit]),textarea";
 
 // Parts of the page that are always dark (or always over pictures), whatever their CSS says: the cursor uses its light style there.
-const FORCE_DARK = ".spot,.footer,.menu,.hero.settled,video,.gr-card img,.gr-media img,img[alt]:not([alt=\"\"])"; // the last ones: real photos and videos, which can be any colour
+const FORCE_DARK = ".spot,.footer,.menu,.hero.settled,video,.gr-view,.gr-card img,.gr-media img,img[alt]:not([alt=\"\"])"; // the last ones: real photos and videos, which can be any colour
 
 /** Is this colour dark enough that a light cursor reads better on it? Handles rgb(), rgba() and color(srgb ...) (what color-mix() computes to). */
 function toLuminance(c: string): { lum: number; alpha: number } | null {
@@ -46,28 +46,49 @@ function onDark(el: Element | null): boolean {
   return false;
 }
 
-const LAG = 18; // ms: how softly the flower trails the pointer, the same at any refresh rate
+const LAG = 9; // ms: the flower sits almost exactly on the pointer
+const RING_LAG = 62; // ms: the ring glides in behind it (both the same at any refresh rate)
+
+/** The word the ring opens into over things that open. */
+function wordFor(t: Element): string {
+  const card = t.closest(".gr-card");
+  if (card) return card.querySelector(".gr-play") ? "Play" : "View";
+  return t.closest(".past-card") ? "Open" : "";
+}
 
 export function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
+  const flower = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLDivElement>(null);
+  const stretch = useRef<HTMLDivElement>(null);
+  const word = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const node = ref.current!;
     const root = document.documentElement;
-    let x = 0, y = 0, tx = 0, ty = 0, raf = 0, then = 0, started = false, scrollTimer = 0, settleTimer = 0;
+    let x = 0, y = 0, rx = 0, ry = 0, tx = 0, ty = 0, raf = 0, then = 0, started = false, scrollTimer = 0, settleTimer = 0;
     let last: Element | null = null;
     const born = performance.now();
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const loop = (now: number) => {
-      const k = still.matches ? 1 : 1 - Math.exp(-Math.min(50, now - then) / LAG);
+      const dt = Math.min(50, now - then);
+      const k = still.matches ? 1 : 1 - Math.exp(-dt / LAG);
+      const kr = still.matches ? 1 : 1 - Math.exp(-dt / RING_LAG);
       then = now;
       x += (tx - x) * k;
       y += (ty - y) * k;
-      node.style.transform = `translate3d(${x}px,${y}px,0)`;
+      rx += (tx - rx) * kr;
+      ry += (ty - ry) * kr;
+      const gap = Math.hypot(tx - rx, ty - ry);
+      const s = Math.min(0.22, gap / 420); // the further behind, the more it stretches towards the pointer
+      const a = Math.atan2(ty - ry, tx - rx);
+      flower.current!.style.transform = `translate3d(${x}px,${y}px,0)`;
+      ring.current!.style.transform = `translate3d(${rx}px,${ry}px,0)`;
+      stretch.current!.style.transform = gap > 0.3 ? `rotate(${a}rad) scale(${1 + s},${1 - s})` : "none";
       // stop the loop once the cursor has caught up with the pointer (nothing runs while the mouse is still)
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(loop) : 0;
+      raf = gap > 0.3 || Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(loop) : 0;
     };
     const wake = () => { if (!raf) { then = performance.now() - 16; raf = requestAnimationFrame(loop); } };
 
@@ -81,13 +102,16 @@ export function Cursor() {
       node.classList.toggle("hot", !!t.closest(HOT));
       node.classList.toggle("text", !!t.closest(TEXT));
       node.classList.toggle("on-dark", onDark(t));
+      const w = wordFor(t);
+      node.classList.toggle("says", !!w);
+      if (w) word.current!.textContent = w; // the old word stays while the disc closes
     };
 
     const move = (e: PointerEvent) => {
       if (e.pointerType === "touch") { node.classList.add("out"); return; } // a finger is not a mouse (hybrid screens)
       tx = e.clientX; ty = e.clientY;
       // first move, or back after leaving the window: appear at the pointer instead of flying over from the old spot
-      if (!started || node.classList.contains("out")) { x = tx; y = ty; }
+      if (!started || node.classList.contains("out")) { x = rx = tx; y = ry = ty; }
       if (!started) { started = true; root.classList.add("cursor-on"); }
       wake();
       node.classList.remove("out");
@@ -154,7 +178,11 @@ export function Cursor() {
 
   return (
     <div ref={ref} className="cursor out" aria-hidden="true">
-      <div className="cursor-in">
+      <div ref={ring} className="cur-at">
+        <div ref={stretch}><i className="cur-ring" /></div>
+        <span ref={word} className="cur-word" />
+      </div>
+      <div ref={flower} className="cur-at"><div className="cursor-in">
         <svg viewBox="0 0 32 32" width="28" height="28">
           <g className="cf-petal" strokeWidth="1" strokeLinejoin="round">
             {[0, 72, 144, 216, 288].map((r) => (
@@ -169,7 +197,7 @@ export function Cursor() {
             <circle cx="14.1" cy="15.4" r=".9" />
           </g>
         </svg>
-      </div>
+      </div></div>
     </div>
   );
 }
