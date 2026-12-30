@@ -2,6 +2,10 @@ import { PageHero, Section } from "@/components/Sections";
 import { Reveal } from "@/components/ui";
 import Countdown from "@/components/Countdown";
 import { site } from "@/config/site";
+import { events } from "@/data/events";
+import Placeholder from "@/components/Placeholder";
+import Image from "next/image";
+import Link from "next/link";
 import { daysUntil } from "@/lib/days";
 export const metadata = { title: "Programmes" };
 
@@ -13,9 +17,31 @@ export default function Programmes() {
   return (
     <>
       <PageHero tone="blue" title="Future Programs " script="& Events" lead="Our first event took place at Teshie Children’s Home on 23rd December." />
-      <Section tone="dark">
+      <Section tone="dark" close>
         <h2 className="sr-only">Countdown to the event</h2>
         <Countdown date={event.date} dateLabel={event.dateLabel} initial={daysUntil(event.date)} />
+      </Section>
+      <Section>
+        <Reveal>
+          <h2 className="display">Past <span className="script">programmes</span></h2>
+        </Reveal>
+        <ul className="past">
+          {events.map((e, i) => (
+            <li key={e.slug}>
+              <Link className="past-card" href={`/programmes/${e.slug}`}>
+                <span className="past-thumb">
+                  {e.thumb ? <Image src={e.thumb} alt="" fill sizes="(min-width: 821px) 30vw, 90vw" /> : <Placeholder i={i} label="Photo" />}
+                </span>
+                <span className="past-body">
+                  <h3 className="display">{e.name}</h3>
+                  <p>{e.text}</p>
+                  <p className="small">{e.place} · {e.dateLabel}</p>
+                  <span className="past-cue">See the gallery</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
       <Section tone="blue" close>
         <Reveal>

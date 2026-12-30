@@ -30,6 +30,7 @@ src/app/            routes (one page.tsx each) + layout.tsx, template.tsx, robot
 src/components/     server components by default; "use client" only where noted in §5
 src/config/         site.ts (all copy + nav + event), closing.ts (per-page closing CTA)
 src/data/team.ts    executives + heads (names, roles, bios, photo paths, departments)
+src/data/events.ts  past programmes and their gallery media
 src/lib/            credentials.ts (Airtable), days.ts (Ghana-time day maths), perf.ts (lite mode), routes.ts (sitemap/robots)
 src/styles/         base → chrome → sections → dividers → alcove (import order in layout.tsx; later wins)
 public/             top-level decorative images, kente-strip.svg, icons/, team/ (portraits)
@@ -40,7 +41,8 @@ public/             top-level decorative images, kente-strip.svg, icons/, team/ 
 |---|---|---|
 | `/` | `app/page.tsx` | Hero, LitLines, Spotlight (lamp), FocusPin, Stack, Steps, Band (ribbons) |
 | `/about` (nav: Blueprint) | `app/about/page.tsx` | PageHero, TileGrid `arch` (Our purpose), Steps (How we'll begin) |
-| `/programmes` | `app/programmes/page.tsx` | PageHero, Countdown to `site.event`; `revalidate = 3600` |
+| `/programmes` | `app/programmes/page.tsx` | PageHero, Countdown to `site.event`, past-programme cards from `data/events.ts`; `revalidate = 3600` |
+| `/programmes/[slug]` | `app/programmes/[slug]/page.tsx` | Ring (gallery wheel); static from `events`, noindex while placeholders only; not in the sitemap (dynamic routes are skipped) |
 | `/team` (Executive) | `app/team/page.tsx` | PageHero, TeamRows |
 | `/team/heads` | `app/team/heads/page.tsx` | PageHero, department bands (wine/pink with BandFlower), per-department TeamGrid rooms cycling tones `pink, "", blue, ""` |
 | `/get-involved` | `app/get-involved/page.tsx` | PageHero, Steps; Partner section `tone="pink" close` |
@@ -91,6 +93,7 @@ Client components, and what each one does:
   - **Executives:** in display order.
   - **Heads:** grouped by department in this fixed order: Secretary, Fundraising, Partnerships, Treasurer, Education, STEM, Outreach, Research & Impact, Logistics, Volunteers.
   - **Photos:** paths point to `public/team/`.
+- `data/events.ts`: past programmes (name, place, date, text, thumbnail, photos and videos); files go in `public/events/<slug>/`.
 - **The user hand-edits `site.ts` and `team.ts`.** Re-read the relevant lines before editing, and stage only the files you changed.
 
 ## 7. Styling system
@@ -111,6 +114,7 @@ Client components, and what each one does:
   - They default to the red art (`flower-red.webp`, `rail-flower-red-v2.webp`). Coloured rooms, cards, hero, poster and footer switch them to the white art.
   - The class is `fl-rail`, not `rail` (`.rail` draws the steps line).
 - **Lamp room** (`Spotlight`): a scroll-scrubbed set on `--spot`. `.spot-cam` pulls back from the lamp; the wall is static and only the beam, bulb glow and floor pool move with the pendulum (the beam overshoots the stage, so no edge shows); vignette and grain sit over it. Base styles are the finished lit room with only the idle loops running; reduced motion is fully still.
+- **Gallery ring** (`Ring`, `.gr-*`): cards sit on a wheel that turns with page scroll (mouse) or swipe (touch); transform only, one rAF loop while moving. Reduced motion, no JS and windows under 480px tall get a plain grid.
 - **Animation:**
   - Prefer CSS scroll timelines (`animation-timeline: view()`) and compositor-only properties.
   - **Springs** (`base.css`): `--spring` for things that travel, `--pop` for small ornaments only; opacity always uses `--ease`. Both fall back to the older curves where `linear()` is unsupported.
