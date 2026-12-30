@@ -47,9 +47,9 @@ function onDark(el: Element | null): boolean {
 }
 
 const LAG = 9; // ms: the flower sits almost exactly on the pointer
-const RING_LAG = 62; // ms: the ring glides in behind it (both the same at any refresh rate)
+const WORD_LAG = 40; // ms: the word disc glides in just behind it (both the same at any refresh rate)
 
-/** The word the ring opens into over things that open. */
+/** The word the flower opens into over things that open. */
 function wordFor(t: Element): string {
   const card = t.closest(".gr-card");
   if (card) return card.querySelector(".gr-play") ? "Play" : "View";
@@ -59,8 +59,7 @@ function wordFor(t: Element): string {
 export function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
   const flower = useRef<HTMLDivElement>(null);
-  const ring = useRef<HTMLDivElement>(null);
-  const stretch = useRef<HTMLDivElement>(null);
+  const disc = useRef<HTMLDivElement>(null);
   const word = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -75,18 +74,15 @@ export function Cursor() {
     const loop = (now: number) => {
       const dt = Math.min(50, now - then);
       const k = still.matches ? 1 : 1 - Math.exp(-dt / LAG);
-      const kr = still.matches ? 1 : 1 - Math.exp(-dt / RING_LAG);
+      const kr = still.matches ? 1 : 1 - Math.exp(-dt / WORD_LAG);
       then = now;
       x += (tx - x) * k;
       y += (ty - y) * k;
       rx += (tx - rx) * kr;
       ry += (ty - ry) * kr;
       const gap = Math.hypot(tx - rx, ty - ry);
-      const s = Math.min(0.22, gap / 420); // the further behind, the more it stretches towards the pointer
-      const a = Math.atan2(ty - ry, tx - rx);
       flower.current!.style.transform = `translate3d(${x}px,${y}px,0)`;
-      ring.current!.style.transform = `translate3d(${rx}px,${ry}px,0)`;
-      stretch.current!.style.transform = gap > 0.3 ? `rotate(${a}rad) scale(${1 + s},${1 - s})` : "none";
+      disc.current!.style.transform = `translate3d(${rx}px,${ry}px,0)`;
       // stop the loop once the cursor has caught up with the pointer (nothing runs while the mouse is still)
       raf = gap > 0.3 || Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(loop) : 0;
     };
@@ -178,8 +174,7 @@ export function Cursor() {
 
   return (
     <div ref={ref} className="cursor out" aria-hidden="true">
-      <div ref={ring} className="cur-at">
-        <div ref={stretch}><i className="cur-ring" /></div>
+      <div ref={disc} className="cur-at">
         <span ref={word} className="cur-word" />
       </div>
       <div ref={flower} className="cur-at"><div className="cursor-in">

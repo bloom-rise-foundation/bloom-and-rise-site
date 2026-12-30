@@ -79,25 +79,21 @@ html:has(.menu.open){overflow:hidden}
 .fbottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid color-mix(in srgb,var(--lemon) 20%,transparent)}
 @media(max-width:900px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* ---------- custom cursor (mouse only): a small flower on the pointer, a fine ring gliding behind it ---------- */
-.cursor{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;--cf-p:var(--pink);--cf-s:var(--rum);--cf-c:var(--rum);--cf-d:var(--lemon);--cf-ring:var(--rum);--cf-word:var(--lemon)}
-.cursor.on-dark{--cf-p:var(--lemon);--cf-c:var(--pink);--cf-d:var(--rum);--cf-ring:var(--lemon);--cf-word:var(--rum)}
+/* ---------- custom cursor (mouse only): a small flower on the pointer, which opens into a word over photos and events ---------- */
+.cursor{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;--cf-p:var(--pink);--cf-s:var(--rum);--cf-c:var(--rum);--cf-d:var(--lemon);--cf-disc:var(--rum);--cf-word:var(--lemon)}
+.cursor.on-dark{--cf-p:var(--lemon);--cf-c:var(--pink);--cf-d:var(--rum);--cf-disc:var(--lemon);--cf-word:var(--rum)}
 .cur-at{position:absolute;top:0;left:0;width:0;height:0;will-change:transform}
 .cf-petal{fill:var(--cf-p);stroke:var(--cf-s);transition:fill .25s} .cf-core{fill:var(--cf-c);transition:fill .25s} .cf-dot{fill:var(--cf-d)}
-.cursor-in{width:22px;height:22px;margin:-11px 0 0 -11px;transition:transform .45s var(--pop),opacity .2s}
+.cursor-in{width:24px;height:24px;margin:-12px 0 0 -12px;transition:transform .45s var(--pop),opacity .2s}
 .cursor-in svg{display:block;width:100%;height:100%}
-.cur-ring{position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--cf-ring);border-radius:50%;opacity:.55;transition:transform .5s var(--spring),opacity .25s,border-color .25s}
-.cur-word{position:absolute;display:grid;place-items:center;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--cf-ring);color:var(--cf-word);font:italic 600 1.15rem/1 var(--display);opacity:0;transform:scale(.4);transition:transform .45s var(--spring),opacity .2s}
-.cursor.hot .cursor-in{transform:scale(.5) rotate(72deg)}
-.cursor.hot .cur-ring{transform:scale(1.4);opacity:.95}
-.cursor.down .cursor-in{transform:scale(.4) rotate(72deg)}
-.cursor.down .cur-ring{transform:scale(.8);opacity:1}
+.cur-word{position:absolute;display:grid;place-items:center;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:var(--cf-disc);color:var(--cf-word);font:italic 600 1.15rem/1 var(--display);opacity:0;transform:scale(.4);transition:transform .45s var(--spring),opacity .2s}
+.cursor.hot .cursor-in{transform:scale(1.15) rotate(72deg)}
+.cursor.down .cursor-in{transform:scale(.82) rotate(72deg)}
 .cursor.says .cursor-in{opacity:0;transform:scale(.3)}
-.cursor.says .cur-ring{opacity:0;transform:scale(2)}
 .cursor.says .cur-word{opacity:1;transform:none}
 .cursor.says.down .cur-word{transform:scale(.88)}
-.cursor.out :is(.cursor-in,.cur-ring,.cur-word),.cursor.text :is(.cursor-in,.cur-ring,.cur-word){opacity:0}
-@media(prefers-reduced-motion:reduce){.cursor :is(.cursor-in,.cur-ring,.cur-word){transition:none}}
+.cursor.out :is(.cursor-in,.cur-word),.cursor.text :is(.cursor-in,.cur-word){opacity:0}
+@media(prefers-reduced-motion:reduce){.cursor :is(.cursor-in,.cur-word){transition:none}}
 html.cursor-on,html.cursor-on *{cursor:none!important}
 html.cursor-on :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]),textarea){cursor:text!important}
 
