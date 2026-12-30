@@ -12,7 +12,7 @@ export default function Programmes() {
   const { event } = site;
   return (
     <>
-      <PageHero tone="blue" title="Future Programs " script="& Events" lead={`We are excited to announce our first event is at ${event.place}.`} />
+      <PageHero tone="blue" title="Future Programs " script="& Events" lead="Our first event took place at Teshie Children’s Home on 23rd December." />
       <Section tone="dark">
         <h2 className="sr-only">Countdown to the event</h2>
         <Countdown date={event.date} dateLabel={event.dateLabel} initial={daysUntil(event.date)} />
