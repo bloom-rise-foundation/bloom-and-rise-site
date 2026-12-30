@@ -132,7 +132,7 @@ Client components, and what each one does:
 ## 9. Privacy and content rules
 - **Team members are minors.** Portraits carry `noimageindex`; robots.txt blocks image crawlers from `/team` photos and `/_next/image`; the team pages set `robots.noimageindex`.
 - **Image drag guard:** `.photo img` has `pointer-events:none` and `user-select:none`.
-- **Honest copy.** The org is registered, has safeguards in place and has collected funds, and its first programme is planned (23 Dec 2026, Teshie Children's Home). Make no impact, partnership or outcome claims, and give no donation details.
+- **Honest copy.** The org is registered, has safeguards in place and has collected funds, and its first programme is done (23 Dec 2026, Teshie Children's Home). Make no impact, partnership or outcome claims, and give no donation details.
 
 ## 10. Verification
 - **Dev server:** `npx next dev -p 3111`. Stop it by port only, never by killing all node processes.

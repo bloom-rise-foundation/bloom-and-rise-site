@@ -86,7 +86,7 @@ export const site = {
   ],
   status: [
     { k: "Registration", v: "Registration done." },
-    { k: "Programmes", v: "First program planned." },
+    { k: "Programmes", v: "Underway — First Programme Done" },
     { k: "Funding", v: "Donations and funds are being collected." },
     { k: "Partnerships", v: "None formalised." },
     { k: "Activities with children", v: "Safeguards in place." },
