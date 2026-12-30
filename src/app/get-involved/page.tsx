@@ -1,3 +1,4 @@
+import Address from "@/components/Address";
 import { PageHero, Section, Steps } from "@/components/Sections";
 import { Reveal } from "@/components/ui";
 import { site, emails, partnerHref } from "@/config/site";
@@ -12,7 +13,7 @@ export default function GetInvolved() {
         <Reveal>
           <h2 className="display">Partner <span className="script">with us</span></h2>
           <p className="lead">Schools, health professionals, community groups and child-welfare organisations: we’d value your guidance on content, safeguarding, venues and referrals.</p>
-          <div className="row"><a className="btn" href={partnerHref}>Email {emails.partnerships}</a></div>
+          <div className="row"><a className="btn" href={partnerHref}><span>Email <Address email={emails.partnerships} /></span></a></div>
         </Reveal>
       </Section>
     </>

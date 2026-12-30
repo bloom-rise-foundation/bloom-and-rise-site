@@ -561,3 +561,11 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 .stack-card{--nf:min(clamp(4.5rem,11vw,9rem),18vh);padding-top:calc(.8rem + var(--nf) + .6rem)}
 .stack-card .num{font-size:var(--nf)}
 .stack-card h3{font-size:min(clamp(2.4rem,7vw,5.4rem),13vh)}
+
+/* ---------- tap targets ---------- */
+/* 44px to press; the rows give up the padding so they stay about as tall as before */
+.mails a,.footer-shell a[href="/sitemap"]{display:inline-flex;align-items:center;min-height:44px}
+.mails li{padding:.4rem 0}
+.addr{font-weight:inherit;min-width:0}
+@media(max-width:389px){.btn .addr{letter-spacing:.01em}}
+@media(max-width:345px){.btn .addr{letter-spacing:-.01em;font-size:.92em}}
