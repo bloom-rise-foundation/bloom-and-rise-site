@@ -30,8 +30,12 @@ export default function Programmes() {
           {events.map((e, i) => (
             <li key={e.slug}>
               <Link className="past-card" href={`/programmes/${e.slug}`}>
-                <span className="past-thumb">
-                  {e.thumb ? <Image src={e.thumb} alt="" fill sizes="(min-width: 821px) 30vw, 90vw" /> : <Placeholder i={i} label="Photo" />}
+                <span className="past-thumb" data-live>
+                  <span className="past-print back-l" aria-hidden><Placeholder i={i + 1} /></span>
+                  <span className="past-print back-r" aria-hidden><Placeholder i={i + 3} /></span>
+                  <span className="past-print">
+                    <span className="past-shot">{e.thumb ? <Image src={e.thumb} alt="" fill sizes="(min-width: 821px) 30vw, 90vw" /> : <Placeholder i={i} label="Photo" />}</span>
+                  </span>
                 </span>
                 <span className="past-body">
                   <h3 className="display">{e.name}</h3>

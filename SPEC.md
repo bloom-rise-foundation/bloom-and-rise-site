@@ -70,7 +70,7 @@ Client components, and what each one does:
 - **Closing:** reads `config/closing.ts` by pathname.
 - **RevealRoot:** one IntersectionObserver for `[data-reveal]`. It also adds `.paused` to offscreen rooms; rootMargin is 300px.
 - **ScrollTop:** every navigation opens at the top unless the URL has a `#anchor`.
-- **Lazy `Extras`:** waits for the window to load and the browser to go idle, then starts PerfWatch, Delights (petal burst), and, for mouse users only, ScrollGovernor, Cursor and Pointer. While a `<dialog>` or full-screen video is open, Cursor joins the top layer as a popover so it stays visible.
+- **Lazy `Extras`:** waits for the window to load and the browser to go idle, then starts PerfWatch, Delights (petal burst), and, for mouse users only, ScrollGovernor, Cursor and Pointer. Cursor is a flower on the pointer plus a trailing ring that becomes a word disc (View/Play over `.gr-card`, Open over `.past-card`). While a `<dialog>` or full-screen video is open, Cursor joins the top layer as a popover so it stays visible.
 - **PerfWatch:** switches to lite mode at runtime when frames drop (SLOW_MS 40, LIMIT 0.35).
 - **HeroWatch:** adds `hero-off` once the home hero leaves view.
 - **Lit:** splits a paragraph into words and sets each word's `--t` for the line-sweep effect.
@@ -114,7 +114,7 @@ Client components, and what each one does:
   - They default to the red art (`flower-red.webp`, `rail-flower-red-v2.webp`). Coloured rooms, cards, hero, poster and footer switch them to the white art.
   - The class is `fl-rail`, not `rail` (`.rail` draws the steps line).
 - **Lamp room** (`Spotlight`): a scroll-scrubbed set on `--spot`. `.spot-cam` pulls back from the lamp; the wall is static and only the beam, bulb glow and floor pool move with the pendulum (the beam overshoots the stage, so no edge shows); vignette and grain sit over it. Base styles are the finished lit room with only the idle loops running; reduced motion is fully still.
-- **Gallery ring** (`Ring`, `.gr-*`): cards sit on a wheel that turns with page scroll (mouse) or swipe (touch); transform only, one rAF loop while moving. Reduced motion, no JS and windows under 480px tall get a plain grid.
+- **Gallery ring** (`Ring`, `.gr-*`; viewer in `GalleryViewer`, `.gv-*`): cream prints pegged with flowers to a cord under one giant bloom, turned by page scroll (mouse) or swipe (touch). The prints swing on a spring in the same rAF loop, which stops when settled; the entrance is pure CSS; opening lifts the print off the wheel with WAAPI. Transform and opacity only. Reduced motion, no JS and windows under 480px tall get a plain, still grid.
 - **Animation:**
   - Prefer CSS scroll timelines (`animation-timeline: view()`) and compositor-only properties.
   - **Springs** (`base.css`): `--spring` for things that travel, `--pop` for small ornaments only; opacity always uses `--ease`. Both fall back to the older curves where `linear()` is unsupported.

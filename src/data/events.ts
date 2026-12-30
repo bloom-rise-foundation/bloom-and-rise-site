@@ -1,8 +1,8 @@
 // Past programmes, shown on /programmes and /programmes/<slug>.
 // To add photos or videos: put the files in public/events/<slug>/, point `src` at them (and `poster` for a video),
-// and write `alt` text. When replacing a file, give it a new -vN name (images are cached for 30 days).
+// and write `alt` text (add `w` and `h`, the pixel size, so the viewer frames it exactly). When replacing a file, give it a new -vN name (images are cached for 30 days).
 // Every child shown needs guardian consent before the photo or video goes on the site.
-export type Media = { kind: "photo" | "video"; label: string; src?: string; poster?: string; alt?: string };
+export type Media = { kind: "photo" | "video"; label: string; src?: string; poster?: string; alt?: string; w?: number; h?: number };
 export type PastEvent = { slug: string; name: string; place: string; dateLabel: string; text: string; thumb?: string; media: Media[] };
 
 /** placeholder slots until the real files arrive; numbering follows position */
