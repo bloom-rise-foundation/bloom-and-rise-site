@@ -237,7 +237,7 @@ export default function Ring({ event, children }: { event: PastEvent; children?:
             <SplitWords text={first} />
             {rest.length > 0 && <span className="script"><SplitWords text={rest.join(" ")} delay={1 / 16} /></span>}
           </h1>
-          <p className="small">{event.place} · {event.dateLabel}</p>
+          <p className="small">{event.place} · <span className="nb">{event.dateLabel}</span></p>
           <p className="gr-text">{event.text}</p>
         </header>
         <ol className="gr-index" aria-label="Jump to a photo">

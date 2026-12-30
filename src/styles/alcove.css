@@ -746,3 +746,16 @@ html.js:not(.rv-fallback) .gr-index button{padding:.15rem 0}
 /* undo the browser's own popover box (Cursor.tsx puts the cursor in the top layer while a viewer is open) */
 .cursor[popover]{inset:0 auto auto 0;width:auto;height:auto;margin:0;padding:0;border:0;overflow:visible;background:none;color:inherit}
 .cursor[popover]::backdrop{display:none}
+
+/* ---------- event date and gallery help text on small phones ---------- */
+.nb{white-space:nowrap}
+@media(max-width:360px){.gr-hint{font-size:.8rem;white-space:nowrap}}
+/* phones with the browser toolbars showing: smaller prints so the counter and help text stay on screen */
+@media(prefers-reduced-motion:no-preference) and (max-width:820px) and (min-height:641px) and (max-height:780px){
+html.js:not(.rv-fallback) .gr{--cw:min(56vw,25svh)}
+html.js:not(.rv-fallback) .gr-head h1{font-size:clamp(2.1rem,10vw,2.5rem)}
+html.js:not(.rv-fallback) .gr-head .small{font-size:.8rem}
+}
+/* the gallery's dark corners, grain and glow melt into plain wine before its torn bottom edge, so no line shows between them */
+.gr-stage>.vig,.gr-stage>.grain{-webkit-mask-image:linear-gradient(var(--rum) 60%,transparent 97%);mask-image:linear-gradient(var(--rum) 60%,transparent 97%)}
+.gr-pool{-webkit-mask-image:linear-gradient(var(--rum) 45%,transparent 80%);mask-image:linear-gradient(var(--rum) 45%,transparent 80%)}

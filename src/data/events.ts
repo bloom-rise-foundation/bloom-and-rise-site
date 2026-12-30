@@ -16,7 +16,7 @@ export const events: PastEvent[] = [
   {
     slug: "teshie-childrens-home",
     name: "Teshie Children’s Home",
-    place: "Location to be added",
+    place: "1 Teshie Link Road, Accra",
     dateLabel: "23rd December 2026",
     text: "A short description of the day will go here.",
     media: slots(12, [4, 9]),

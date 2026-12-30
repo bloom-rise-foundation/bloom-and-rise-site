@@ -40,7 +40,7 @@ export default function Programmes() {
                 <span className="past-body">
                   <h3 className="display">{e.name}</h3>
                   <p>{e.text}</p>
-                  <p className="small">{e.place} · {e.dateLabel}</p>
+                  <p className="small">{e.place} · <span className="nb">{e.dateLabel}</span></p>
                   <span className="past-cue">See the gallery</span>
                 </span>
               </Link>
