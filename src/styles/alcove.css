@@ -628,7 +628,6 @@ html.hero-off .hero-art *{animation-play-state:paused!important}
 .gr-shot img{object-fit:cover;pointer-events:none}
 .gr-cap{display:flex;justify-content:space-between;align-items:center;gap:.4rem;height:17cqw;min-height:24px;padding-inline:.15rem;white-space:nowrap}
 .gr-cap b{font-family:var(--display);font-style:italic;font-weight:700;font-size:clamp(.85rem,9cqw,1.6rem)}
-.gr-cap span{overflow:hidden;text-overflow:ellipsis;font-size:clamp(.65rem,5.5cqw,.9rem);font-weight:600}
 .gr-peg{position:absolute;z-index:3;left:50%;top:0;width:max(26px,13cqw);translate:-50% -50%;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
 .gr-play{position:absolute;z-index:2;left:50%;top:50%;width:48px;height:48px;translate:-50% -50%;border-radius:50%;background:var(--lemon)}
 .gr-play::after{content:"";position:absolute;left:17px;top:17px;width:19px;height:14px;background:var(--rum);clip-path:polygon(0 0,100% 50%,0 100%)}

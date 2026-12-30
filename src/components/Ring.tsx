@@ -261,7 +261,7 @@ export default function Ring({ event, children }: { event: PastEvent; children?:
                         {art ? <Image src={art} alt={m.alt ?? ""} fill sizes="(min-width: 821px) 15vw, 62vw" draggable={false} /> : <Placeholder i={i} />}
                         {m.kind === "video" && <i className="gr-play" aria-hidden />}
                       </span>
-                      <span className="gr-cap" aria-hidden><b>{two(i)}</b><span>{m.label}</span></span>
+                      <span className="gr-cap" aria-hidden><b>{two(i)}</b></span>
                     </span>
                     <i className="fl gr-peg" aria-hidden />
                   </button>
