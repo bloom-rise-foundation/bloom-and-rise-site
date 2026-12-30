@@ -666,3 +666,8 @@ html.js:not(.rv-fallback) .gr-index button{padding:.15rem 0}
 .gr-media video{width:100%;height:100%;object-fit:contain}
 .gr-media img{object-fit:contain}
 .gr-nav{display:flex;justify-content:center;gap:.75rem}
+
+/* ---------- cursor above an open photo or video ---------- */
+/* undo the browser's own popover box (Cursor.tsx puts the cursor in the top layer while a viewer is open) */
+.cursor[popover]{inset:0 auto auto 0;width:auto;height:auto;margin:0;padding:0;border:0;overflow:visible;background:none;color:inherit}
+.cursor[popover]::backdrop{display:none}

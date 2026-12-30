@@ -5,7 +5,7 @@ const HOT = "a,button,[role=button],summary,label,select,.btn,.burger";
 const TEXT = "input:not([type=checkbox]):not([type=radio]):not([type=submit]),textarea";
 
 // Parts of the page that are always dark (or always over pictures), whatever their CSS says: the cursor uses its light style there.
-const FORCE_DARK = ".spot,.footer,.menu,.hero.settled,img[alt]:not([alt=\"\"])"; // the last one: real photos (the team), which can be any colour
+const FORCE_DARK = ".spot,.footer,.menu,.hero.settled,video,.gr-card img,.gr-media img,img[alt]:not([alt=\"\"])"; // the last ones: real photos and videos, which can be any colour
 
 /** Is this colour dark enough that a light cursor reads better on it? Handles rgb(), rgba() and color(srgb ...) (what color-mix() computes to). */
 function toLuminance(c: string): { lum: number; alpha: number } | null {
@@ -18,7 +18,8 @@ function toLuminance(c: string): { lum: number; alpha: number } | null {
 }
 
 // One answer per element, remembered: reading getComputedStyle forces a style calculation, so it is done once per element, never per move.
-const memo = new WeakMap<Element, boolean>();
+// Forgotten after a click or when a viewer opens or closes, since either can change what is on screen.
+let memo = new WeakMap<Element, boolean>();
 
 /** Is the surface under this element dark? Walks up to the first element with a solid background and judges its real colour. */
 function onDark(el: Element | null): boolean {
@@ -45,6 +46,8 @@ function onDark(el: Element | null): boolean {
   return false;
 }
 
+const LAG = 18; // ms: how softly the flower trails the pointer, the same at any refresh rate
+
 export function Cursor() {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -52,18 +55,21 @@ export function Cursor() {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
     const node = ref.current!;
     const root = document.documentElement;
-    let x = 0, y = 0, tx = 0, ty = 0, raf = 0, started = false, scrollTimer = 0;
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0, then = 0, started = false, scrollTimer = 0, settleTimer = 0;
     let last: Element | null = null;
     const born = performance.now();
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const loop = () => {
-      x += (tx - x) * 0.4;
-      y += (ty - y) * 0.4;
+    const loop = (now: number) => {
+      const k = still.matches ? 1 : 1 - Math.exp(-Math.min(50, now - then) / LAG);
+      then = now;
+      x += (tx - x) * k;
+      y += (ty - y) * k;
       node.style.transform = `translate3d(${x}px,${y}px,0)`;
       // stop the loop once the cursor has caught up with the pointer (nothing runs while the mouse is still)
       raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(loop) : 0;
     };
-    const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    const wake = () => { if (!raf) { then = performance.now() - 16; raf = requestAnimationFrame(loop); } };
 
     // the hero's red has flooded in after its opening; before that its background is still the beige it started as
     const settle = () => root.querySelector(".hero")?.classList.toggle("settled", performance.now() - born > 2900);
@@ -80,7 +86,9 @@ export function Cursor() {
     const move = (e: PointerEvent) => {
       if (e.pointerType === "touch") { node.classList.add("out"); return; } // a finger is not a mouse (hybrid screens)
       tx = e.clientX; ty = e.clientY;
-      if (!started) { x = tx; y = ty; started = true; root.classList.add("cursor-on"); }
+      // first move, or back after leaving the window: appear at the pointer instead of flying over from the old spot
+      if (!started || node.classList.contains("out")) { x = tx; y = ty; }
+      if (!started) { started = true; root.classList.add("cursor-on"); }
       wake();
       node.classList.remove("out");
       style(e.target as Element | null);
@@ -93,11 +101,28 @@ export function Cursor() {
       last = null;
       style(document.elementFromPoint(tx, ty));
     };
-    const scrolled = () => { if (!scrollTimer) scrollTimer = window.setTimeout(recheck, 80); };
+    // things can still glide for a moment after a scroll or a click (the gallery wheel, a card opening): look once more when they rest
+    const recheckSoon = () => { clearTimeout(settleTimer); settleTimer = window.setTimeout(recheck, 450); };
+    const scrolled = () => { if (!scrollTimer) scrollTimer = window.setTimeout(recheck, 80); recheckSoon(); };
+    const forget = () => { memo = new WeakMap(); recheckSoon(); };
+
+    // An open <dialog> or a full-screen video sits in the browser's top layer, above every z-index. The cursor joins it there as a
+    // popover (the last one in is on top) and steps back out when it closes.
+    const lift = () => {
+      node.removeAttribute("popover");
+      if (typeof node.showPopover === "function" && (document.fullscreenElement || document.querySelector("dialog[open]"))) {
+        node.setAttribute("popover", "manual");
+        node.showPopover();
+      }
+      forget();
+      recheck();
+    };
+    const dialogs = new MutationObserver((m) => { if (m.some((c) => c.target instanceof HTMLDialogElement)) lift(); });
+    dialogs.observe(document.body, { subtree: true, attributeFilter: ["open"] });
 
     const leave = () => node.classList.add("out");
     const down = () => node.classList.add("down");
-    const up = () => node.classList.remove("down");
+    const up = () => { node.classList.remove("down"); forget(); };
     const out = (e: MouseEvent) => { if (!e.relatedTarget) leave(); };
 
     window.addEventListener("pointermove", move, { passive: true });
@@ -106,11 +131,15 @@ export function Cursor() {
     window.addEventListener("pointercancel", up);
     window.addEventListener("scroll", scrolled, { passive: true });
     window.addEventListener("blur", leave);
+    document.addEventListener("fullscreenchange", lift);
     document.addEventListener("mouseout", out);
     root.addEventListener("pointerleave", leave);
     return () => {
       cancelAnimationFrame(raf);
       clearTimeout(scrollTimer);
+      clearTimeout(settleTimer);
+      dialogs.disconnect();
+      document.removeEventListener("fullscreenchange", lift);
       root.classList.remove("cursor-on");
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerdown", down);

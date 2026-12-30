@@ -70,7 +70,7 @@ Client components, and what each one does:
 - **Closing:** reads `config/closing.ts` by pathname.
 - **RevealRoot:** one IntersectionObserver for `[data-reveal]`. It also adds `.paused` to offscreen rooms; rootMargin is 300px.
 - **ScrollTop:** every navigation opens at the top unless the URL has a `#anchor`.
-- **Lazy `Extras`:** waits for the window to load and the browser to go idle, then starts PerfWatch, Delights (petal burst), and, for mouse users only, ScrollGovernor, Cursor and Pointer.
+- **Lazy `Extras`:** waits for the window to load and the browser to go idle, then starts PerfWatch, Delights (petal burst), and, for mouse users only, ScrollGovernor, Cursor and Pointer. While a `<dialog>` or full-screen video is open, Cursor joins the top layer as a popover so it stays visible.
 - **PerfWatch:** switches to lite mode at runtime when frames drop (SLOW_MS 40, LIMIT 0.35).
 - **HeroWatch:** adds `hero-off` once the home hero leaves view.
 - **Lit:** splits a paragraph into words and sets each word's `--t` for the line-sweep effect.
