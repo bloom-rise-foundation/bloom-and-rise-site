@@ -14,12 +14,13 @@ export const revalidate = 3600;
 
 export default function Programmes() {
   const { event } = site;
+  const days = daysUntil(event.date);
   return (
     <>
       <PageHero tone="blue" title="Future Programs " script="& Events" lead="Our first event took place at Teshie Children’s Home on 23rd December." />
       <Section tone="dark" close>
         <h2 className="sr-only">Countdown to the event</h2>
-        <Countdown date={event.date} dateLabel={event.dateLabel} initial={daysUntil(event.date)} />
+        <Countdown date={event.date} dateLabel={event.dateLabel} initial={days} />
       </Section>
       <Section>
         <Reveal>
@@ -43,12 +44,13 @@ export default function Programmes() {
           ))}
         </ul>
       </Section>
-      <Section tone="blue" close>
+      {/* only while an event is coming up */}
+      {days >= 0 && <Section tone="blue" close>
         <Reveal>
           <h2 className="display">Can’t wait to <span className="script">see you there,</span></h2>
           <p className="lead">Join us as we bring hope and joy to {event.place}.</p>
         </Reveal>
-      </Section>
+      </Section>}
     </>
   );
 }

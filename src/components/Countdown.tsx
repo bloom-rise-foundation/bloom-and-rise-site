@@ -5,7 +5,7 @@ import { daysUntil, msToMidnight } from "@/lib/days";
 /**
  * Hanging flip cards that count the days to an event.
  * The server renders today's number (the page revalidates hourly); the browser recomputes on load
- * and again at each midnight, so a cached page never shows a stale count. After the day it renders nothing.
+ * and again at each midnight, so a cached page never shows a stale count. After the day, until a new date is set, the cards show "? ?".
  * When the cards first scroll in they show yesterday's number, then the page turns to today's (split flap).
  */
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -50,13 +50,12 @@ export default function Countdown({ date, dateLabel, initial }: { date: string; 
     return () => { seen.disconnect(); clearTimeout(turn); clearTimeout(end); };
   }, []);
 
-  if (days < 0) return null;
-
+  const none = !(days >= 0); // the date has passed, or none is set
   const today = days === 0;
-  const digits = pad(days).split("");
+  const digits = none ? ["?", "?"] : pad(days).split("");
   // a count that changes length (100 -> 99) does not flip
-  const before = pad(days + 1).length === digits.length ? pad(days + 1).split("") : digits;
-  const label = today ? "Today is the day of the event" : `${days} ${days === 1 ? "day" : "days"} until the event, ${dateLabel}`;
+  const before = !none && pad(days + 1).length === digits.length ? pad(days + 1).split("") : digits;
+  const label = none ? "The date of the next event is to be announced" : today ? "Today is the day of the event" : `${days} ${days === 1 ? "day" : "days"} until the event, ${dateLabel}`;
 
   return (
     <div ref={box} data-live className="countdown" role="timer" aria-live="off" aria-label={label}>
@@ -82,8 +81,8 @@ export default function Countdown({ date, dateLabel, initial }: { date: string; 
       )}
       <p className="cd-caption" aria-hidden>
         <span className="cd-days">{today ? "Today is" : days === 1 ? "Day until" : "Days until"}</span>
-        <span className="cd-event">the Event</span>
-        <span className="cd-date">· {dateLabel} ·</span>
+        <span className="cd-event">{none ? "the next Event" : "the Event"}</span>
+        <span className="cd-date">· {none ? "Date to be announced" : dateLabel} ·</span>
       </p>
     </div>
   );

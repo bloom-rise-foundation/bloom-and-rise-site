@@ -75,7 +75,7 @@ Client components, and what each one does:
 - **HeroWatch:** adds `hero-off` once the home hero leaves view.
 - **Lit:** splits a paragraph into words and sets each word's `--t` for the line-sweep effect.
 - **SpotFit:** places the lamp-room words.
-- **Countdown:** recomputes the day count on load and again at Ghana midnight.
+- **Countdown:** recomputes the day count on load and again at Ghana midnight. With no upcoming event (date passed) it shows "? ?" and the "see you there" section on `/programmes` hides.
 - **Others:** CopyEmail, Credential.
 
 ## 6. Content sources (edit copy here, not in pages)

@@ -49,7 +49,8 @@ export const site = {
     { title: "Get involved", links: [{ label: "Rise with us", href: "/get-involved" }, { label: "Partner with us", href: partnerHref }, { label: "Drop us a line", href: "/contact" }] },
     { title: "Trust", links: [{ label: "Status & safeguards", href: "/transparency" }, { label: "Verify a credential", href: "/verify" }] },
   ],
-  // The first event, shown with a daily countdown on /programmes. The countdown hides itself after the date.
+  // The next event, shown with a daily countdown on /programmes. Once the date has passed the countdown shows "? ?" and the
+  // "see you there" section hides; set a new place, date and dateLabel here to bring both back.
   event: { place: "Teshie Children’s Home", date: "2026-12-23", dateLabel: "23rd December" },
   phrases: ["health awareness", "open conversations", "STEM education", "support for orphans and vulnerable children"],
   focus: [
