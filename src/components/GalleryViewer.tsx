@@ -153,7 +153,7 @@ export default function GalleryViewer({ media, at, setAt, wheel }: { media: Medi
             </figure>
             <button type="button" className="gv-btn gv-prev" onClick={() => step(-1)} aria-label="Previous" data-fade>‹</button>
             <button type="button" className="gv-btn gv-next" onClick={() => step(1)} aria-label="Next" data-fade>›</button>
-            <p className="gv-cap" aria-live="polite" data-fade><b>{String(at + 1).padStart(2, "0")}</b> {item.label} <small>of {n}</small></p>
+            <p className="gv-cap" aria-live="polite" data-fade><b>{String(at + 1).padStart(2, "0")}</b> {item.label} <small>of {n}</small>{item.alt && <span className="sr-only">. {item.alt}</span>}</p>
           </div>
         </>
       )}

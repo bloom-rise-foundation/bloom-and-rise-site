@@ -42,7 +42,7 @@ public/             top-level decorative images, kente-strip.svg, icons/, team/ 
 | `/` | `app/page.tsx` | Hero, LitLines, Spotlight (lamp), FocusPin, Stack, Steps, Band (ribbons) |
 | `/about` (nav: Blueprint) | `app/about/page.tsx` | PageHero, TileGrid `arch` (Our purpose), Steps (How we'll begin) |
 | `/programmes` | `app/programmes/page.tsx` | PageHero, Countdown to `site.event`, past-programme cards from `data/events.ts`; `revalidate = 3600` |
-| `/programmes/[slug]` | `app/programmes/[slug]/page.tsx` | Ring (gallery wheel); static from `events`, noindex while placeholders only; not in the sitemap (dynamic routes are skipped) |
+| `/programmes/[slug]` | `app/programmes/[slug]/page.tsx` | Ring (gallery wheel; title column beside the garland on short or very wide windows); static from `events`, noindex while placeholders only; not in the sitemap (dynamic routes are skipped) |
 | `/team` (Executive) | `app/team/page.tsx` | PageHero, TeamRows |
 | `/team/heads` | `app/team/heads/page.tsx` | PageHero, department bands (wine/pink with BandFlower), per-department TeamGrid rooms cycling tones `pink, "", blue, ""` |
 | `/get-involved` | `app/get-involved/page.tsx` | PageHero, Steps; Partner section `tone="pink" close` |
@@ -114,7 +114,7 @@ Client components, and what each one does:
   - They default to the red art (`flower-red.webp`, `rail-flower-red-v2.webp`). Coloured rooms, cards, hero, poster and footer switch them to the white art.
   - The class is `fl-rail`, not `rail` (`.rail` draws the steps line).
 - **Lamp room** (`Spotlight`): a scroll-scrubbed set on `--spot`. `.spot-cam` pulls back from the lamp; the wall is static and only the beam, bulb glow and floor pool move with the pendulum (the beam overshoots the stage, so no edge shows); vignette and grain sit over it. Base styles are the finished lit room with only the idle loops running; reduced motion is fully still.
-- **Gallery ring** (`Ring`, `.gr-*`; viewer in `GalleryViewer`, `.gv-*`): cream prints pegged with flowers to a cord under one giant bloom, turned by page scroll (mouse) or swipe (touch). The prints swing on a spring in the same rAF loop, which stops when settled; the entrance is pure CSS; opening lifts the print off the wheel with WAAPI. Transform and opacity only. Reduced motion, no JS and windows under 480px tall get a plain, still grid.
+- **Gallery ring** (`Ring`, `.gr-*`; viewer in `GalleryViewer`, `.gv-*`): cream prints pegged with flowers to a cord under one giant bloom, turned by page scroll (mouse) or swipe (touch). The prints swing on a spring in the same rAF loop, which stops when settled; the entrance is pure CSS; opening lifts the print off the wheel with WAAPI. Transform and opacity only. Reduced motion, no JS and windows under 480px tall get a plain, still grid; wide mouse windows (821px up) keep the wheel down to 360px tall. Sizing: short or very wide windows (from 821px wide: up to 700px tall at 8:5 or wider, or any height at 23:10 or wider; touch 480–700px at 8:5) put the title, description and a one-row number index (hidden under 1100px) in a left column, with the garland masked into the space to its right. The JS and CSS gates must stay identical. Off-screen cards are transparent rather than hidden, so screen readers reach every photo, and the description is read once.
 - **Animation:**
   - Prefer CSS scroll timelines (`animation-timeline: view()`) and compositor-only properties.
   - **Springs** (`base.css`): `--spring` for things that travel, `--pop` for small ornaments only; opacity always uses `--ease`. Both fall back to the older curves where `linear()` is unsupported.
@@ -135,6 +135,7 @@ Client components, and what each one does:
 
 ## 9. Privacy and content rules
 - **Team members are minors.** Portraits carry `noimageindex`; robots.txt blocks image crawlers from `/team` photos and `/_next/image`; the team pages set `robots.noimageindex`.
+- **Screen readers and reading mode:** a skip link jumps to `main#main`; the open full-screen menu makes the rest of the page `inert`; text split for animation has one `.sr-only` copy ending in a space so words never run together; content lists carry `role="list"` (Safari); gallery cards are named with their photo description, and far cards are see-through rather than hidden.
 - **Image drag guard:** `.photo img` has `pointer-events:none` and `user-select:none`. Event photos do the same (`.gr-shot`, `.gv-print`, `.past-shot`), the gallery wheel and opened photo also cancel the right-click menu, and videos use `controlsList="nodownload"`. Opened videos play by themselves (muted), except under reduced motion. This deters saving; it cannot stop screenshots or direct file links.
 - **Honest copy.** The org is registered, has safeguards in place and has collected funds, and its first programme is done (23 Dec 2026, Teshie Children's Home). Make no impact, partnership or outcome claims, and give no donation details.
 

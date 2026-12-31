@@ -48,7 +48,7 @@ export function PageHero({ title, script, lead, tone = "" }: { title: string; sc
 /** Where we stand, as the stages of a stem. Honest: registered, safeguards in place, first programme done, so we are open. */
 export function Stages() {
   return (
-    <ol className="stages" aria-label="Stages of growth">
+    <ol className="stages" role="list" aria-label="Stages of growth">
       <li className="stage"><b>Seed</b><span>Forming the team and asking for guidance.</span></li>
       <li className="stage"><b>Bud</b><span>Planning our first programme, with safeguards in place.</span></li>
       <li className="stage here" aria-current="step" data-live><b>Open</b><span>We are here: our first programme is done.</span></li>
@@ -66,7 +66,7 @@ export function Hero() {
       </div>
       <div className="wrap hero-inner">
         <h1 className="display">
-          <span className="ln"><span className="mask"><span className="w">Equipping girls, women, and children with</span></span></span>
+          <span className="ln"><span className="mask"><span className="w">Equipping girls, women, and children with</span></span></span>{" "}
           <span className="ln"><span className="mask"><span className="w">vital health, safety & knowledge.</span></span></span>
         </h1>
         <p className="lead fade-up" style={vars({ "--d": ".2s" })}>Cultivating healthier, safer and brighter futures, together.</p>
@@ -182,12 +182,12 @@ export function Steps({ items }: { items: { title: string; script: string; text:
         <i className="rail-fill"><b className="rail-tail" /></i>
         <span className="rail-ride"><i className="fl fl-rail rail-flower" aria-hidden /></span>
       </div>
-      <ol className="rows">
+      <ol className="rows" role="list">
         {items.map((s, i) => (
           <li key={s.title + i} className="row-item">
             <span className="rn" aria-hidden data-n={String(i + 1).padStart(2, "0")}>{String(i + 1).padStart(2, "0")}</span>
             <div className="rt">
-              <h3 className="display">{s.title} <span className="script">{s.script}</span></h3>
+              <h3 className="display">{s.title} <span className="sr-only"> </span><span className="script">{s.script}</span></h3>
               {s.text && <p>{s.text}</p>}
             </div>
           </li>
@@ -306,7 +306,7 @@ function MemberPhoto({ m, i, sizes, first = false }: { m: Member; i: number; siz
 }
 
 /** Shows the opening of a long bio and tucks the rest behind a smooth "Read more". */
-function Bio({ text }: { text: string }) {
+function Bio({ text, name }: { text: string; name: string }) {
   if (!text) return null;
   const at = text.slice(150).search(/[.!?]\s/);
   if (at === -1 || text.length - (150 + at) < 120) return <p className="bio">{text}</p>;
@@ -315,7 +315,7 @@ function Bio({ text }: { text: string }) {
     <>
       <p className="bio">{text.slice(0, cut)}</p>
       <details className="bio-more">
-        <summary>Read more</summary>
+        <summary>Read more<span className="sr-only"> about {name}</span></summary>
         <p className="bio">{text.slice(cut).trimStart()}</p>
       </details>
     </>
@@ -332,7 +332,7 @@ export function TeamGrid({ members = team }: { members?: Member[] }) {
             <MemberPhoto m={m} i={i} sizes="(max-width:700px) 80vw, 320px" />
             <h3 className="display">{m.name}</h3>
             <p className="role script">{m.role}</p>
-            <Bio text={m.bio} />
+            <Bio text={m.bio} name={m.name} />
           </div>
         </Reveal>
       ))}
@@ -350,7 +350,7 @@ export function TeamRows({ members = team }: { members?: Member[] }) {
           <div className="member-text">
             <h3 className="display">{m.name}</h3>
             <p className="role script">{m.role}</p>
-            <Bio text={m.bio} />
+            <Bio text={m.bio} name={m.name} />
           </div>
         </div>
       ))}

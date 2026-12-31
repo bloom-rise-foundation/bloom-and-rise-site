@@ -26,7 +26,7 @@ export default function Programmes() {
         <Reveal>
           <h2 className="display">Past <span className="script">programmes</span></h2>
         </Reveal>
-        <ul className="past">
+        <ul className="past" role="list">
           {events.map((e, i) => (
             <li key={e.slug}>
               <Link className="past-card" href={`/programmes/${e.slug}`}>

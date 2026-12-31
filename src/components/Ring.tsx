@@ -10,7 +10,7 @@ import type { PastEvent } from "@/data/events";
 // cards kept on each side of the front one (mouse layout / touch layout)
 const K_WIDE = 6, K_TOUCH = 3;
 // these two must match the gates on the ring rules in alcove.css
-const RING = "(prefers-reduced-motion: no-preference) and (min-height: 480px)";
+const RING = "(prefers-reduced-motion: no-preference) and (min-height: 480px), (prefers-reduced-motion: no-preference) and (min-height: 360px) and (min-width: 821px) and (hover: hover) and (pointer: fine)";
 const WIDE = "(min-width: 821px) and (hover: hover) and (pointer: fine)";
 const mod = (a: number, n: number) => ((a % n) + n) % n;
 const two = (i: number) => String(i + 1).padStart(2, "0");
@@ -49,13 +49,18 @@ export default function Ring({ event, children }: { event: PastEvent; children?:
       items.forEach((li, i) => {
         const d = mod(i - pos + total / 2, total) - total / 2, a = Math.abs(d);
         const on = a <= k;
-        const vis = on ? "visible" : "hidden";
+        const gone = on ? "" : "0";
         const will = moving && a <= 2.5 ? "transform" : "";
         const card = cards[i];
-        if (li.style.visibility !== vis) li.style.visibility = vis;
+        // far cards are see-through, not hidden, so screen readers still reach every photo
+        if (li.style.visibility !== "visible") li.style.visibility = "visible";
+        if (li.style.opacity !== gone) {
+          li.style.opacity = gone;
+          li.style.pointerEvents = on ? "" : "none";
+        }
         if (li.style.willChange !== will) li.style.willChange = card.style.willChange = will;
-        if (!on) return;
         li.style.transform = `rotate(${(-d * step).toFixed(3)}deg)`;
+        if (!on) return;
         card.style.transform = `rotate(${(sway * (0.8 + 0.1 * (i % 5))).toFixed(3)}deg) scale(${(1 + (peak - 1) * Math.max(0, 1 - a)).toFixed(4)})`;
         card.style.opacity = (1 - 0.38 * Math.min(1, a / 3)).toFixed(3);
       });
@@ -142,7 +147,7 @@ export default function Ring({ event, children }: { event: PastEvent; children?:
       ring = ringQ.matches && !root.classList.contains("rv-fallback");
       wide = wideQ.matches;
       if (!ring) {
-        for (const el of [...items, ...cards]) el.style.transform = el.style.visibility = el.style.willChange = el.style.opacity = "";
+        for (const el of [...items, ...cards]) el.style.transform = el.style.visibility = el.style.willChange = el.style.opacity = el.style.pointerEvents = "";
         bloom.style.transform = "";
         index[front]?.removeAttribute("aria-current");
         front = -1;
@@ -232,7 +237,7 @@ export default function Ring({ event, children }: { event: PastEvent; children?:
         <i className="vig" aria-hidden />
         <i className="grain" aria-hidden />
         <header className="gr-head">
-          <Link className="gr-back" href="/programmes">← Back to programmes</Link>
+          <Link className="gr-back" href="/programmes"><i aria-hidden>←</i><span>Back to programmes</span></Link>
           <h1 className="display">
             <SplitWords text={first} />
             {rest.length > 0 && <span className="script"><SplitWords text={rest.join(" ")} delay={1 / 16} /></span>}
@@ -240,22 +245,23 @@ export default function Ring({ event, children }: { event: PastEvent; children?:
           <p className="small">{event.place} · <span className="nb">{event.dateLabel}</span></p>
           <p className="gr-text">{event.text}</p>
         </header>
-        <ol className="gr-index" aria-label="Jump to a photo">
+        <ol className="gr-index" role="list" aria-label="Jump to a photo">
           {media.map((m, i) => (
-            <li key={m.label} style={vars({ "--i": i })}><button type="button" data-i={i}><b>{two(i)}</b> <span>{m.label}</span></button></li>
+            <li key={m.label} style={vars({ "--i": i })}><button type="button" data-i={i}><b aria-hidden>{two(i)}</b> <span>{m.label}</span></button></li>
           ))}
         </ol>
+        <h2 className="sr-only">Photos and videos</h2>
         <div className="gr-rim">
           <div className="gr-bloom" aria-hidden><i className="fl" /></div>
           <i className="gr-cord" aria-hidden />
           <i className="gr-pool" aria-hidden />
-          <ul className="gr-wheel" aria-label="Photos and videos" onContextMenu={(e) => e.preventDefault()}>
+          <ul className="gr-wheel" role="list" aria-label="Photos and videos" onContextMenu={(e) => e.preventDefault()}>
             {Array.from({ length: total }, (_, j) => {
               const i = j % n, m = media[i], copy = j >= n;
               const art = m.card ?? (m.kind === "video" ? m.poster : m.src);
               return (
                 <li key={j} className={`${copy ? "gr-copy" : ""}${j > K_WIDE ? " gr-far" : ""}${j ? "" : " is-front"}`} style={vars({ "--i": j })} aria-hidden={copy || undefined}>
-                  <button type="button" className="gr-card" data-i={i} tabIndex={copy ? -1 : undefined} aria-label={`Open ${m.label}`} onClick={() => setOpen(i)}>
+                  <button type="button" className="gr-card" data-i={i} tabIndex={copy ? -1 : undefined} aria-label={`Open ${m.label.toLowerCase()}${m.alt ? `: ${m.alt}` : ""}`} onClick={() => setOpen(i)}>
                     <span className="gr-print">
                       <span className="gr-shot">
                         {art ? <Image src={art} alt={m.alt ?? ""} fill unoptimized loading={j ? "lazy" : "eager"} fetchPriority={j ? undefined : "high"} draggable={false} /> : <Placeholder i={i} />}
@@ -273,13 +279,13 @@ export default function Ring({ event, children }: { event: PastEvent; children?:
         <p className="gr-now" aria-hidden>
           <span className="gr-roll"><b>01</b><b /></span> / {String(n).padStart(2, "0")} <span className="gr-now-label">{media[0].label}</span>
         </p>
-        <p className="gr-hint small">
+        <p className="gr-hint small" aria-hidden>
           <span className="gr-hint-grid">Tap a photo to open it</span>
           <span className="gr-hint-wide"><i className="gr-mouse" aria-hidden />Scroll to spin · click a photo to open it</span>
           <span className="gr-hint-touch"><i className="gr-swipe" aria-hidden />Swipe to spin · tap a photo to open it</span>
         </p>
       </div>
-      <p className="gr-note">{event.text}</p>
+      <p className="gr-note" aria-hidden>{event.text}</p>
       <GalleryViewer media={media} at={open} setAt={setOpen} wheel={api} />
     </section>
   );

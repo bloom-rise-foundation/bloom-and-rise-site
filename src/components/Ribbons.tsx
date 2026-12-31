@@ -34,13 +34,13 @@ function ribbonItems(items: string[], sep: "mars" | "venus") {
 /** Two tilted ribbons of words sliding in opposite directions (they never pause), in a dark room. */
 export function Band({ items, items2 }: { items: string[]; items2: string[] }) {
   return (
-    <section className="band" aria-label={[...items, ...items2].join(", ")}>
+    <section className="band">
       <div className="ribbons">
         <div className="ribbon rb1">
-          <ul className="rb-track">{ribbonItems(items, "mars")}</ul>
+          <ul className="rb-track" role="list">{ribbonItems(items, "mars")}</ul>
         </div>
-        <div className="ribbon rb2" aria-hidden>
-          <ul className="rb-track">{ribbonItems(items2, "venus")}</ul>
+        <div className="ribbon rb2">
+          <ul className="rb-track" role="list">{ribbonItems(items2, "venus")}</ul>
         </div>
       </div>
     </section>

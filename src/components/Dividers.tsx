@@ -50,7 +50,7 @@ export function WaveMarquee({ items, tone }: { items: string[]; tone: Tone }) {
       </li>
     ));
   return (
-    <div className={`wm ${tone}`} role="presentation" aria-label={items.join(", ")}>
+    <div className={`wm ${tone}`} aria-hidden>
       <div className="wm-text" aria-hidden>
         <ul className="wm-track">{half(0)}{half(1)}</ul>
       </div>

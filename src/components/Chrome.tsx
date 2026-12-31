@@ -5,10 +5,10 @@ import { EdgeDivider } from "./Dividers";
 
 export function SocialLinks() {
   return (
-    <ul className="socials">
+    <ul className="socials" role="list">
       {site.socials.filter((s) => s.href).map((s) => (
         <li key={s.label}>
-          <a href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">{s.label}</a>
+          <a href={s.href} target={s.href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">{s.label}{s.href.startsWith("http") && <span className="sr-only"> (opens in a new tab)</span>}</a>
         </li>
       ))}
     </ul>

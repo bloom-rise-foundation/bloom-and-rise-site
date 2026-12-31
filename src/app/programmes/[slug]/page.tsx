@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: Props) {
   const event = getEvent((await params).slug);
   if (!event) return {};
   // a gallery with nothing real in it yet stays out of search results
-  return { title: event.name, ...(isPlaceholder(event) && { robots: { index: false } }) };
+  return { title: event.name, description: event.text, ...(isPlaceholder(event) && { robots: { index: false } }) };
 }
 
 export default async function Gallery({ params }: Props) {

@@ -13,6 +13,7 @@ export default function SitemapPage() {
     <>
       <PageHero tone="pink" title="Find your" script="way around" lead="Every page on the site, in one place. Search engines read the same list at /sitemap.xml." />
       <Section>
+        <h2 className="sr-only">All pages</h2>
         <div className="focus">
           {routes.map((r, i) => (
             <Tile key={r} href={r} title={labelFor(r)} text={r} tone={tones[i % tones.length]} i={i} />

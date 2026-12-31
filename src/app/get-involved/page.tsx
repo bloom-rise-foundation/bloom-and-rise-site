@@ -13,7 +13,7 @@ export default function GetInvolved() {
         <Reveal>
           <h2 className="display">Partner <span className="script">with us</span></h2>
           <p className="lead">Schools, health professionals, community groups and child-welfare organisations: we’d value your guidance on content, safeguarding, venues and referrals.</p>
-          <div className="row"><a className="btn" href={partnerHref}><span>Email <Address email={emails.partnerships} /></span></a></div>
+          <div className="row"><a className="btn" href={partnerHref} aria-label={`Email ${emails.partnerships}`}><span>Email <Address email={emails.partnerships} /></span></a></div>
         </Reveal>
       </Section>
     </>

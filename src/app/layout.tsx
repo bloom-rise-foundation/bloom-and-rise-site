@@ -58,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>
       <body>
+        <a className="skip" href="#main">Skip to main content</a>
         <FlowerDefs />
         <Petals />
         <div className="stem" aria-hidden>
@@ -65,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <svg className="stem-head" viewBox="-50 -50 100 100"><use href="#flower-sym" x="-50" y="-50" width="100" height="100" /></svg>
         </div>
         <Header />
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Closing />
         <Footer year={new Date().getFullYear()} />
         <ScrollTop />
