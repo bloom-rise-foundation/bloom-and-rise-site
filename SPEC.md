@@ -93,7 +93,7 @@ Client components, and what each one does:
   - **Executives:** in display order.
   - **Heads:** grouped by department in this fixed order: Secretary, Fundraising, Partnerships, Treasurer, Education, STEM, Outreach, Research & Impact, Logistics, Volunteers.
   - **Photos:** paths point to `public/team/`.
-- `data/events.ts`: past programmes (name, place, date, text, thumbnail, photos and videos); files go in `public/events/<slug>/`.
+- `data/events.ts`: past programmes (name, place, date, text, thumbnail, photos and videos); files go in `public/events/<slug>/`: `<name>.webp` (viewer or video poster), `<name>-sm.webp` (560x700 card), `<name>.mp4` (no audio). They are resized beforehand and shown with `unoptimized`, so the CDN serves them directly; `next.config.mjs` caches them for 30 days and keeps them out of image search. Strip location data first.
 - **The user hand-edits `site.ts` and `team.ts`.** Re-read the relevant lines before editing, and stage only the files you changed.
 
 ## 7. Styling system
@@ -135,7 +135,7 @@ Client components, and what each one does:
 
 ## 9. Privacy and content rules
 - **Team members are minors.** Portraits carry `noimageindex`; robots.txt blocks image crawlers from `/team` photos and `/_next/image`; the team pages set `robots.noimageindex`.
-- **Image drag guard:** `.photo img` has `pointer-events:none` and `user-select:none`.
+- **Image drag guard:** `.photo img` has `pointer-events:none` and `user-select:none`. Event photos do the same (`.gr-shot`, `.gv-print`, `.past-shot`), the gallery wheel and opened photo also cancel the right-click menu, and videos use `controlsList="nodownload"`. Opened videos play by themselves (muted), except under reduced motion. This deters saving; it cannot stop screenshots or direct file links.
 - **Honest copy.** The org is registered, has safeguards in place and has collected funds, and its first programme is done (23 Dec 2026, Teshie Children's Home). Make no impact, partnership or outcome claims, and give no donation details.
 
 ## 10. Verification

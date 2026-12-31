@@ -17,6 +17,7 @@ export default {
       { source: "/icons/:path*", headers: longCache },
       // only the portrait files: "/team/:path*" also matched the /team and /team/heads PAGES, so browsers kept them for 30 days
       { source: "/team/:file([^/]+\\.(?:jpg|jpeg|png|webp|avif))", headers: [...longCache, { key: "X-Robots-Tag", value: "noimageindex, noarchive" }] },
+      { source: "/events/:slug/:file([^/]+\\.(?:webp|mp4))", headers: [...longCache, { key: "X-Robots-Tag", value: "noimageindex, noarchive" }] },
       { source: "/apple-touch-icon.png", headers: longCache },
       { source: "/:file([^/]+\\.(?:webp|png|jpg|jpeg|svg))", headers: longCache },
     ];

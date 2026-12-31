@@ -249,16 +249,16 @@ export default function Ring({ event, children }: { event: PastEvent; children?:
           <div className="gr-bloom" aria-hidden><i className="fl" /></div>
           <i className="gr-cord" aria-hidden />
           <i className="gr-pool" aria-hidden />
-          <ul className="gr-wheel" aria-label="Photos and videos">
+          <ul className="gr-wheel" aria-label="Photos and videos" onContextMenu={(e) => e.preventDefault()}>
             {Array.from({ length: total }, (_, j) => {
               const i = j % n, m = media[i], copy = j >= n;
-              const art = m.kind === "video" ? m.poster : m.src;
+              const art = m.card ?? (m.kind === "video" ? m.poster : m.src);
               return (
                 <li key={j} className={`${copy ? "gr-copy" : ""}${j > K_WIDE ? " gr-far" : ""}${j ? "" : " is-front"}`} style={vars({ "--i": j })} aria-hidden={copy || undefined}>
                   <button type="button" className="gr-card" data-i={i} tabIndex={copy ? -1 : undefined} aria-label={`Open ${m.label}`} onClick={() => setOpen(i)}>
                     <span className="gr-print">
                       <span className="gr-shot">
-                        {art ? <Image src={art} alt={m.alt ?? ""} fill sizes="(min-width: 821px) 15vw, 62vw" draggable={false} /> : <Placeholder i={i} />}
+                        {art ? <Image src={art} alt={m.alt ?? ""} fill unoptimized loading={j ? "lazy" : "eager"} fetchPriority={j ? undefined : "high"} draggable={false} /> : <Placeholder i={i} />}
                         {m.kind === "video" && <i className="gr-play" aria-hidden />}
                       </span>
                       <span className="gr-cap" aria-hidden><b>{two(i)}</b></span>
@@ -279,6 +279,7 @@ export default function Ring({ event, children }: { event: PastEvent; children?:
           <span className="gr-hint-touch"><i className="gr-swipe" aria-hidden />Swipe to spin · tap a photo to open it</span>
         </p>
       </div>
+      <p className="gr-note">{event.text}</p>
       <GalleryViewer media={media} at={open} setAt={setOpen} wheel={api} />
     </section>
   );

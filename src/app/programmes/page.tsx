@@ -31,10 +31,10 @@ export default function Programmes() {
             <li key={e.slug}>
               <Link className="past-card" href={`/programmes/${e.slug}`}>
                 <span className="past-thumb" data-live>
-                  <span className="past-print back-l" aria-hidden><Placeholder i={i + 1} /></span>
-                  <span className="past-print back-r" aria-hidden><Placeholder i={i + 3} /></span>
+                  <span className="past-print back-l" aria-hidden><Peek src={e.media[1]?.card} i={i + 1} /></span>
+                  <span className="past-print back-r" aria-hidden><Peek src={e.media[6]?.card} i={i + 3} /></span>
                   <span className="past-print">
-                    <span className="past-shot">{e.thumb ? <Image src={e.thumb} alt="" fill sizes="(min-width: 821px) 30vw, 90vw" /> : <Placeholder i={i} label="Photo" />}</span>
+                    <span className="past-shot">{e.thumb ? <Image src={e.thumb} alt="" fill unoptimized /> : <Placeholder i={i} label="Photo" />}</span>
                   </span>
                 </span>
                 <span className="past-body">
@@ -57,4 +57,9 @@ export default function Programmes() {
       </Section>}
     </>
   );
+}
+
+/** the corner of another photo, peeking out from behind the main one */
+function Peek({ src, i }: { src?: string; i: number }) {
+  return src ? <span className="past-shot"><Image src={src} alt="" fill unoptimized /></span> : <Placeholder i={i} />;
 }

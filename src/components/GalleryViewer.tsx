@@ -144,11 +144,11 @@ export default function GalleryViewer({ media, at, setAt, wheel }: { media: Medi
           <div className="gv-bg" data-shut data-fade><i className="grain" aria-hidden /></div>
           <button type="button" className="gv-btn gv-close" onClick={close} aria-label="Close" data-fade>×</button>
           <div className="gv-in" data-shut>
-            <figure ref={print} className="gv-print" style={vars({ "--ar": item.w && item.h ? item.w / item.h : item.kind === "video" ? 16 / 9 : 0.8 })}>
+            <figure ref={print} className="gv-print" onContextMenu={(e) => e.preventDefault()} style={vars({ "--ar": item.w && item.h ? item.w / item.h : item.kind === "video" ? 16 / 9 : 0.8 })}>
               <div className="gr-media" key={at}>
                 {!item.src ? <Placeholder i={at} />
-                  : item.kind === "video" ? <video src={item.src} poster={item.poster} aria-label={item.alt ?? item.label} controls playsInline preload="none" />
-                  : <Image src={item.src} alt={item.alt ?? ""} fill sizes="90vw" />}
+                  : item.kind === "video" ? <video src={item.src} poster={item.poster} aria-label={item.alt ?? item.label} controls controlsList="nodownload" autoPlay={!still()} muted playsInline preload="none" />
+                  : <Image src={item.src} alt={item.alt ?? ""} fill unoptimized loading="eager" draggable={false} />}
               </div>
             </figure>
             <button type="button" className="gv-btn gv-prev" onClick={() => step(-1)} aria-label="Previous" data-fade>‹</button>
